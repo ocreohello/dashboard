@@ -232,13 +232,13 @@
   <div class="top">
     <div>
       <h1>OCREO 일정 한눈에</h1>
-      <div class="base">실장님 보고용 · 오늘 <b id="todayLabel">2026년 12월 20일 (일)</b> · 내용 업데이트 12/20 · 정리: 지니</div>
+      <div class="base">실장님 보고용 · 오늘 <b id="todayLabel">2026년 12월 26일 (토)</b> · 내용 업데이트 12/26 · 정리: 지니</div>
     </div>
   </div>
 
   <div class="headline">
-    다음 목표는 <em>12/27 릴리즈</em>(증빙 발행 · 해외 송금 개선 · 워터마크)이고, <em>1/1 고일페 V.1</em>부터 자사 사이트에서 관람객 사전등록을 받습니다.
-    <small>부대시설 추가 결제는 토스 가상계좌 연동 + 현장 사용으로 확정했습니다(기획·개발 진행 예정, 22회차는 수기 운영). 관람객 티켓판매는 토스 카드결제 연동(네이버 예매보다 낮은 수수료), 카드결제는 결제선생 API 연동, 탭별 열람/편집 권한 설정이 새 요구사항입니다. 외부 AI 에이전트 차단은 12/20 운영 방화벽에 적용 완료했습니다. SIF V.22 도면은 12/18 최종 배포했습니다.</small>
+    <em>12/27 릴리즈</em>(증빙 발행 · 워터마크) 다음은 <em>1/10 릴리즈</em>(크리에이터 인증 · 해외 바이어 사업자번호 · 해외 송금 식별자 · 지원금 처리)입니다.
+    <small>서일페 22회차 행사가 진행 중입니다(12/24 ~ 12/27). 22회차 증빙은 수기가 아니라 시스템으로 발행하기로 바꿨고, 12/28부터 접수합니다. 1/1 오픈이 목표인 고일페 V.1 관람객 사전등록은 아직 기획 단계라 오픈 일정을 다시 확인해야 합니다.</small>
   </div>
 
   <!-- 1. 다가오는 날짜 -->
@@ -256,18 +256,24 @@
   <section class="card" id="newdev">
     <h2>신규 개발 순서</h2>
     <ol class="dev-order">
-      <li class="first"><div><div class="nm">증빙 발행 (현금영수증 · 세금계산서)<span>OCH-1331 · 1586 · 1587 · 1588</span></div>
-        <span class="why">개발 완료, 테스트 중입니다. 22회차 증빙을 행사 후 처리해야 해서 가장 먼저 내보냅니다.</span></div>
+      <li class="first"><div><div class="nm">증빙 발행 (현금영수증 · 세금계산서)<span>OCH-1586 · 1587 · 1588 · 1601~1604</span></div>
+        <span class="why">개발서버 확인을 마쳤고, 납입 내역 이름 변경(OCH-1604)만 남았습니다. 22회차 증빙을 12/28부터 시스템으로 접수합니다.</span></div>
         <span class="when">12/27 릴리즈</span></li>
-      <li><div><div class="nm">해외 송금 식별자 추가<span>OCH-1589 · 1582</span></div>
-        <span class="why">참조코드 발급과 입금자명·비고란 코드 안내를 추가합니다. 범위가 작고, V.23 해외 참가자 송금 확인 부담을 바로 줄입니다.</span></div>
-        <span class="when">12/27 릴리즈</span></li>
-      <li><div><div class="nm">부대시설 신청 폼<span>OCH-1597</span></div>
-        <span class="why">결제 수단이 <b>토스 가상계좌 연동 + 현장 사용</b>으로 확정됐습니다. 22회차는 수기 운영하고 기획·개발을 진행합니다. 고일페 V.1(3/12) 부대시설 접수에 맞춥니다.</span></div>
-        <span class="when">기획 12월 · 개발 1~2월</span></li>
+      <li><div><div class="nm">크리에이터 인증 국내/해외 선택<span>OCH-1606 · 1608</span></div>
+        <span class="why">한국 번호로 가입한 외국인이 본인인증에서 막히는 문제를 풉니다. 어드민 심사 화면의 페어 신청 이력 노출도 함께 진행합니다.</span></div>
+        <span class="when">1/10 릴리즈</span></li>
+      <li><div><div class="nm">해외 바이어 사업자번호 입력 허용<span>OCH-1607</span></div>
+        <span class="why">10자리가 아니거나 영문이 섞인 해외 사업자번호도 입력할 수 있게 합니다.</span></div>
+        <span class="when">1/10 릴리즈</span></li>
+      <li><div><div class="nm">해외 송금 식별자 추가<span>OCH-1589</span></div>
+        <span class="why">참조코드 발급과 입금자명·비고란 코드 안내를 추가합니다. 12/27 릴리즈에서 1/10 릴리즈로 옮겼습니다.</span></div>
+        <span class="when">1/10 릴리즈</span></li>
       <li><div><div class="nm">지원금 입금 처리 · 지원금 환급 처리<span>OCH-1595</span></div>
-        <span class="why">확정 사항 정리가 끝나 바로 개발할 수 있습니다. 부대시설 기획 기간에 먼저 시작해도 됩니다.</span></div>
-        <span class="when">1월</span></li>
+        <span class="why">담당자(데이먼)와 릴리즈가 정해졌습니다.</span></div>
+        <span class="when">1/10 릴리즈</span></li>
+      <li><div><div class="nm">부대시설 신청 폼<span>OCH-1597</span></div>
+        <span class="why">어드민과 참가자 화면 기획서 초안을 작성했고, 미결 항목을 정리하고 있습니다. 결제는 <b>토스 가상계좌 연동 + 현장 사용</b>이며, 고일페 V.1(3/12) 접수에 맞춥니다.</span></div>
+        <span class="when">기획 12월 · 개발 1~2월</span></li>
       <li><div><div class="nm">환급관리 (과납 환급)<span>OCH-1426</span></div>
         <span class="why">지원금 환급과 같은 어드민 정산 화면이라 이어서 개발합니다.</span></div>
         <span class="when">1~2월</span></li>
@@ -276,13 +282,13 @@
 
   <!-- 신규 요구사항 (12/20) -->
   <section class="card" id="requests">
-    <h2>신규 요구사항 <span style="font-size:14px;color:#64748B;font-weight:700">12/20 기준</span></h2>
+    <h2>신규 요구사항 <span style="font-size:14px;color:#64748B;font-weight:700">12/26 기준</span></h2>
     <ul class="list">
       <li><b>탭별 권한 설정</b> <span style="color:#64748B">— 열람/편집 가능 탭별로 권한 설정 필요</span></li>
       <li><b>카드결제</b> <span style="color:#64748B">— 결제선생 API 연동</span></li>
-      <li><b>부대시설 추가 결제 (OCH-1597)</b> <span style="color:#64748B">— 결제 수단을 토스 가상계좌 연동 + 현장 사용으로 확정 · 기획·개발 진행 예정 · 22회차는 수기 운영</span></li>
+      <li><b>부대시설 추가 결제 (OCH-1597)</b> <span style="color:#64748B">— 결제 수단을 토스 가상계좌 연동 + 현장 사용으로 확정 · 기획서 초안 작성, 미결 항목 정리 중 · 22회차는 수기 운영</span></li>
       <li><b>관람객 티켓판매</b> <span style="color:#64748B">— 토스 카드결제 연동 · 네이버 예매보다 낮은 수수료</span></li>
-      <li><b>관람객 사전등록</b> <span style="color:#64748B">— 1/1 고일페 V.1부터 자사 사이트에서 오픈 · 사전등록 기간 입장료 무료 행사</span></li>
+      <li><b>관람객 사전등록</b> <span style="color:#64748B">— OCH-1605 · 고일페 V.1에서 로그인 필수로 시범 운영 · 1/1 오픈 목표, 기획 중 · 사전등록 기간 입장료 무료</span></li>
     </ul>
   </section>
 
@@ -301,29 +307,29 @@
 
   <!-- 3. 이번 주 (일요일 자동 갱신 대상 — id 유지) -->
   <section id="briefing" class="card">
-    <h2>이번 주 <span style="font-size:14px;color:#64748B;font-weight:700">12/21 ~ 12/27</span></h2>
+    <h2>이번 주 <span style="font-size:14px;color:#64748B;font-weight:700">12/26 ~ 1/3</span></h2>
     <div class="two">
       <div>
-        <p class="sub-title">이번 주 할 일</p>
+        <p class="sub-title">할 일</p>
         <ul class="list">
-          <li><b>서일페 22회차 행사</b> <span style="color:#64748B">— 12/24 ~ 12/27 · 부대시설·정산·증빙 수기 운영</span></li>
-          <li><b>12/27 릴리즈 최종 점검</b> <span style="color:#64748B">— 증빙 발행(OCH-1586~1588) · 해외 송금 개선(OCH-1589) · 워터마크(OCH-1591)</span></li>
-          <li><b>증빙 발행(OCH-1586~1588) 테스트 검수</b> <span style="color:#64748B">— 개발서버 확인 후 지라 이슈 정리</span></li>
-          <li><b>워터마킹 일괄 적용 · 아이디별 조회 횟수 제한</b> <span style="color:#64748B">— OCH-1591 · 데이먼</span></li>
-          <li><b>외국인 크리에이터 인증 분기 개발</b> <span style="color:#64748B">— 국내 휴대폰 인증 / 해외 이메일 인증</span></li>
-          <li><b>신규 요구사항 5건 기획·일정 정리</b> <span style="color:#64748B">— 탭별 권한 설정 · 결제선생 카드결제 · 부대시설 가상계좌+현장 · 관람객 티켓판매 · 1/1 고일페 사전등록</span></li>
+          <li><b>서일페 22회차 행사 마무리</b> <span style="color:#64748B">— 12/27까지 · 부대시설·정산은 수기 운영</span></li>
+          <li><b>12/27 릴리즈</b> <span style="color:#64748B">— 증빙 발행 배포 · 남은 건 OCH-1604(납입 내역 이름 변경) · OCH-1591(워터마크, 진행 중)</span></li>
+          <li><b>22회차 증빙 접수 준비</b> <span style="color:#64748B">— 12/28 접수 전에 운영 데이터의 토스 현금영수증 발급 여부 확인 (데이먼)</span></li>
+          <li><b>관람객 사전등록 미결 항목 정리</b> <span style="color:#64748B">— OCH-1605 · 1/1 오픈 가능 여부 확인</span></li>
+          <li><b>1/10 릴리즈 개발</b> <span style="color:#64748B">— 크리에이터 인증(OCH-1606·1608) · 해외 바이어 사업자번호(OCH-1607) · 해외 송금(OCH-1589) · 지원금(OCH-1595)</span></li>
+          <li><b>부대시설 신청 폼 미결 항목 정리</b> <span style="color:#64748B">— OCH-1597 · 환불 기준, 입금 기한 등</span></li>
         </ul>
       </div>
       <div>
-        <p class="sub-title">최근 진행 요약 (11/9 ~ 12/20)</p>
+        <p class="sub-title">최근 진행 요약 (12/20 ~ 12/26)</p>
         <ul class="list done">
-          <li><b>SIF V.22 도면 최종 배포 완료</b> (12/18) — 실서버 도면 · 부스코드 반영</li>
-          <li><b>외부 AI 에이전트 차단 운영 방화벽 적용 완료</b> (12/20) — 피클 · 자동 수집 봇 차단, 로그인 사용자는 제외</li>
-          <li><b>외국인 크리에이터 인증 분기</b> — 데이먼 개발 가능 확인 (12/18) · 국내 휴대폰 / 해외 이메일 인증</li>
-          <li><b>법인계좌 팝업(OCH-1592) · 목록 10페이지 이동(OCH-1590)</b> 실서버 배포 완료 (11/22)</li>
-          <li><b>증빙 발행(OCH-1586~1588)</b> 개발 완료 → 테스트 요청</li>
-          <li>릴리즈 목표일 <b>11/27 → 12/27</b> 조정 · 신규 개발 순서 정리 (증빙 발행 → 해외 송금 식별자 → 부대시설 신청 폼 → 지원금 입금·환급 → 환급관리)</li>
-          <li><b>부대시설 추가 결제 수단 확정</b> — 토스 가상계좌 연동 + 현장 사용 (22회차는 수기)</li>
+          <li><b>증빙 발행 개발서버 확인 완료</b> (12/26) — OCH-1586~1588 · 1601~1603</li>
+          <li><b>22회차 증빙을 시스템 발행으로 전환</b> — 토스에서 현금영수증이 이미 발급된 결제는 빼고 발행</li>
+          <li><b>1/10 릴리즈 구성</b> (12/26) — 5건 등록, 담당 데이먼</li>
+          <li><b>크리에이터 인증 국내/해외 선택 팝업</b> 기획 완료 (OCH-1606)</li>
+          <li><b>관람객 사전등록</b> 로그인 필수로 확정 — 고일페 V.1 시범 운영 후 확대 판단 (OCH-1605)</li>
+          <li><b>부대시설 신청 폼</b> 어드민 · 참가자 화면 기획서 초안 작성</li>
+          <li><b>외부 AI 에이전트 차단</b> 운영 방화벽 적용 완료 (12/20)</li>
         </ul>
       </div>
     </div>
@@ -333,12 +339,12 @@
   <section class="card" id="decisions">
     <h2>기획 결정이 필요합니다</h2>
     <ol class="ask">
-      <li class="first"><b>관람객 사전등록 — 1/1 고일페 V.1 오픈 목표 일정·범위</b>
-        <span class="why">사전등록은 자사 사이트에서 받고(사전등록 기간 입장료 무료), 티켓판매는 토스 카드결제로 연동합니다. 1월 1일 오픈에 맞추려면 개발 범위와 일정을 먼저 정해야 합니다.</span></li>
-      <li><b>신규 요구사항 5건 개발 순서</b>
-        <span class="why">탭별 권한 설정 · 결제선생 카드결제 · 부대시설 결제(토스 가상계좌 연동 + 현장 사용) · 관람객 티켓판매 · 관람객 사전등록. 신규 개발 순서에 넣을 자리와 일정을 정해야 합니다.</span></li>
-      <li><b>해외 참가자 결제 USD → KRW 전환 검토 (OCH-1594)</b>
-        <span class="why">해외 1인 작가·기업 결제를 USD로 받고 있어, 원화 결제로 바꿀 수 있는지 검토가 필요합니다.</span></li>
+      <li class="first"><b>관람객 사전등록 — 1/1 오픈 일정 유지 여부 (OCH-1605)</b>
+        <span class="why">아직 기획 단계이고 릴리즈가 정해지지 않았습니다. 개인정보 보유 기간과 약관 문구, 현장 등록 무료 여부, 등록업체 연동 방식을 먼저 정해야 개발을 시작할 수 있습니다.</span></li>
+      <li><b>릴리즈가 정해지지 않은 요구사항의 순서</b>
+        <span class="why">탭별 권한 설정 · 결제선생 카드결제 · 관람객 티켓판매. 1/10 릴리즈 이후 어느 시점에 넣을지 정해야 합니다.</span></li>
+      <li><b>해외 참가자 결제 USD → KRW 전환 일정 (OCH-1594)</b>
+        <span class="why">전환 기준은 정리했고, 담당자와 릴리즈가 아직 없습니다. 안내 문구 3개 국어도 남았습니다.</span></li>
       <li><b>첫 화면 개선 기획 회의 일정</b>
         <span class="why">9월에 하기로 했으나 아직 잡히지 않았습니다.</span></li>
     </ol>
@@ -369,7 +375,7 @@
     <div class="ob-table-wrap"><table class="ob-table" id="obBoard"></table></div>
   </section>
 
-  <footer>내용은 2026년 12월 20일에 지라·Slack 기준으로 업데이트했습니다. 날짜와 D-day는 접속한 날을 기준으로 계산됩니다.</footer>
+  <footer>내용은 2026년 12월 26일에 지라 기준으로 업데이트했습니다. 날짜와 D-day는 접속한 날을 기준으로 계산됩니다.</footer>
 </div>
 
 <script>
@@ -377,8 +383,10 @@
 // kind: urgent(임박) · event(행사) · ref(참고) · plain
 const UPCOMING = [
   { from:'2026-12-24', to:'2026-12-27', label:'12/24 ~ 12/27', what:'서일페 22회차 행사', note:'부대시설 · 정산은 수기', kind:'event' },
-  { from:'2026-12-27', label:'12/27 (일)',      what:'12/27 릴리즈',             note:'증빙 발행 신청 · 해외 송금 개선 · 워터마크(OCH-1591)', kind:'urgent' },
-  { from:'2027-01-01', label:'1/1 (금)',       what:'관람객 사전등록 오픈',       note:'고일페 V.1부터 자사 사이트 · 사전등록 기간 입장료 무료', kind:'plain' },
+  { from:'2026-12-27', label:'12/27 (일)',      what:'12/27 릴리즈',             note:'증빙 발행 · 워터마크(OCH-1591)', kind:'urgent' },
+  { from:'2026-12-28', label:'12/28 (월)',      what:'22회차 증빙 접수 시작',     note:'시스템으로 신청 · 발행', kind:'plain' },
+  { from:'2027-01-01', label:'1/1 (금)',       what:'관람객 사전등록 오픈 목표',  note:'고일페 V.1 · 기획 중, 일정 확인 필요', kind:'plain' },
+  { from:'2027-01-10', label:'1/10 (일)',       what:'1/10 릴리즈',              note:'크리에이터 인증 · 해외 바이어 사업자번호 · 해외 송금 식별자 · 지원금', kind:'plain' },
   { from:'2027-01-29', label:'1/29 (금)',       what:'서일페 V.23 결제 구간 전환', note:'이날부터 잔금은 가상계좌', kind:'ref' },
   { from:'2027-03-12', to:'2027-03-14', label:'3/12 ~ 3/14', what:'고일페 V.1 행사', note:'3일간', kind:'event' },
 ];
@@ -388,15 +396,15 @@ const UPCOMING = [
 // k: event · dev · plan · ops · ref   /  u: 임박 강조  /  done: 완료
 const MONTHS = [
   { y:2026, m:12, items:[
-    { at:'2026-12-01', d:'12월',     k:'dev',  t:'<b>해외 참가자 송금</b> — 송금 영수증 첨부 · 입금자명/비고란 코드 가이드 (목표)' },
-    { at:'2026-12-02', d:'12월',     k:'dev',  t:'<b>어드민 개발</b> — 정산 · 부대시설, 수기 건 나중에 등록하는 기능 포함 · OCH-1595 지원금·환급 기입 포함' },
     { at:'2026-12-10', d:'12/10쯤',  k:'ops',  t:'<b>부대시설 본격 접수</b> (22회차, 수기)' },
     { at:'2026-12-24', d:'12/24~27', k:'event',t:'<b>서일페 22회차 행사</b>' },
-    { at:'2026-12-27', d:'12/27 일', k:'dev',  t:'<b>12/27 릴리즈</b> — 증빙 발행 신청(OCH-1586~1588) · 해외 송금 개선(OCH-1589) · 워터마크(OCH-1591: 워터마킹 일괄 적용 · 아이디별 조회 횟수 제한)', u:true },
-    { at:'2026-12-28', d:'행사 후',  k:'ops',  t:'22회차 증빙 발행 · 정산 (수기)' },
+    { at:'2026-12-27', d:'12/27 일', k:'dev',  t:'<b>12/27 릴리즈</b> — 증빙 발행(OCH-1586~1588 · 1601~1604) · 워터마크(OCH-1591)', u:true },
+    { at:'2026-12-28', d:'12/28 월', k:'ops',  t:'<b>22회차 증빙 접수 시작</b> (시스템 발행) · 정산은 수기' },
   ]},
   { y:2027, m:1, items:[
-    { at:'2027-01-01', d:'1/1 금',   k:'dev',  t:'<b>고일페 V.1 관람객 사전등록 오픈</b> — 자사 사이트 · 사전등록 기간 입장료 무료', u:true },
+    { at:'2027-01-01', d:'1/1 금',   k:'dev',  t:'<b>고일페 V.1 관람객 사전등록 오픈 목표</b> — 기획 중, 일정 확인 필요', u:true },
+    { at:'2027-01-10', d:'1/10 일',  k:'dev',  t:'<b>1/10 릴리즈</b> — 크리에이터 인증(OCH-1606·1608) · 해외 바이어 사업자번호(OCH-1607) · 해외 송금 식별자(OCH-1589) · 지원금 처리(OCH-1595)' },
+    { at:'2027-01-11', d:'1~2월',    k:'dev',  t:'부대시설 신청 폼(OCH-1597) · 환급관리(OCH-1426) 개발' },
     { at:'2027-01-26', d:'1/26쯤',   k:'ops',  t:'22회차 증빙 일괄 처리 마감 (페어 종료 후 30일)' },
     { at:'2027-01-29', d:'1/29 금',  k:'ref',  t:'서일페 V.23 결제 구간 전환 — 이날부터 <b>가상계좌</b> (잔금)' },
   ]},
@@ -412,14 +420,16 @@ const STATUS = [
   { name:'토스 결제 (가상계좌 · 퀵계좌이체)', s:'done',   label:'오픈',     next:'10/25 오픈 · 수정 33건 11/8 모두 완료' },
   { name:'토스 결제 남은 수정',             s:'doing',  label:'수정 중',  next:'OCH-1592(법인계좌 팝업) 11/22 실서버 배포 완료 · OCH-1579(실패 화면) 수정 대기 · OCH-1580(200만 원 이상 안내)·OCH-1584(만료 가상계좌) 개발서버확인완료' },
   { name:'서일페 V.23 확정 · 계약금',       s:'doing',  label:'입금 중',  next:'10/27 확정 발표 · 계약금은 퀵계좌이체 · 1/29부터 잔금은 가상계좌' },
-  { name:'증빙 발행 (현금영수증 · 세금계산서)', s:'doing', label:'테스트 중', next:'OCH-1586~1588 테스트 요청 상태 · 12/27 릴리즈 목표 · 배포 일정 확인(OCH-1583)' },
-  { name:'해외 참가자 송금',                 s:'doing',  label:'진행 중',  next:'OCH-1589·1581·1582 진행 중 + OCH-1594(USD→KRW 전환 검토)' },
+  { name:'증빙 발행 (현금영수증 · 세금계산서)', s:'doing', label:'배포 준비', next:'OCH-1586~1588 · 1601~1603 개발서버확인완료 · OCH-1604(납입 내역 이름 변경) 남음 · 12/27 릴리즈' },
+  { name:'해외 참가자 송금',                 s:'wait',   label:'개발 예정', next:'OCH-1589 · <b>1/10 릴리즈</b>로 이동 · OCH-1581(영수증 첨부) · OCH-1582(코드 안내) · OCH-1594(USD→KRW 전환)는 릴리즈 미정' },
   { name:'목록 페이지 이동 (페어스토리 · 포트폴리오)', s:'done', label:'배포 완료', next:'10페이지 단위 이동(OCH-1590) 11/22 실서버 배포 완료' },
   { name:'외부 AI 에이전트 차단',            s:'done',   label:'적용 완료', next:'피클 · 자동 수집 봇 운영 방화벽 차단 12/20 적용 완료 · 로그인 사용자는 제외' },
-  { name:'이미지 워터마크 · 조회 제한',        s:'wait',   label:'개발 예정', next:'OCH-1591 · <b>워터마킹 일괄 적용 + 아이디별 조회 횟수 제한</b> · 12/27 릴리즈 목표' },
-  { name:'외국인 크리에이터 인증',           s:'doing',  label:'진행 예정', next:'국내(휴대폰 인증) / 해외(이메일 인증) 분기 · 12/18 개발 가능 확인' },
-  { name:'부대시설 신청',                   s:'manual', label:'수기 운영', next:'OCH-1597 · 22회차 수기 접수 중 · 결제 수단 <b>토스 가상계좌 연동 + 현장 사용</b> 확정 · 기획·개발 진행 예정' },
-  { name:'정산 관리',                       s:'manual', label:'수기 운영', next:'OCH-1595(지원금 입금·환급 기입) · OCH-1426(환급관리) 신규 개발 · OCH-1593(완납 후 관리자 수정/삭제 권한) · 22회차까지 수기' },
+  { name:'이미지 워터마크 · 조회 제한',        s:'doing',  label:'진행 중',  next:'OCH-1591 · 12/26 진행 시작 · 12/27 릴리즈에 포함, 완료 여부 확인 필요' },
+  { name:'크리에이터 인증 국내/해외 선택',    s:'wait',   label:'개발 예정', next:'OCH-1606 · 인증 시작 시 국내/해외를 직접 선택 · 1/10 릴리즈 (해외 메일 인증은 이번 범위에서 제외)' },
+  { name:'해외 바이어 사업자번호',           s:'wait',   label:'개발 예정', next:'OCH-1607 · 영문·숫자 7~20자 허용 · 1/10 릴리즈' },
+  { name:'관람객 사전등록 (고일페 V.1)',      s:'doing',  label:'기획 중',  next:'OCH-1605 · 로그인 필수로 시범 운영 · 1/1 오픈 목표, 일정 확인 필요' },
+  { name:'부대시설 신청',                   s:'manual', label:'수기 운영', next:'OCH-1597 · 22회차는 수기 · 고일페 V.1용 신청 폼 기획서 초안 작성, 미결 항목 정리 중 · 결제는 토스 가상계좌 연동 + 현장 사용' },
+  { name:'정산 관리',                       s:'manual', label:'수기 운영', next:'OCH-1595(지원금 입금·환급) 1/10 릴리즈 · OCH-1426(환급관리) 1~2월 · OCH-1593(완납 후 관리자 수정/삭제 권한) · 22회차까지 수기' },
   { name:'결제 알림 (알림톡)',               s:'wait',   label:'확인 필요', next:'OCH-1598 · T011/T013 연결 및 T017~T019 개발서버 추가 후 실서버 최종 연결 확인 필요 (안내 메일은 토스 발송)' },
   { name:'첫 화면 개선',                    s:'late',   label:'지연',     next:'9월 기획 회의가 열리지 않음 · 일정 필요' },
   { name:'페어 관리 v2',                    s:'hold',   label:'보류',     next:'토스 이후로 미룸 · 참가신청/신청서 설정 영역 남음' },
@@ -429,7 +439,7 @@ const STATUS = [
 const STEP_NAMES = ['신청·검수','확정·입금','갤러리등록','잔금','부스배정','키트발송','부대시설','현장매뉴얼','증빙발행','결과보고'];
 const FAIRS = [
   { name:'부일페 V.7',    date:'2026.11.6 ~ 11.8',  cur:10, now:'행사 종료 · 결과보고 마무리', next:'—',   pay:'입금 · 부대시설: 수기' },
-  { name:'서일페 22회차', date:'2026.12.24 ~ 12.27', cur:6, now:'키트발송 · 부대시설 수기 접수 중', next:'현장매뉴얼 → 행사', pay:'부대시설 · 정산 · 증빙: 수기' },
+  { name:'서일페 22회차', date:'2026.12.24 ~ 12.27', cur:8, now:'행사 진행 중 (12/27까지)', next:'증빙발행 (12/28 접수) → 결과보고', pay:'부대시설 · 정산: 수기 / 증빙: 시스템' },
   { name:'서일페 23회차', date:'2027.7.29 ~ 8.1',    cur:2, now:'확정 · 계약금',  next:'갤러리등록',           pay:'계약금: 퀵계좌이체 · 1/29부터 잔금 가상계좌' },
   { name:'고일페 V.1',    date:'2027.3.12 ~ 3.14',   cur:2, now:'확정 · 입금',    next:'갤러리등록 → 잔금',     pay:'계약금 · 잔금: 토스 가상계좌' },
 ];
@@ -518,7 +528,7 @@ document.getElementById('fairGrid').innerHTML = FAIRS.map(f => `
 // admin 에 없는 값만 여기서 손으로 넣는다: 페어 종료일, 부스도면 상태(open·closed·hidden·check), 메모.
 const OPEN_MANUAL = {
   B03: { end:'2026-11-08', booth_map:'', memo:'' },
-  S06: { end:'2026-12-27', booth_map:'', memo:'' },
+  S06: { end:'2026-12-27', booth_map:'open', memo:'' },
   G01: { end:'2027-03-14', booth_map:'', memo:'' },
   S07: { end:'2027-08-01', booth_map:'', memo:'' },
 };
@@ -558,6 +568,8 @@ function obFromApi(a) {
   const f = { code:a.code, name:(OB_SHORT[a.type] || ((v) => a.name + ' ' + v))(a.version), start,
     end: m.end || obISO(obAdd(obD(start), 3)), memo: m.memo || '', status:{}, tip:{} };
   const now = Date.now();
+  const bp = a.periods.Buyer;
+  f.buyerEnded = !!bp && Date.parse(bp[0]) < Date.parse(bp[1]) && now > Date.parse(bp[1]);
   OB_ITEMS.forEach(it => {
     if (it.period) {
       const p = a.periods[it.period];
@@ -592,6 +604,7 @@ function obPending(f, g) {
   const rec = obRec(f, g); if (!rec) return null;
   const st = g.items.map(i => f.status[i.key]);
   if (st.includes('check')) return null;
+  if (g.gk === 'buyer' && f.buyerEnded && st[0] === 'hidden') return null; // admin 등록 기간이 끝나 꺼진 상태 = 완료
   const closeTo = g.apply ? 'closed' : 'hidden';
   if (st.some(x => !x)) {
     if (today <= rec.from) return { date: rec.from, to: 'open' };
@@ -600,7 +613,8 @@ function obPending(f, g) {
   }
   // 신청은 부스 소진으로 일찍 마감될 수 있어 오픈 시작 이후 마감이면 완료, 페이지는 추천 종료일이 지나야 미노출 완료
   const closeDone = st.every(x => x === closeTo) && today > (g.apply ? rec.from : rec.to);
-  const openDone = closeDone || st.every(x => x === 'open');
+  // 신청 4종은 마감일이 서로 달라 오픈·마감이 섞여 있으면 이미 연 것으로 본다
+  const openDone = closeDone || st.every(x => x === 'open' || (g.apply && x === 'closed'));
   if (!openDone) return { date: rec.from, to: 'open' };
   if (!closeDone) return { date: rec.to, to: closeTo };
   return null;
@@ -645,7 +659,7 @@ function renderOpenBoard(list, src) {
 fetch('open-status.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(j => {
-    renderOpenBoard(j.fairs.map(obFromApi), 'admin 값 · 1시간마다 확인');
+    renderOpenBoard(j.fairs.map(obFromApi), 'admin 값');
     // 마지막 변경 = open-status.json 이 마지막으로 커밋된 시각 (Pages 의 Last-Modified 는 페이지 배포 시각이라 쓰지 않음)
     fetch('https://api.github.com/repos/ocreohello/dashboard/commits?path=open-status.json&per_page=1')
       .then(r => r.ok ? r.json() : [])
@@ -653,7 +667,7 @@ fetch('open-status.json', { cache: 'no-cache' })
         if (!c[0]) return;
         const t = new Date(c[0].commit.committer.date);
         document.getElementById('obSrc').textContent =
-          `admin 값 · 1시간마다 확인 · ${t.getMonth() + 1}/${t.getDate()} ${pad(t.getHours())}:${pad(t.getMinutes())} 마지막 변경`;
+          `admin 값 · ${t.getMonth() + 1}/${t.getDate()} ${pad(t.getHours())}:${pad(t.getMinutes())} 마지막 변경`;
       }).catch(() => {});
   })
   .catch(() => {
