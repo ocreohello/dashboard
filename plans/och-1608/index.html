@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>심사 화면의 페어 신청 이력</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>@font-face{font-family:NSN;font-weight:400;src:local("NanumSquareNeoOTF-Rg"),url(../fonts/neo-400.woff2) format("woff2")}
+@font-face{font-family:NSN;font-weight:700;src:local("NanumSquareNeoOTF-Bd"),url(../fonts/neo-700.woff2) format("woff2")}
+@font-face{font-family:NSN;font-weight:800;src:local("NanumSquareNeoOTF-Eb"),url(../fonts/neo-800.woff2) format("woff2")}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:#f1f5f9;color:#141a22;font:400 15px/1.65 NSN,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:36px 20px 80px}
+a{color:#1d5fd1;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #308cf7;outline-offset:2px}
+header.top{margin-bottom:20px}
+header.top h1{font-size:clamp(24px,4vw,32px);line-height:1.25;font-weight:800;margin:6px 0 8px}
+.meta{color:#5b6675;font-size:13px;margin:0}
+.sum{background:#111;color:#fff;border-radius:8px;padding:20px 22px;margin:18px 0}
+.sum b{font-weight:800}.sum p{margin:0 0 6px}.sum p:first-child{font-size:18px;font-weight:800;line-height:1.45;margin-bottom:10px}
+.sum a{color:#9ccbff}
+section.s{background:#fff;border:1px solid #e1e6ec;border-radius:8px;padding:24px 22px;margin:16px 0}
+section.s>h2{font-size:19px;line-height:1.35;font-weight:800;margin:0 0 12px}
+section.s h3{font-size:15px;font-weight:800;margin:24px 0 8px}
+section.s p{margin:0 0 10px;max-width:74ch}
+section.s ul,section.s ol{margin:0 0 10px;padding-left:20px}section.s li{margin:3px 0}
+.cap{font-size:13px;color:#5b6675;margin:8px 0 0!important}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+table.t th,table.t td{border-bottom:1px solid #e6eaf0;padding:9px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:#f5f7fa;font-weight:700;border-bottom-color:#cfd6df}
+table.t td:first-child{font-weight:700}
+.st{display:inline-block;font-size:12px;line-height:18px;font-weight:700;border-radius:3px;padding:0 6px;white-space:nowrap;background:#e8f3ec;color:#17663a}
+.st.q{background:#fff1d6;color:#8a5200}.st.d{background:#e9eefb;color:#23479c}
+.tbd{border:2px dashed #e08a00!important;background:#fffdf8!important}
+.qq{border-top:1px solid #f0dcb8;padding:14px 0 6px}.qq:first-of-type{border-top:0;padding-top:4px}
+.qq h3{margin:0 0 8px!important}.qq .who{font-weight:400;font-size:12.5px;color:#8a5200;margin-left:6px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.opt>div{border:1px solid #ecd9b4;border-radius:6px;background:#fff;padding:10px 12px;font-size:13.5px;line-height:1.55}
+.opt b{display:block;font-weight:800}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d5fd1;color:#fff;font-size:11.5px;line-height:1;font-weight:800;flex:none;vertical-align:middle}
+section.s .flow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.flow li{flex:1 1 130px;border:1px solid #d7dee7;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.5;margin:0;background:#fff}
+.flow li b{display:block;font-weight:800;font-size:13.5px}.flow li.new{border-color:#308cf7;background:rgba(48,140,247,.07)}
+.dash{border:2px dashed #e08a00!important;border-radius:4px;padding:10px 12px}
+nav.toc{font-size:13px;display:flex;gap:6px 14px;flex-wrap:wrap}
+/* frames */
+.frames{display:flex;flex-wrap:wrap;gap:22px 18px;align-items:flex-start;margin:12px 0 4px}
+.fr{flex:0 1 304px;width:304px;max-width:100%}
+.fr>.ft{font-size:13px;font-weight:700;margin:0 0 6px;display:flex;gap:6px;align-items:center}
+.fr.w{flex:1 1 100%;width:100%}
+/* OCREO homepage */
+.ph{border:1px solid #c9d1db;border-radius:14px;overflow:hidden;background:#fff;color:#000;font-size:14px;line-height:20px;box-shadow:0 2px 10px rgba(20,30,45,.06)}
+.ph .gn{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(0,0,0,.1);font-weight:800;font-size:15px}
+.ph .bd{padding:18px 16px 20px;position:relative}
+.ph h4{font-size:18px;line-height:24px;font-weight:800;margin:0 0 6px}
+.ph h5{font-size:15px;line-height:20px;font-weight:800;margin:0 0 8px}
+.ph p{margin:0 0 10px;color:#4d4d4d}
+.ph .bar{height:8px;background:#f7f7f7;margin:18px -16px}
+.kv{margin:0}.kv>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.05);font-size:13px;align-items:center}
+.kv dt{font-weight:700;flex:0 0 auto;max-width:55%}.kv dd{margin:0;color:rgba(0,0,0,.7);text-align:right;display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.pill{background:#f0f0f0;border:0;border-radius:999px;font-size:12px;line-height:24px;padding:0 10px;font-weight:700;white-space:nowrap;color:#000}
+button.pill{cursor:pointer}
+.pill.n{background:#308cf7;color:#fff}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border-radius:4px;border:1px solid #000;background:#000;color:#fff;font-weight:700;font-size:14px;margin-top:8px;padding:0 10px;text-align:center}
+button.b{cursor:pointer}.b.o{background:#fff;color:#000;border-color:rgba(0,0,0,.15)}.b.x,.b:disabled{background:rgba(0,0,0,.05);color:rgba(0,0,0,.35);border-color:transparent;cursor:default}.b.r{background:#fff;color:#ff003d;border-color:rgba(255,0,61,.35)}
+.bs{display:flex;gap:8px}.bs .b{flex:1}
+.lb{display:inline-block;border:1px solid rgba(0,0,0,.2);border-radius:2px;font-size:11px;line-height:16px;padding:0 5px;font-weight:700;color:#4d4d4d;white-space:nowrap;background:#fff}
+.lb.k{background:#000;color:#fff;border-color:#000}.lb.bl{color:#308cf7;border-color:#308cf7}.lb.rd{color:#ff003d;border-color:#ff003d}
+.f{display:block;margin:0 0 12px;font-size:13px;font-weight:700}.f i{color:#ff003d;font-style:normal}
+.f .in,.f input,.f select{display:flex;align-items:center;width:100%;min-height:44px;background:#f5f5f5;border:1px solid transparent;border-radius:4px;padding:0 12px;font-weight:400;font-size:14px;margin-top:6px;color:#000}
+.f .in.ph0{color:#999}.f .in.dis{color:#999}
+.f small{display:block;font-weight:400;color:#666;margin-top:4px;font-size:12px;line-height:17px}.f small.e{color:#ff003d}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:19px;margin:8px 0}
+.ck::before{content:"";flex:0 0 18px;height:18px;border:1px solid rgba(0,0,0,.25);border-radius:3px;background:#fff}.ck u{white-space:nowrap}.ck.on::before{content:"✓";background:#000;color:#fff;text-align:center;font-size:12px;line-height:17px}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.ch span{border:1px solid rgba(0,0,0,.12);border-radius:4px;padding:8px 12px;font-size:13px;line-height:18px}.ch .on{border-color:#308cf7;background:rgba(48,140,247,.07);font-weight:700}
+.nt{background:#f7f7f7;border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:19px;color:#4d4d4d;margin:12px 0}
+.nt.r{background:rgba(255,0,61,.05);color:#b5002b}.nt.bl{background:rgba(48,140,247,.07);color:#134f96}
+.dim{background:rgba(0,0,0,.45);padding:26px 14px;margin:0}
+.dg{background:#fff;border-radius:6px;padding:20px;max-width:340px;margin:0 auto;color:#000}
+.am{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}.am b{font-weight:800}.am.t{border-top:1px solid rgba(0,0,0,.12);margin-top:6px;padding-top:10px;font-weight:800;font-size:15px}
+.am.new{background:#ffeccb;margin:2px -6px;padding:4px 6px;border-radius:3px}
+.red{color:#ff003d}.blu{color:#308cf7}.gry{color:#777}
+.box{background:#f7f7f7;border-radius:6px;padding:12px 14px;margin:8px 0 14px}.box.bl{background:rgba(48,140,247,.07)}.box.rd{background:rgba(255,0,61,.05)}
+.qr{width:140px;height:140px;margin:10px auto;display:block}
+.toast{background:#000;color:#fff;border-radius:4px;padding:11px 14px;font-size:13px;margin-top:12px}
+.pcw{border:1px solid #c9d1db;border-radius:8px;background:#fff;overflow:hidden;color:#000}
+.pcw .g{height:46px;border-bottom:1px solid rgba(0,0,0,.1);display:flex;gap:20px;align-items:center;padding:0 20px;font-size:12.5px;white-space:nowrap;overflow:hidden}.pcw .g b{font-weight:800;font-size:16px;margin-right:8px}
+/* admin */
+.ad{display:grid;grid-template-columns:148px minmax(0,1fr);border:1px solid #c9d1db;border-radius:8px;overflow:hidden;background:#f3f5f9;font-size:13px;line-height:19px;color:#1a2433}
+.ad>aside{background:#0b1a33;color:#b9c4d8;padding:14px 10px;font-size:12px}.ad>aside b{display:block;color:#fff;font-size:14px;margin:0 6px 12px;font-weight:800}.ad>aside b i{background:#2563eb;font-style:normal;font-size:9px;padding:1px 4px;border-radius:3px;margin-left:4px;vertical-align:middle}
+.ad>aside span{display:block;padding:6px 8px;border-radius:4px}.ad>aside .on{background:#2563eb;color:#fff;font-weight:700}
+.ad>div{padding:16px}
+.ad h4{font-size:16px;font-weight:800;margin:0 0 12px;line-height:22px}
+.cd{background:#fff;border:1px solid #dfe5ee;border-radius:8px;padding:14px 16px;margin-bottom:12px}.cd h5{margin:0 0 10px;font-size:14px;font-weight:800}
+.ad table,.at{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff}.ad th,.ad td,.at th,.at td{border-bottom:1px solid #e6eaf0;padding:8px 9px;text-align:left;white-space:nowrap}.ad th,.at th{background:#f7f9fc;font-weight:700;color:#4a5668}
+.newc{background:rgba(48,140,247,.09)!important}
+.ab{display:inline-flex;align-items:center;min-height:30px;border:1px solid #cdd5e0;background:#fff;border-radius:5px;padding:0 11px;font-size:12.5px;font-weight:700;white-space:nowrap;color:#1a2433}
+button.ab{cursor:pointer}.ab.k{background:#111;color:#fff;border-color:#111}.ab.bl{background:#2563eb;color:#fff;border-color:#2563eb}.ab.rd{color:#d01440;border-color:#f0b3c1}.ab.dis{color:#a6afbb;background:#f3f5f8}
+.ai{display:inline-flex;align-items:center;min-height:34px;border:1px solid #cdd5e0;background:#fff;border-radius:5px;padding:0 10px;min-width:120px}.ai.dis{background:#eef1f5;color:#8b95a3}
+.rw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.tg{width:42px;height:24px;border-radius:12px;background:#c3cbd6;border:0;position:relative;cursor:pointer;flex:none}.tg::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}.tg[aria-checked=true]{background:#2563eb}.tg[aria-checked=true]::after{left:21px}
+.sb{display:inline-block;border-radius:3px;font-size:11.5px;line-height:18px;padding:0 6px;font-weight:700;background:#e7ebf1;color:#4a5668}.sb.g{background:#dff3e6;color:#17663a}.sb.o{background:#fff0d1;color:#8a5200}.sb.r{background:#fde4ea;color:#b5002b}.sb.u{background:#e0ebff;color:#1c4fc0}
+.md{background:#fff;border-radius:10px;border:1px solid #d5dce6;max-width:540px;margin:0 auto;box-shadow:0 8px 28px rgba(15,25,45,.14);font-size:13px;color:#1a2433}.md>h4{margin:0;padding:14px 18px;border-bottom:1px solid #e6eaf0;font-size:15px;font-weight:800}.md>div{padding:14px 18px}.md>footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #e6eaf0}
+.fl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;align-items:center;margin:0 0 10px}.fl>span{font-weight:700}
+.rd0{display:inline-flex;gap:6px;align-items:center;margin-right:14px}.rd0::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid #9aa5b4;background:#fff}.rd0.on::before{border:4.5px solid #2563eb}
+footer.end{color:#5b6675;font-size:13px;margin-top:22px}
+@media(max-width:640px){main{padding:22px 16px 60px}section.s{padding:18px 14px}.ad{grid-template-columns:1fr}.ad>aside{display:none}.ad>div{padding:12px}.fr{width:100%;flex-basis:100%}
+.stack thead{display:none}.stack tr{display:block;border-bottom:1px solid #cfd6df;padding:8px 0}.stack td{display:block;border:0!important;padding:3px 0!important}.stack td:not(:first-child)::before{content:attr(data-l) " ";font-size:12px;color:#5b6675;display:block}.fl{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.ix table{table-layout:fixed}.ix th:nth-child(1){width:44%}.ix th:nth-child(2){width:22%}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;font-size:13.5px}.seg>span{font-weight:700;flex:0 0 96px}
+.seg button{min-height:44px;border:1px solid #c6cfda;background:#fff;border-radius:6px;padding:0 14px;cursor:pointer}.seg button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.im{position:relative;border-radius:4px;overflow:hidden;container-type:inline-size}.im>span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:7.5cqw;line-height:1.2;white-space:nowrap;transform:rotate(-24deg);color:#555;opacity:.15;pointer-events:none}.im:not(.wm)>span{display:none}
+.im.dark svg{filter:invert(1) hue-rotate(180deg)}.im.dark>span{color:#aaa}
+span.tg[data-on="1"]::after{left:21px}
+</style></head><body><main>
+<header class="top"><h1>심사 화면의 페어 신청 이력</h1><p class="meta">OCH-1608 · 1/10 릴리즈 · 작성 2026.12.30 · 개발 데이먼</p></header>
+<div class="sum"><p>크리에이터 심사 상세 맨 아래에서 그 작가의 페어 신청 이력을 바로 볼 수 있게 함.</p><p>이름이나 포트폴리오를 바꿀 때 사무국에 알려야 하는지 유저 조회를 따로 열지 않고 판단함.</p><p><b>정할 것 2가지:</b> 도면 상태 표시, 취소된 신청 표시</p></div>
+<section class="s "><h2>1. 어드민 화면</h2><div class="frames"><div class="fr w"><p class="ft"><span class="mk">1</span> 이력이 있고, 도면이 진행 중인 신청이 있을 때</p><div class="ad"><aside><b>OCREO<i>ADMIN</i></b><span class="on">유저 관리</span><span class="">페어 관리</span><span class="">확정 관리</span><span class="">입금 관리</span><span class="">환불 관리</span><span class="">환급 관리</span><span class="">증빙 관리</span><span class="">어드민 관리자</span></aside><div><h4>크리에이터 심사 상세 · 오크작가</h4><div class="cd"><h5>크리에이터 정보</h5><div class="scroll"><table class="at"><thead><tr><th>활동명</th><th>심사 상태</th><th>포트폴리오</th></tr></thead><tbody><tr><td>오크작가</td><td><span class="sb g">인증 완료</span></td><td>example.com/oak</td></tr></tbody></table></div></div><div class="cd dash" style="border-radius:8px"><div class="rw" style="justify-content:space-between"><h5 style="margin:0">페어 신청 이력 <span class="gry">3건</span></h5></div><div class="nt" style="background:#fff0d1;color:#8a5200;margin-top:0">도면 검수 중이거나 공개된 신청이 1건 있습니다. 활동명이나 포트폴리오를 바꾸면 사무국에 공유해주세요.</div><div class="scroll"><table class="at"><thead><tr><th>신청일</th><th>페어</th><th>참가 유형</th><th>참가 상태</th><th>도면 상태</th><th>상세</th></tr></thead><tbody><tr><td>2026.11.02</td><td>고양일러스트레이션페어 V.1</td><td>1인작가</td><td><span class="sb g">참가 확정</span></td><td><span class="sb o">검수 중</span></td><td><span class="ab">보기</span></td></tr><tr><td>2026.07.10</td><td>서울일러스트레이션페어 V.22</td><td>1인작가</td><td><span class="sb g">참가 확정</span></td><td><span class="sb">행사 종료</span></td><td><span class="ab">보기</span></td></tr><tr><td>2026.03.05</td><td>부산일러스트레이션페어 V.7</td><td>작가기업</td><td><span class="sb r">참가 취소</span></td><td><span class="sb">없음</span></td><td><span class="ab">보기</span></td></tr></tbody></table></div></div></div></div></div></div><div class="frames"><div class="fr w"><p class="ft"><span class="mk">2</span> 이력이 없을 때</p><div class="ad"><aside><b>OCREO<i>ADMIN</i></b><span class="on">유저 관리</span><span class="">페어 관리</span><span class="">확정 관리</span><span class="">입금 관리</span><span class="">환불 관리</span><span class="">환급 관리</span><span class="">증빙 관리</span><span class="">어드민 관리자</span></aside><div><h4>크리에이터 심사 상세 · 새작가</h4><div class="cd"><h5>크리에이터 정보</h5><div class="scroll"><table class="at"><thead><tr><th>활동명</th><th>심사 상태</th><th>포트폴리오</th></tr></thead><tbody><tr><td>새작가</td><td><span class="sb g">인증 완료</span></td><td>example.com/new</td></tr></tbody></table></div></div><div class="cd dash" style="border-radius:8px;text-align:center"><h5 style="text-align:left">페어 신청 이력 <span class="gry">0건</span></h5><p class="gry" style="margin:18px 0">페어 신청 이력이 없습니다.</p></div></div></div></div></div></section><section class="s "><h2>2. 화면 규칙</h2><div class="scroll"><table class="t stack"><thead><tr><th>항목</th><th>내용</th><th>상태</th></tr></thead><tbody><tr><td data-l="항목">위치</td><td data-l="내용">크리에이터 심사 상세 맨 아래</td><td data-l="상태"><span class="st">확정</span></td></tr><tr><td data-l="항목">내용</td><td data-l="내용">유저 조회 상세 하단의 페어 신청 이력을 그대로 가져옴</td><td data-l="상태"><span class="st">확정</span></td></tr><tr><td data-l="항목">정렬</td><td data-l="내용">신청일 최신순. 10건이 넘으면 "더 보기"</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">보기 버튼</td><td data-l="내용">해당 참가신청 상세를 새 탭으로 엶. 심사 중이던 화면은 유지됨</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">도면 상태 열</td><td data-l="내용">검수 중, 공개, 행사 종료, 없음으로 보여줌. 도면 진행 여부를 바로 보려는 요청 목적에 맞춤</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">공유 안내</td><td data-l="내용">검수 중이거나 공개된 신청이 있을 때만 표 위에 보여줌. 심사 버튼을 막지는 않음</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">불러오기 실패</td><td data-l="내용">표 자리에 "이력을 불러오지 못했습니다"와 다시 시도 버튼을 둠. 위쪽 심사 기능은 계속 쓸 수 있음</td><td data-l="상태"><span class="st d">제안</span></td></tr></tbody></table></div></section><section class="s "><h2>3. 바꾸지 않는 것</h2><ul><li>유저 조회 상세의 이력 표</li><li>심사 승인, 보완 요청 등 기존 버튼과 권한</li><li>참가자에게 보이는 화면</li></ul></section><section class="s tbd"><h2>4. 정해야 할 것</h2><div class="qq"><h3>4.1 도면 상태를 함께 보여줄지<span class="who">기획 결정 · 1/10 전</span></h3><div class="opt"><div><b>A. 도면 상태 열과 안내 추가 (추천)</b>한 화면에서 사무국 공유 여부를 판단함. 도면 상태 값을 새로 불러와야 함</div><div><b>B. 기존 이력 표만 추가</b>개발이 가장 작음. 도면 진행 여부는 따로 확인해야 함</div></div></div><div class="qq"><h3>4.2 취소된 신청도 보여줄지<span class="who">기획 결정</span></h3><div class="opt"><div><b>A. 모두 보여줌 (추천)</b>유저 조회와 같은 결과라 헷갈리지 않음</div><div><b>B. 진행 중인 신청만</b>표가 짧아짐. 유저 조회와 건수가 달라 보임</div></div></div></section><section class="s "><h2>5. 데이먼 확인 요청</h2><ol><li>유저 조회 하단의 이력 표를 같은 부품으로 다시 쓸 수 있는지. 실제 열 이름은 그 표를 기준으로 하고, 목업의 열은 참고용임.</li><li>도면 검수 중, 공개 여부를 신청 건별로 알 수 있는 값이 있는지.</li><li>심사 상세의 크리에이터와 신청 이력을 회원 번호로 바로 연결할 수 있는지.</li></ol></section><section class="s "><h2>6. 배포 전 확인</h2><ul><li>같은 회원의 유저 조회 이력과 건수, 순서가 같은지</li><li>이력이 없는 회원에서 빈 문구가 나오는지</li><li>기업으로 신청한 크리에이터의 이력도 나오는지</li></ul></section>
+<footer class="end">화면의 이름, 금액, 날짜, 코드는 설명용 예시임. 주황색 표시는 이번에 바뀌거나 아직 정하지 않은 곳임.</footer>
+</main></body></html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>이미지 워터마크</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>@font-face{font-family:NSN;font-weight:400;src:local("NanumSquareNeoOTF-Rg"),url(../fonts/neo-400.woff2) format("woff2")}
+@font-face{font-family:NSN;font-weight:700;src:local("NanumSquareNeoOTF-Bd"),url(../fonts/neo-700.woff2) format("woff2")}
+@font-face{font-family:NSN;font-weight:800;src:local("NanumSquareNeoOTF-Eb"),url(../fonts/neo-800.woff2) format("woff2")}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:#f1f5f9;color:#141a22;font:400 15px/1.65 NSN,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:36px 20px 80px}
+a{color:#1d5fd1;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #308cf7;outline-offset:2px}
+header.top{margin-bottom:20px}
+header.top h1{font-size:clamp(24px,4vw,32px);line-height:1.25;font-weight:800;margin:6px 0 8px}
+.meta{color:#5b6675;font-size:13px;margin:0}
+.sum{background:#111;color:#fff;border-radius:8px;padding:20px 22px;margin:18px 0}
+.sum b{font-weight:800}.sum p{margin:0 0 6px}.sum p:first-child{font-size:18px;font-weight:800;line-height:1.45;margin-bottom:10px}
+.sum a{color:#9ccbff}
+section.s{background:#fff;border:1px solid #e1e6ec;border-radius:8px;padding:24px 22px;margin:16px 0}
+section.s>h2{font-size:19px;line-height:1.35;font-weight:800;margin:0 0 12px}
+section.s h3{font-size:15px;font-weight:800;margin:24px 0 8px}
+section.s p{margin:0 0 10px;max-width:74ch}
+section.s ul,section.s ol{margin:0 0 10px;padding-left:20px}section.s li{margin:3px 0}
+.cap{font-size:13px;color:#5b6675;margin:8px 0 0!important}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+table.t th,table.t td{border-bottom:1px solid #e6eaf0;padding:9px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:#f5f7fa;font-weight:700;border-bottom-color:#cfd6df}
+table.t td:first-child{font-weight:700}
+.st{display:inline-block;font-size:12px;line-height:18px;font-weight:700;border-radius:3px;padding:0 6px;white-space:nowrap;background:#e8f3ec;color:#17663a}
+.st.q{background:#fff1d6;color:#8a5200}.st.d{background:#e9eefb;color:#23479c}
+.tbd{border:2px dashed #e08a00!important;background:#fffdf8!important}
+.qq{border-top:1px solid #f0dcb8;padding:14px 0 6px}.qq:first-of-type{border-top:0;padding-top:4px}
+.qq h3{margin:0 0 8px!important}.qq .who{font-weight:400;font-size:12.5px;color:#8a5200;margin-left:6px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.opt>div{border:1px solid #ecd9b4;border-radius:6px;background:#fff;padding:10px 12px;font-size:13.5px;line-height:1.55}
+.opt b{display:block;font-weight:800}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d5fd1;color:#fff;font-size:11.5px;line-height:1;font-weight:800;flex:none;vertical-align:middle}
+section.s .flow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.flow li{flex:1 1 130px;border:1px solid #d7dee7;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.5;margin:0;background:#fff}
+.flow li b{display:block;font-weight:800;font-size:13.5px}.flow li.new{border-color:#308cf7;background:rgba(48,140,247,.07)}
+.dash{border:2px dashed #e08a00!important;border-radius:4px;padding:10px 12px}
+nav.toc{font-size:13px;display:flex;gap:6px 14px;flex-wrap:wrap}
+/* frames */
+.frames{display:flex;flex-wrap:wrap;gap:22px 18px;align-items:flex-start;margin:12px 0 4px}
+.fr{flex:0 1 304px;width:304px;max-width:100%}
+.fr>.ft{font-size:13px;font-weight:700;margin:0 0 6px;display:flex;gap:6px;align-items:center}
+.fr.w{flex:1 1 100%;width:100%}
+/* OCREO homepage */
+.ph{border:1px solid #c9d1db;border-radius:14px;overflow:hidden;background:#fff;color:#000;font-size:14px;line-height:20px;box-shadow:0 2px 10px rgba(20,30,45,.06)}
+.ph .gn{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(0,0,0,.1);font-weight:800;font-size:15px}
+.ph .bd{padding:18px 16px 20px;position:relative}
+.ph h4{font-size:18px;line-height:24px;font-weight:800;margin:0 0 6px}
+.ph h5{font-size:15px;line-height:20px;font-weight:800;margin:0 0 8px}
+.ph p{margin:0 0 10px;color:#4d4d4d}
+.ph .bar{height:8px;background:#f7f7f7;margin:18px -16px}
+.kv{margin:0}.kv>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.05);font-size:13px;align-items:center}
+.kv dt{font-weight:700;flex:0 0 auto;max-width:55%}.kv dd{margin:0;color:rgba(0,0,0,.7);text-align:right;display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.pill{background:#f0f0f0;border:0;border-radius:999px;font-size:12px;line-height:24px;padding:0 10px;font-weight:700;white-space:nowrap;color:#000}
+button.pill{cursor:pointer}
+.pill.n{background:#308cf7;color:#fff}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border-radius:4px;border:1px solid #000;background:#000;color:#fff;font-weight:700;font-size:14px;margin-top:8px;padding:0 10px;text-align:center}
+button.b{cursor:pointer}.b.o{background:#fff;color:#000;border-color:rgba(0,0,0,.15)}.b.x,.b:disabled{background:rgba(0,0,0,.05);color:rgba(0,0,0,.35);border-color:transparent;cursor:default}.b.r{background:#fff;color:#ff003d;border-color:rgba(255,0,61,.35)}
+.bs{display:flex;gap:8px}.bs .b{flex:1}
+.lb{display:inline-block;border:1px solid rgba(0,0,0,.2);border-radius:2px;font-size:11px;line-height:16px;padding:0 5px;font-weight:700;color:#4d4d4d;white-space:nowrap;background:#fff}
+.lb.k{background:#000;color:#fff;border-color:#000}.lb.bl{color:#308cf7;border-color:#308cf7}.lb.rd{color:#ff003d;border-color:#ff003d}
+.f{display:block;margin:0 0 12px;font-size:13px;font-weight:700}.f i{color:#ff003d;font-style:normal}
+.f .in,.f input,.f select{display:flex;align-items:center;width:100%;min-height:44px;background:#f5f5f5;border:1px solid transparent;border-radius:4px;padding:0 12px;font-weight:400;font-size:14px;margin-top:6px;color:#000}
+.f .in.ph0{color:#999}.f .in.dis{color:#999}
+.f small{display:block;font-weight:400;color:#666;margin-top:4px;font-size:12px;line-height:17px}.f small.e{color:#ff003d}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:19px;margin:8px 0}
+.ck::before{content:"";flex:0 0 18px;height:18px;border:1px solid rgba(0,0,0,.25);border-radius:3px;background:#fff}.ck u{white-space:nowrap}.ck.on::before{content:"✓";background:#000;color:#fff;text-align:center;font-size:12px;line-height:17px}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.ch span{border:1px solid rgba(0,0,0,.12);border-radius:4px;padding:8px 12px;font-size:13px;line-height:18px}.ch .on{border-color:#308cf7;background:rgba(48,140,247,.07);font-weight:700}
+.nt{background:#f7f7f7;border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:19px;color:#4d4d4d;margin:12px 0}
+.nt.r{background:rgba(255,0,61,.05);color:#b5002b}.nt.bl{background:rgba(48,140,247,.07);color:#134f96}
+.dim{background:rgba(0,0,0,.45);padding:26px 14px;margin:0}
+.dg{background:#fff;border-radius:6px;padding:20px;max-width:340px;margin:0 auto;color:#000}
+.am{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}.am b{font-weight:800}.am.t{border-top:1px solid rgba(0,0,0,.12);margin-top:6px;padding-top:10px;font-weight:800;font-size:15px}
+.am.new{background:#ffeccb;margin:2px -6px;padding:4px 6px;border-radius:3px}
+.red{color:#ff003d}.blu{color:#308cf7}.gry{color:#777}
+.box{background:#f7f7f7;border-radius:6px;padding:12px 14px;margin:8px 0 14px}.box.bl{background:rgba(48,140,247,.07)}.box.rd{background:rgba(255,0,61,.05)}
+.qr{width:140px;height:140px;margin:10px auto;display:block}
+.toast{background:#000;color:#fff;border-radius:4px;padding:11px 14px;font-size:13px;margin-top:12px}
+.pcw{border:1px solid #c9d1db;border-radius:8px;background:#fff;overflow:hidden;color:#000}
+.pcw .g{height:46px;border-bottom:1px solid rgba(0,0,0,.1);display:flex;gap:20px;align-items:center;padding:0 20px;font-size:12.5px;white-space:nowrap;overflow:hidden}.pcw .g b{font-weight:800;font-size:16px;margin-right:8px}
+/* admin */
+.ad{display:grid;grid-template-columns:148px minmax(0,1fr);border:1px solid #c9d1db;border-radius:8px;overflow:hidden;background:#f3f5f9;font-size:13px;line-height:19px;color:#1a2433}
+.ad>aside{background:#0b1a33;color:#b9c4d8;padding:14px 10px;font-size:12px}.ad>aside b{display:block;color:#fff;font-size:14px;margin:0 6px 12px;font-weight:800}.ad>aside b i{background:#2563eb;font-style:normal;font-size:9px;padding:1px 4px;border-radius:3px;margin-left:4px;vertical-align:middle}
+.ad>aside span{display:block;padding:6px 8px;border-radius:4px}.ad>aside .on{background:#2563eb;color:#fff;font-weight:700}
+.ad>div{padding:16px}
+.ad h4{font-size:16px;font-weight:800;margin:0 0 12px;line-height:22px}
+.cd{background:#fff;border:1px solid #dfe5ee;border-radius:8px;padding:14px 16px;margin-bottom:12px}.cd h5{margin:0 0 10px;font-size:14px;font-weight:800}
+.ad table,.at{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff}.ad th,.ad td,.at th,.at td{border-bottom:1px solid #e6eaf0;padding:8px 9px;text-align:left;white-space:nowrap}.ad th,.at th{background:#f7f9fc;font-weight:700;color:#4a5668}
+.newc{background:rgba(48,140,247,.09)!important}
+.ab{display:inline-flex;align-items:center;min-height:30px;border:1px solid #cdd5e0;background:#fff;border-radius:5px;padding:0 11px;font-size:12.5px;font-weight:700;white-space:nowrap;color:#1a2433}
+button.ab{cursor:pointer}.ab.k{background:#111;color:#fff;border-color:#111}.ab.bl{background:#2563eb;color:#fff;border-color:#2563eb}.ab.rd{color:#d01440;border-color:#f0b3c1}.ab.dis{color:#a6afbb;background:#f3f5f8}
+.ai{display:inline-flex;align-items:center;min-height:34px;border:1px solid #cdd5e0;background:#fff;border-radius:5px;padding:0 10px;min-width:120px}.ai.dis{background:#eef1f5;color:#8b95a3}
+.rw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.tg{width:42px;height:24px;border-radius:12px;background:#c3cbd6;border:0;position:relative;cursor:pointer;flex:none}.tg::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}.tg[aria-checked=true]{background:#2563eb}.tg[aria-checked=true]::after{left:21px}
+.sb{display:inline-block;border-radius:3px;font-size:11.5px;line-height:18px;padding:0 6px;font-weight:700;background:#e7ebf1;color:#4a5668}.sb.g{background:#dff3e6;color:#17663a}.sb.o{background:#fff0d1;color:#8a5200}.sb.r{background:#fde4ea;color:#b5002b}.sb.u{background:#e0ebff;color:#1c4fc0}
+.md{background:#fff;border-radius:10px;border:1px solid #d5dce6;max-width:540px;margin:0 auto;box-shadow:0 8px 28px rgba(15,25,45,.14);font-size:13px;color:#1a2433}.md>h4{margin:0;padding:14px 18px;border-bottom:1px solid #e6eaf0;font-size:15px;font-weight:800}.md>div{padding:14px 18px}.md>footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #e6eaf0}
+.fl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;align-items:center;margin:0 0 10px}.fl>span{font-weight:700}
+.rd0{display:inline-flex;gap:6px;align-items:center;margin-right:14px}.rd0::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid #9aa5b4;background:#fff}.rd0.on::before{border:4.5px solid #2563eb}
+footer.end{color:#5b6675;font-size:13px;margin-top:22px}
+@media(max-width:640px){main{padding:22px 16px 60px}section.s{padding:18px 14px}.ad{grid-template-columns:1fr}.ad>aside{display:none}.ad>div{padding:12px}.fr{width:100%;flex-basis:100%}
+.stack thead{display:none}.stack tr{display:block;border-bottom:1px solid #cfd6df;padding:8px 0}.stack td{display:block;border:0!important;padding:3px 0!important}.stack td:not(:first-child)::before{content:attr(data-l) " ";font-size:12px;color:#5b6675;display:block}.fl{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.ix table{table-layout:fixed}.ix th:nth-child(1){width:44%}.ix th:nth-child(2){width:22%}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;font-size:13.5px}.seg>span{font-weight:700;flex:0 0 96px}
+.seg button{min-height:44px;border:1px solid #c6cfda;background:#fff;border-radius:6px;padding:0 14px;cursor:pointer}.seg button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.im{position:relative;border-radius:4px;overflow:hidden;container-type:inline-size}.im>span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:7.5cqw;line-height:1.2;white-space:nowrap;transform:rotate(-24deg);color:#555;opacity:.15;pointer-events:none}.im:not(.wm)>span{display:none}
+.im.dark svg{filter:invert(1) hue-rotate(180deg)}.im.dark>span{color:#aaa}
+span.tg[data-on="1"]::after{left:21px}
+</style></head><body><main>
+<header class="top"><h1>이미지 워터마크</h1><p class="meta">OCH-1591 · 1/10 릴리즈 · 작성 2026.12.30 · 개발 데이먼</p></header>
+<div class="sum"><p>포트폴리오와 페어스토리 이미지에 워터마크를 기본으로 표시하고, 작가가 끌 수 있게 함.</p><p>원본을 따로 보관해 언제든 되돌릴 수 있음.</p><p><b>정할 것 4가지:</b> 진하기, 넣을 이름, 기존 게시물 적용 방법, 목록 이미지 적용</p></div>
+<section class="s "><h2>1. 적용 범위</h2><div class="scroll"><table class="t stack"><thead><tr><th>화면</th><th>할 일</th><th>근거</th></tr></thead><tbody><tr><td data-l="화면">페어스토리 업로드</td><td data-l="할 일">워터마크 토글. 디자인이 이미 있음</td><td data-l="근거">Figma 디자인</td></tr><tr><td data-l="화면">포트폴리오 작품 업로드</td><td data-l="할 일">같은 토글을 공개 범위 아래에 추가</td><td data-l="근거">Figma 자리만 있음, 이 문서에서 채움</td></tr><tr><td data-l="화면">두 화면의 수정</td><td data-l="할 일">저장된 값을 보여주고 다시 켜고 끌 수 있음</td><td data-l="근거">Jira 댓글: 되돌리기 가능</td></tr><tr><td data-l="화면">목록, 상세 보기</td><td data-l="할 일">켜진 게시물에만 워터마크를 얹어 보여줌</td><td data-l="근거">이 문서에서 채움</td></tr><tr><td data-l="화면">기존 게시물</td><td data-l="할 일">워터마크를 적용함</td><td data-l="근거">Jira 댓글</td></tr></tbody></table></div><p class="cap">Jira 본문의 "한 번 적용하면 원복 불가" 안내는 이후 댓글에서 되돌릴 수 있는 것으로 바뀌어 넣지 않음.</p></section><section class="s "><h2>2. 워터마크 모양</h2><p>버튼으로 진하기와 이미지 밝기를 바꿔 비교할 수 있음.</p><div class="seg" role="group" aria-label="워터마크"><span>워터마크</span><button type="button" data-k="on" aria-pressed="true">켬</button><button type="button" data-k="off" aria-pressed="false">끔</button></div><div class="seg" role="group" aria-label="진하기"><span>진하기</span><button type="button" data-k=".12" aria-pressed="false">12% (정책 초안)</button><button type="button" data-k=".15" aria-pressed="true">15% (개발서버)</button><button type="button" data-k=".3" aria-pressed="false">30% (초기 테스트)</button></div><div class="seg" role="group" aria-label="작품 배경"><span>작품 배경</span><button type="button" data-k="l" aria-pressed="true">밝은 작품</button><button type="button" data-k="d" aria-pressed="false">어두운 작품</button></div><div style="max-width:560px" id="demo"><div class="im wm"><svg viewBox="0 0 300 220" style="display:block;width:100%" role="img" aria-label="예시 작품"><g class="lt"><rect width="300" height="220" fill="#fbfaf6"/><circle cx="205" cy="74" r="40" fill="#f6b73c"/><path d="M0 220V150q60-50 120-14t180-26v110z" fill="#3f8f7b"/><path d="M0 220v-34q80-36 150-10t150-16v60z" fill="#235e57"/><path d="M62 150v-46m0 20l-18-16m18 6l16-18" stroke="#5b3b2a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="62" cy="88" r="26" fill="#e4572e"/></g></svg><span>@오크작가 × OCREO</span></div></div><ul><li>가운데에 대각선(약 24도)으로 한 번 넣고, 글자 크기는 이미지 폭에 맞춰 자동으로 바뀜.</li><li>회색 글자를 쓰고 그림자는 넣지 않음. 흰 배경과 어두운 배경 모두에서 확인한 뒤 진하기를 확정함.</li></ul></section><section class="s "><h2>3. 화면 목업</h2><div class="frames"><div class="fr"><p class="ft"><span class="mk">1</span> 포트폴리오 작품 업로드</p><div class="ph"><div class="gn"><span>OCREO</span><span class="gry" style="font-size:12px;font-weight:400">메뉴</span></div><div class="bd"><h4>작품 업로드</h4><div class="im wm"><svg viewBox="0 0 300 220" style="display:block;width:100%" role="img" aria-label="예시 작품"><g class="lt"><rect width="300" height="220" fill="#fbfaf6"/><circle cx="205" cy="74" r="40" fill="#f6b73c"/><path d="M0 220V150q60-50 120-14t180-26v110z" fill="#3f8f7b"/><path d="M0 220v-34q80-36 150-10t150-16v60z" fill="#235e57"/><path d="M62 150v-46m0 20l-18-16m18 6l16-18" stroke="#5b3b2a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="62" cy="88" r="26" fill="#e4572e"/></g></svg><span>@오크작가 × OCREO</span></div><span class="f" style="margin-top:12px">작품 분야 <i>*</i><span class="in">일러스트</span></span><span class="f">태그<span class="in ph0">태그 입력 (최대 10개)</span></span><h5>공개 범위</h5><div class="ch"><span class="on">전체 공개</span><span>바이어 공개</span></div><div class="dash" style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin:12px 0"><span><b style="font-size:13px;font-weight:700">저작권 워터마크 표시</b><br><span class="gry" style="font-size:12px">업로드한 이미지에 워터마크를 자동 표시해요</span></span><span class="tg" style="background:#000" data-on="1"></span></div><span class="b">업로드하기</span></div></div></div><div class="fr"><p class="ft"><span class="mk">2</span> 수정: 끄는 경우</p><div class="ph"><div class="gn"><span>OCREO</span><span class="gry" style="font-size:12px;font-weight:400">메뉴</span></div><div class="bd"><h4>작품 수정</h4><div class="im "><svg viewBox="0 0 300 220" style="display:block;width:100%" role="img" aria-label="예시 작품"><g class="lt"><rect width="300" height="220" fill="#fbfaf6"/><circle cx="205" cy="74" r="40" fill="#f6b73c"/><path d="M0 220V150q60-50 120-14t180-26v110z" fill="#3f8f7b"/><path d="M0 220v-34q80-36 150-10t150-16v60z" fill="#235e57"/><path d="M62 150v-46m0 20l-18-16m18 6l16-18" stroke="#5b3b2a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="62" cy="88" r="26" fill="#e4572e"/></g></svg><span>@오크작가 × OCREO</span></div><div class="dash" style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin:12px 0"><span><b style="font-size:13px;font-weight:700">저작권 워터마크 표시</b><br><span class="gry" style="font-size:12px">업로드한 이미지에 워터마크를 자동 표시해요</span></span><span class="tg" style="background:#c3cbd6" data-on="0"></span></div><div class="nt">워터마크 없이 공개됩니다. 언제든 다시 켤 수 있습니다.</div><span class="b">저장하기</span></div></div></div><div class="fr"><p class="ft"><span class="mk">3</span> 상세 보기</p><div class="ph"><div class="gn"><span>OCREO</span><span class="gry" style="font-size:12px;font-weight:400">메뉴</span></div><div class="bd"><div class="im wm"><svg viewBox="0 0 300 220" style="display:block;width:100%" role="img" aria-label="예시 작품"><g class="lt"><rect width="300" height="220" fill="#fbfaf6"/><circle cx="205" cy="74" r="40" fill="#f6b73c"/><path d="M0 220V150q60-50 120-14t180-26v110z" fill="#3f8f7b"/><path d="M0 220v-34q80-36 150-10t150-16v60z" fill="#235e57"/><path d="M62 150v-46m0 20l-18-16m18 6l16-18" stroke="#5b3b2a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="62" cy="88" r="26" fill="#e4572e"/></g></svg><span>@오크작가 × OCREO</span></div><h4 style="margin-top:14px">산책하는 오후</h4><p>오크작가</p><div class="ch"><span>일러스트</span><span>풍경</span></div></div></div></div></div><div class="frames"><div class="fr"><p class="ft"><span class="mk">4</span> 활동명이 없는 경우</p><div class="ph"><div class="gn"><span>OCREO</span><span class="gry" style="font-size:12px;font-weight:400">메뉴</span></div><div class="bd"><div class="im wm"><svg viewBox="0 0 300 220" style="display:block;width:100%" role="img" aria-label="예시 작품"><g class="lt"><rect width="300" height="220" fill="#fbfaf6"/><circle cx="205" cy="74" r="40" fill="#f6b73c"/><path d="M0 220V150q60-50 120-14t180-26v110z" fill="#3f8f7b"/><path d="M0 220v-34q80-36 150-10t150-16v60z" fill="#235e57"/><path d="M62 150v-46m0 20l-18-16m18 6l16-18" stroke="#5b3b2a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="62" cy="88" r="26" fill="#e4572e"/></g></svg><span>OCREO</span></div><p class="gry" style="margin-top:10px;font-size:12.5px">활동명이 비어 있으면 OCREO만 넣음.</p></div></div></div><div class="fr"><p class="ft"><span class="mk">5</span> 기존 게시물 안내 (첫 접속)</p><div class="ph"><div class="dim"><div class="dg"><h5>작품 보호를 위해 워터마크가 적용됩니다</h5><p>이미 올린 포트폴리오와 페어스토리에도 워터마크가 표시됩니다. 게시물 수정에서 끌 수 있습니다.</p><div class="bs"><span class="b o">확인</span><span class="b">내 작품 보기</span></div></div></div></div></div><div class="fr"><p class="ft"><span class="mk">6</span> 적용에 실패한 경우</p><div class="ph"><div class="gn"><span>OCREO</span><span class="gry" style="font-size:12px;font-weight:400">메뉴</span></div><div class="bd"><div class="nt r">워터마크를 표시하지 못했습니다. 이미지는 저장되었고, 처리되는 동안 다른 사람에게 보이지 않습니다.</div><div class="im "><svg viewBox="0 0 300 220" style="display:block;width:100%" role="img" aria-label="예시 작품"><g class="lt"><rect width="300" height="220" fill="#fbfaf6"/><circle cx="205" cy="74" r="40" fill="#f6b73c"/><path d="M0 220V150q60-50 120-14t180-26v110z" fill="#3f8f7b"/><path d="M0 220v-34q80-36 150-10t150-16v60z" fill="#235e57"/><path d="M62 150v-46m0 20l-18-16m18 6l16-18" stroke="#5b3b2a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="62" cy="88" r="26" fill="#e4572e"/></g></svg><span>@오크작가 × OCREO</span></div><span class="b o">다시 시도</span></div></div></div></div></section><section class="s "><h2>4. 규칙</h2><div class="scroll"><table class="t stack"><thead><tr><th>항목</th><th>내용</th><th>상태</th></tr></thead><tbody><tr><td data-l="항목">기본값</td><td data-l="내용">새로 올리는 게시물은 켬</td><td data-l="상태"><span class="st">확정</span></td></tr><tr><td data-l="항목">끄기</td><td data-l="내용">작가가 업로드와 수정 화면에서 끌 수 있음</td><td data-l="상태"><span class="st">확정</span></td></tr><tr><td data-l="항목">원본 보관</td><td data-l="내용">원본은 그대로 저장하고, 보여줄 때 쓰는 이미지에만 워터마크를 넣음. 그래야 되돌릴 수 있음</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">단위</td><td data-l="내용">게시물 하나에 한 번 정함. 이미지가 여러 장이면 모두 같게 적용</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">본인이 볼 때</td><td data-l="내용">다른 사람에게 보이는 모습 그대로 보여줌</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">이름이 바뀌면</td><td data-l="내용">새로 만드는 이미지부터 새 이름을 씀. 기존 이미지는 다음에 수정하거나 일괄 처리할 때 바뀜</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">공개 이미지 크기</td><td data-l="내용">긴 변 최대 2,000px. 원본 주소는 화면과 공유 미리보기에 노출하지 않음</td><td data-l="상태"><span class="st d">제안</span></td></tr></tbody></table></div></section><section class="s tbd"><h2>5. 정해야 할 것</h2><div class="qq"><h3>5.1 진하기<span class="who">기획 결정 · 1/10 전</span></h3><div class="opt"><div><b>A. 12%</b>작품이 잘 보임. 밝은 작품에서는 거의 보이지 않을 수 있음</div><div><b>B. 15%, 회색 글자</b>개발서버에서 회색 배경에도 보이도록 맞춘 값. 작품을 조금 더 가림</div></div><p class="cap">2번 목업에서 비교 가능함. 정책 초안은 10~12%임.</p></div><div class="qq"><h3>5.2 워터마크에 넣을 이름<span class="who">기획 결정 · 1/10 전</span></h3><div class="opt"><div><b>A. @활동명 × OCREO (추천)</b>작가를 바로 알 수 있음. 긴 이름은 글자가 작아짐</div><div><b>B. OCREO만</b>모든 이미지가 같음. 누구 작품인지는 드러나지 않음</div></div><p class="cap">기업은 활동명 대신 기업명을 씀.</p></div><div class="qq"><h3>5.3 기존 게시물에 적용하는 방법<span class="who">기획 결정 · 1/10 전</span></h3><div class="opt"><div><b>A. 미리 알리고 모두 켬 (추천)</b>공지 후 정한 날짜에 적용함. 화면 5를 보여주고 작가가 끌 수 있음</div><div><b>B. 배포와 동시에 모두 켬</b>가장 빠름. 이미 올린 작품이 갑자기 달라져 문의가 올 수 있음</div></div></div><div class="qq"><h3>5.4 목록의 작은 이미지에도 넣을지<span class="who">기획 결정</span></h3><div class="opt"><div><b>A. 상세에서만</b>목록이 깔끔함. 작은 이미지는 그대로 저장될 수 있음</div><div><b>B. 목록과 상세 모두</b>보호 범위가 넓음. 작은 이미지에서는 글자가 뭉쳐 보일 수 있음</div></div></div></section><section class="s "><h2>6. 데이먼 확인 요청</h2><ol><li>기존 이미지의 원본이 모두 남아 있는지. 원본이 없는 이미지는 되돌릴 수 없으므로 적용 전에 개수를 확인해야 함.</li><li>보여줄 때마다 합성할지, 업로드할 때 미리 만들어둘지. 토글을 바꿨을 때 이전 이미지가 계속 보이지 않아야 함.</li><li>전체 기존 게시물 수와 일괄 처리 방법.</li><li>움직이는 이미지(GIF)와 투명 배경 PNG에서도 정상으로 보이는지.</li><li>공유 미리보기 이미지에도 워터마크가 적용되는지.</li></ol></section><section class="s "><h2>7. 배포 전 확인</h2><ul><li>새 업로드는 기본으로 켜져 있는지</li><li>끄고 저장한 뒤 상세와 목록에서 사라지는지, 다시 켜면 돌아오는지</li><li>흰색, 검은색, 복잡한 배경 이미지에서 글자가 보이는지</li><li>세로로 긴 이미지와 아주 작은 이미지에서 글자가 잘리지 않는지</li><li>원본 이미지 주소가 화면에서 드러나지 않는지</li></ul></section>
+<footer class="end">화면의 이름, 금액, 날짜, 코드는 설명용 예시임. 주황색 표시는 이번에 바뀌거나 아직 정하지 않은 곳임.</footer>
+</main><script>{
+const d=document.getElementById('demo'),w=d.querySelector('span'),K=[v=>w.style.display=v==='on'?'grid':'none',v=>w.style.opacity=v,v=>d.firstElementChild.classList.toggle('dark',v==='d')];
+document.querySelectorAll('.seg').forEach((s,i)=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));K[i](b.dataset.k)}));w.style.opacity=.15;
+}</script></body></html>

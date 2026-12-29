@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>어드민 국가 정보</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>@font-face{font-family:NSN;font-weight:400;src:local("NanumSquareNeoOTF-Rg"),url(../fonts/neo-400.woff2) format("woff2")}
+@font-face{font-family:NSN;font-weight:700;src:local("NanumSquareNeoOTF-Bd"),url(../fonts/neo-700.woff2) format("woff2")}
+@font-face{font-family:NSN;font-weight:800;src:local("NanumSquareNeoOTF-Eb"),url(../fonts/neo-800.woff2) format("woff2")}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:#f1f5f9;color:#141a22;font:400 15px/1.65 NSN,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:36px 20px 80px}
+a{color:#1d5fd1;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #308cf7;outline-offset:2px}
+header.top{margin-bottom:20px}
+header.top h1{font-size:clamp(24px,4vw,32px);line-height:1.25;font-weight:800;margin:6px 0 8px}
+.meta{color:#5b6675;font-size:13px;margin:0}
+.sum{background:#111;color:#fff;border-radius:8px;padding:20px 22px;margin:18px 0}
+.sum b{font-weight:800}.sum p{margin:0 0 6px}.sum p:first-child{font-size:18px;font-weight:800;line-height:1.45;margin-bottom:10px}
+.sum a{color:#9ccbff}
+section.s{background:#fff;border:1px solid #e1e6ec;border-radius:8px;padding:24px 22px;margin:16px 0}
+section.s>h2{font-size:19px;line-height:1.35;font-weight:800;margin:0 0 12px}
+section.s h3{font-size:15px;font-weight:800;margin:24px 0 8px}
+section.s p{margin:0 0 10px;max-width:74ch}
+section.s ul,section.s ol{margin:0 0 10px;padding-left:20px}section.s li{margin:3px 0}
+.cap{font-size:13px;color:#5b6675;margin:8px 0 0!important}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+table.t th,table.t td{border-bottom:1px solid #e6eaf0;padding:9px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:#f5f7fa;font-weight:700;border-bottom-color:#cfd6df}
+table.t td:first-child{font-weight:700}
+.st{display:inline-block;font-size:12px;line-height:18px;font-weight:700;border-radius:3px;padding:0 6px;white-space:nowrap;background:#e8f3ec;color:#17663a}
+.st.q{background:#fff1d6;color:#8a5200}.st.d{background:#e9eefb;color:#23479c}
+.tbd{border:2px dashed #e08a00!important;background:#fffdf8!important}
+.qq{border-top:1px solid #f0dcb8;padding:14px 0 6px}.qq:first-of-type{border-top:0;padding-top:4px}
+.qq h3{margin:0 0 8px!important}.qq .who{font-weight:400;font-size:12.5px;color:#8a5200;margin-left:6px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.opt>div{border:1px solid #ecd9b4;border-radius:6px;background:#fff;padding:10px 12px;font-size:13.5px;line-height:1.55}
+.opt b{display:block;font-weight:800}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d5fd1;color:#fff;font-size:11.5px;line-height:1;font-weight:800;flex:none;vertical-align:middle}
+section.s .flow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.flow li{flex:1 1 130px;border:1px solid #d7dee7;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.5;margin:0;background:#fff}
+.flow li b{display:block;font-weight:800;font-size:13.5px}.flow li.new{border-color:#308cf7;background:rgba(48,140,247,.07)}
+.dash{border:2px dashed #e08a00!important;border-radius:4px;padding:10px 12px}
+nav.toc{font-size:13px;display:flex;gap:6px 14px;flex-wrap:wrap}
+/* frames */
+.frames{display:flex;flex-wrap:wrap;gap:22px 18px;align-items:flex-start;margin:12px 0 4px}
+.fr{flex:0 1 304px;width:304px;max-width:100%}
+.fr>.ft{font-size:13px;font-weight:700;margin:0 0 6px;display:flex;gap:6px;align-items:center}
+.fr.w{flex:1 1 100%;width:100%}
+/* OCREO homepage */
+.ph{border:1px solid #c9d1db;border-radius:14px;overflow:hidden;background:#fff;color:#000;font-size:14px;line-height:20px;box-shadow:0 2px 10px rgba(20,30,45,.06)}
+.ph .gn{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(0,0,0,.1);font-weight:800;font-size:15px}
+.ph .bd{padding:18px 16px 20px;position:relative}
+.ph h4{font-size:18px;line-height:24px;font-weight:800;margin:0 0 6px}
+.ph h5{font-size:15px;line-height:20px;font-weight:800;margin:0 0 8px}
+.ph p{margin:0 0 10px;color:#4d4d4d}
+.ph .bar{height:8px;background:#f7f7f7;margin:18px -16px}
+.kv{margin:0}.kv>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.05);font-size:13px;align-items:center}
+.kv dt{font-weight:700;flex:0 0 auto;max-width:55%}.kv dd{margin:0;color:rgba(0,0,0,.7);text-align:right;display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.pill{background:#f0f0f0;border:0;border-radius:999px;font-size:12px;line-height:24px;padding:0 10px;font-weight:700;white-space:nowrap;color:#000}
+button.pill{cursor:pointer}
+.pill.n{background:#308cf7;color:#fff}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border-radius:4px;border:1px solid #000;background:#000;color:#fff;font-weight:700;font-size:14px;margin-top:8px;padding:0 10px;text-align:center}
+button.b{cursor:pointer}.b.o{background:#fff;color:#000;border-color:rgba(0,0,0,.15)}.b.x,.b:disabled{background:rgba(0,0,0,.05);color:rgba(0,0,0,.35);border-color:transparent;cursor:default}.b.r{background:#fff;color:#ff003d;border-color:rgba(255,0,61,.35)}
+.bs{display:flex;gap:8px}.bs .b{flex:1}
+.lb{display:inline-block;border:1px solid rgba(0,0,0,.2);border-radius:2px;font-size:11px;line-height:16px;padding:0 5px;font-weight:700;color:#4d4d4d;white-space:nowrap;background:#fff}
+.lb.k{background:#000;color:#fff;border-color:#000}.lb.bl{color:#308cf7;border-color:#308cf7}.lb.rd{color:#ff003d;border-color:#ff003d}
+.f{display:block;margin:0 0 12px;font-size:13px;font-weight:700}.f i{color:#ff003d;font-style:normal}
+.f .in,.f input,.f select{display:flex;align-items:center;width:100%;min-height:44px;background:#f5f5f5;border:1px solid transparent;border-radius:4px;padding:0 12px;font-weight:400;font-size:14px;margin-top:6px;color:#000}
+.f .in.ph0{color:#999}.f .in.dis{color:#999}
+.f small{display:block;font-weight:400;color:#666;margin-top:4px;font-size:12px;line-height:17px}.f small.e{color:#ff003d}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:19px;margin:8px 0}
+.ck::before{content:"";flex:0 0 18px;height:18px;border:1px solid rgba(0,0,0,.25);border-radius:3px;background:#fff}.ck u{white-space:nowrap}.ck.on::before{content:"✓";background:#000;color:#fff;text-align:center;font-size:12px;line-height:17px}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.ch span{border:1px solid rgba(0,0,0,.12);border-radius:4px;padding:8px 12px;font-size:13px;line-height:18px}.ch .on{border-color:#308cf7;background:rgba(48,140,247,.07);font-weight:700}
+.nt{background:#f7f7f7;border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:19px;color:#4d4d4d;margin:12px 0}
+.nt.r{background:rgba(255,0,61,.05);color:#b5002b}.nt.bl{background:rgba(48,140,247,.07);color:#134f96}
+.dim{background:rgba(0,0,0,.45);padding:26px 14px;margin:0}
+.dg{background:#fff;border-radius:6px;padding:20px;max-width:340px;margin:0 auto;color:#000}
+.am{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}.am b{font-weight:800}.am.t{border-top:1px solid rgba(0,0,0,.12);margin-top:6px;padding-top:10px;font-weight:800;font-size:15px}
+.am.new{background:#ffeccb;margin:2px -6px;padding:4px 6px;border-radius:3px}
+.red{color:#ff003d}.blu{color:#308cf7}.gry{color:#777}
+.box{background:#f7f7f7;border-radius:6px;padding:12px 14px;margin:8px 0 14px}.box.bl{background:rgba(48,140,247,.07)}.box.rd{background:rgba(255,0,61,.05)}
+.qr{width:140px;height:140px;margin:10px auto;display:block}
+.toast{background:#000;color:#fff;border-radius:4px;padding:11px 14px;font-size:13px;margin-top:12px}
+.pcw{border:1px solid #c9d1db;border-radius:8px;background:#fff;overflow:hidden;color:#000}
+.pcw .g{height:46px;border-bottom:1px solid rgba(0,0,0,.1);display:flex;gap:20px;align-items:center;padding:0 20px;font-size:12.5px;white-space:nowrap;overflow:hidden}.pcw .g b{font-weight:800;font-size:16px;margin-right:8px}
+/* admin */
+.ad{display:grid;grid-template-columns:148px minmax(0,1fr);border:1px solid #c9d1db;border-radius:8px;overflow:hidden;background:#f3f5f9;font-size:13px;line-height:19px;color:#1a2433}
+.ad>aside{background:#0b1a33;color:#b9c4d8;padding:14px 10px;font-size:12px}.ad>aside b{display:block;color:#fff;font-size:14px;margin:0 6px 12px;font-weight:800}.ad>aside b i{background:#2563eb;font-style:normal;font-size:9px;padding:1px 4px;border-radius:3px;margin-left:4px;vertical-align:middle}
+.ad>aside span{display:block;padding:6px 8px;border-radius:4px}.ad>aside .on{background:#2563eb;color:#fff;font-weight:700}
+.ad>div{padding:16px}
+.ad h4{font-size:16px;font-weight:800;margin:0 0 12px;line-height:22px}
+.cd{background:#fff;border:1px solid #dfe5ee;border-radius:8px;padding:14px 16px;margin-bottom:12px}.cd h5{margin:0 0 10px;font-size:14px;font-weight:800}
+.ad table,.at{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff}.ad th,.ad td,.at th,.at td{border-bottom:1px solid #e6eaf0;padding:8px 9px;text-align:left;white-space:nowrap}.ad th,.at th{background:#f7f9fc;font-weight:700;color:#4a5668}
+.newc{background:rgba(48,140,247,.09)!important}
+.ab{display:inline-flex;align-items:center;min-height:30px;border:1px solid #cdd5e0;background:#fff;border-radius:5px;padding:0 11px;font-size:12.5px;font-weight:700;white-space:nowrap;color:#1a2433}
+button.ab{cursor:pointer}.ab.k{background:#111;color:#fff;border-color:#111}.ab.bl{background:#2563eb;color:#fff;border-color:#2563eb}.ab.rd{color:#d01440;border-color:#f0b3c1}.ab.dis{color:#a6afbb;background:#f3f5f8}
+.ai{display:inline-flex;align-items:center;min-height:34px;border:1px solid #cdd5e0;background:#fff;border-radius:5px;padding:0 10px;min-width:120px}.ai.dis{background:#eef1f5;color:#8b95a3}
+.rw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.tg{width:42px;height:24px;border-radius:12px;background:#c3cbd6;border:0;position:relative;cursor:pointer;flex:none}.tg::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}.tg[aria-checked=true]{background:#2563eb}.tg[aria-checked=true]::after{left:21px}
+.sb{display:inline-block;border-radius:3px;font-size:11.5px;line-height:18px;padding:0 6px;font-weight:700;background:#e7ebf1;color:#4a5668}.sb.g{background:#dff3e6;color:#17663a}.sb.o{background:#fff0d1;color:#8a5200}.sb.r{background:#fde4ea;color:#b5002b}.sb.u{background:#e0ebff;color:#1c4fc0}
+.md{background:#fff;border-radius:10px;border:1px solid #d5dce6;max-width:540px;margin:0 auto;box-shadow:0 8px 28px rgba(15,25,45,.14);font-size:13px;color:#1a2433}.md>h4{margin:0;padding:14px 18px;border-bottom:1px solid #e6eaf0;font-size:15px;font-weight:800}.md>div{padding:14px 18px}.md>footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #e6eaf0}
+.fl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;align-items:center;margin:0 0 10px}.fl>span{font-weight:700}
+.rd0{display:inline-flex;gap:6px;align-items:center;margin-right:14px}.rd0::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid #9aa5b4;background:#fff}.rd0.on::before{border:4.5px solid #2563eb}
+footer.end{color:#5b6675;font-size:13px;margin-top:22px}
+@media(max-width:640px){main{padding:22px 16px 60px}section.s{padding:18px 14px}.ad{grid-template-columns:1fr}.ad>aside{display:none}.ad>div{padding:12px}.fr{width:100%;flex-basis:100%}
+.stack thead{display:none}.stack tr{display:block;border-bottom:1px solid #cfd6df;padding:8px 0}.stack td{display:block;border:0!important;padding:3px 0!important}.stack td:not(:first-child)::before{content:attr(data-l) " ";font-size:12px;color:#5b6675;display:block}.fl{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.ix table{table-layout:fixed}.ix th:nth-child(1){width:44%}.ix th:nth-child(2){width:22%}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;font-size:13.5px}.seg>span{font-weight:700;flex:0 0 96px}
+.seg button{min-height:44px;border:1px solid #c6cfda;background:#fff;border-radius:6px;padding:0 14px;cursor:pointer}.seg button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.im{position:relative;border-radius:4px;overflow:hidden;container-type:inline-size}.im>span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:7.5cqw;line-height:1.2;white-space:nowrap;transform:rotate(-24deg);color:#555;opacity:.15;pointer-events:none}.im:not(.wm)>span{display:none}
+.im.dark svg{filter:invert(1) hue-rotate(180deg)}.im.dark>span{color:#aaa}
+span.tg[data-on="1"]::after{left:21px}
+</style></head><body><main>
+<header class="top"><h1>어드민 국가 정보</h1><p class="meta">OCH-1618 · 2/21 릴리즈 · 작성 2026.12.30 · 개발 데이먼</p></header>
+<div class="sum"><p>전체 유저 조회와 참가 확정 마스터에 국가 열을 추가함.</p><p>엑셀에도 같은 값을 넣고, 국가로 골라볼 수 있게 함.</p><p><b>정할 것 3가지:</b> 국가 기준, 기업의 국가, 골라보기 추가</p></div>
+<section class="s "><h2>1. 어드민 화면</h2><div class="frames"><div class="fr w"><p class="ft"><span class="mk">1</span> 전체 유저 조회</p><div class="ad"><aside><b>OCREO<i>ADMIN</i></b><span class="on">유저 관리</span><span class="">페어 관리</span><span class="">확정 관리</span><span class="">입금 관리</span><span class="">환불 관리</span><span class="">환급 관리</span><span class="">증빙 관리</span><span class="">어드민 관리자</span></aside><div><h4>전체 유저 조회</h4><div class="rw"><span class="ai">회원 유형 전체</span><span class="ai dash">국가 전체</span><span class="ai" style="flex:1">이름, 이메일 검색</span><span class="ab">엑셀 다운로드</span></div><div class="scroll"><table class="at"><thead><tr><th>이름</th><th>활동명</th><th class=newc>국가</th><th>회원 유형</th><th>심사 상태</th><th>가입일</th></tr></thead><tbody><tr><td>김예시</td><td>오크작가</td><td class=newc>대한민국</td><td>크리에이터</td><td><span class="sb g">인증 완료</span></td><td>2026.08.02</td></tr><tr><td>MEI LIN</td><td>Mei</td><td class=newc>대만</td><td>크리에이터</td><td><span class="sb g">인증 완료</span></td><td>2026.09.11</td></tr><tr><td>TOM BAKER</td><td>Tom</td><td class=newc>영국</td><td>일반</td><td><span class="sb">없음</span></td><td>2026.10.03</td></tr><tr><td>박예시</td><td>봄작가</td><td class=newc>확인 필요</td><td>일반</td><td><span class="sb">없음</span></td><td>2025.03.19</td></tr></tbody></table></div></div></div></div></div><div class="frames"><div class="fr w"><p class="ft"><span class="mk">2</span> 참가 확정 마스터</p><div class="ad"><aside><b>OCREO<i>ADMIN</i></b><span class="">유저 관리</span><span class="">페어 관리</span><span class="on">확정 관리</span><span class="">입금 관리</span><span class="">환불 관리</span><span class="">환급 관리</span><span class="">증빙 관리</span><span class="">어드민 관리자</span></aside><div><h4>참가 확정 마스터 · 고양일러스트레이션페어 V.1</h4><div class="rw"><span class="ai">회차 전체</span><span class="ai dash">국가 전체</span><span class="ai" style="flex:1">이름, 이메일 검색</span><span class="ab">엑셀 다운로드</span></div><div class="scroll"><table class="at"><thead><tr><th>신청번호</th><th>참가자명</th><th class=newc>국가</th><th>참가 유형</th><th>부스 번호</th><th>입금 상태</th></tr></thead><tbody><tr><td>G01-0012</td><td>오크작가</td><td class=newc>대한민국</td><td>1인작가</td><td>A12</td><td><span class="sb g">완납</span></td></tr><tr><td>G01-0043</td><td>Mei</td><td class=newc>대만</td><td>1인작가</td><td>B07</td><td><span class="sb o">잔금 대기</span></td></tr><tr><td>G01-0051</td><td>Tom Studio</td><td class=newc>영국</td><td>작가기업</td><td>C01</td><td><span class="sb g">완납</span></td></tr></tbody></table></div></div></div></div></div><div class="frames"><div class="fr w"><p class="ft"><span class="mk">3</span> 국가 선택</p><div class="md"><h4>국가</h4><div><div class="rw"><span class="ai" style="flex:1">국가명 검색</span></div><div class="cd"><div class="ck on">대한민국 <span class="gry">312명</span></div><div class="ck">대만 <span class="gry">28명</span></div><div class="ck">일본 <span class="gry">14명</span></div><div class="ck">확인 필요 <span class="gry">3명</span></div></div></div><footer><span class="ab">초기화</span><span class="ab k">적용</span></footer></div></div></div></section><section class="s "><h2>2. 엑셀</h2><div class="scroll"><table class="t stack"><thead><tr><th>파일</th><th>추가할 열</th><th>위치</th><th>값의 예</th></tr></thead><tbody><tr><td data-l="파일">전체 유저 조회</td><td data-l="추가할 열">국가</td><td data-l="위치">활동명 다음</td><td data-l="값의 예">대한민국, 대만, 확인 필요</td></tr><tr><td data-l="파일">참가 확정 마스터</td><td data-l="추가할 열">국가</td><td data-l="위치">참가자명 다음</td><td data-l="값의 예">대한민국, 대만</td></tr></tbody></table></div><p>화면에서 국가를 골라 내려받으면 그 결과만 저장됨. 이름은 한글로 통일하고 약어를 섞지 않음.</p></section><section class="s "><h2>3. 규칙</h2><div class="scroll"><table class="t stack"><thead><tr><th>항목</th><th>내용</th><th>상태</th></tr></thead><tbody><tr><td data-l="항목">대상 화면</td><td data-l="내용">전체 유저 조회와 참가 확정 마스터</td><td data-l="상태"><span class="st">확정</span></td></tr><tr><td data-l="항목">엑셀</td><td data-l="내용">참가 확정 마스터는 포함하기로 함. 전체 유저 조회도 같게 하는 안</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">대시보드</td><td data-l="내용">국가별 통계는 이번에 만들지 않고 이후에 추가</td><td data-l="상태"><span class="st">확정</span></td></tr><tr><td data-l="항목">값이 없을 때</td><td data-l="내용">"확인 필요"로 표시. 국내로 추정하지 않음</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">정렬</td><td data-l="내용">가나다순. 필터에서는 대한민국을 맨 위에 둠</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">여러 나라 선택</td><td data-l="내용">한 번에 여러 나라를 고를 수 있음</td><td data-l="상태"><span class="st d">제안</span></td></tr><tr><td data-l="항목">수정</td><td data-l="내용">목록에서는 고칠 수 없음</td><td data-l="상태"><span class="st d">제안</span></td></tr></tbody></table></div></section><section class="s tbd"><h2>4. 정해야 할 것</h2><div class="qq"><h3>4.1 어떤 국가를 보여줄지<span class="who">기획 결정 · 2/21 전</span></h3><div class="opt"><div><b>A. 가입할 때 고른 국적 (추천)</b>이미 있는 값이고 국내, 해외 신청 구분과 같음. 사는 곳과 다를 수 있음</div><div><b>B. 휴대폰 국가 번호</b>실제 연락하는 나라에 가까움. 유학생 등은 국적과 다름</div><div><b>C. 신청서의 국가</b>페어마다 최신 값임. 신청하지 않은 회원은 비어 있음</div></div><p class="cap">열 이름은 A면 "국적", B와 C면 "국가"로 써야 뜻이 분명함.</p></div><div class="qq"><h3>4.2 기업의 국가<span class="who">기획 결정 · 2/21 전</span></h3><div class="opt"><div><b>A. 담당자의 국적</b>추가 입력이 없음. 해외 기업의 한국인 담당자는 대한민국으로 나옴</div><div><b>B. 기업 소재지</b>집계가 정확함. 기존 기업에는 값이 없을 수 있음</div></div></div><div class="qq"><h3>4.3 국가로 골라보기 추가<span class="who">기획 결정</span></h3><div class="opt"><div><b>A. 추가 (추천)</b>해외 참가자를 바로 모아볼 수 있음</div><div><b>B. 열만 추가</b>개발이 작음. 엑셀에서 직접 걸러야 함</div></div></div></section><section class="s "><h2>5. 데이먼 확인 요청</h2><ol><li>회원 국적이 비어 있는 계정 수.</li><li>국가 값이 나라 코드로 저장되는지, 글자로 저장되는지.</li><li>참가 확정 마스터에서 회원 국적을 함께 불러올 때 느려지지 않는지.</li><li>엑셀 열이 하나 늘어도 이 파일을 쓰는 다른 업무에 문제가 없는지.</li></ol></section><section class="s "><h2>6. 배포 전 확인</h2><ul><li>화면과 엑셀의 국가 값이 같은지</li><li>국적이 없는 회원이 "확인 필요"로 나오는지</li><li>국가를 골라 내려받은 엑셀의 인원수가 화면과 같은지</li></ul></section>
+<footer class="end">화면의 이름, 금액, 날짜, 코드는 설명용 예시임. 주황색 표시는 이번에 바뀌거나 아직 정하지 않은 곳임.</footer>
+</main></body></html>
