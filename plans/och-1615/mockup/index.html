@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고일페 초대권 받기</title>
+<meta name="robots" content="noindex">
+<style>
+/* 글꼴: 나눔스퀘어 네오 (PC에 있으면 그대로, 없으면 네이버 배포 주소) */
+@font-face{font-family:NSN;font-weight:400;src:local("NanumSquareNeoOTF-Rg"),url(../../fonts/neo-400.woff2) format("woff2"),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-bRg.woff2) format("woff2")}
+@font-face{font-family:NSN;font-weight:700;src:local("NanumSquareNeoOTF-Bd"),url(../../fonts/neo-700.woff2) format("woff2"),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-cBd.woff2) format("woff2")}
+@font-face{font-family:NSN;font-weight:800;src:local("NanumSquareNeoOTF-Eb"),url(../../fonts/neo-800.woff2) format("woff2"),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-dEb.woff2) format("woff2")}
+/* OCREO Foundation 값 */
+:root{color-scheme:light;--fair:#00b4d8;--k:#000;--k2:#4d4d4d;--k3:#666;--g:#f7f7f7;--field:#f5f5f5;--line:rgba(0,0,0,.1);--hair:rgba(0,0,0,.05);--red:#ff003d;--blue:#308cf7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#dedede;color:var(--k);font:14px/20px NSN,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,dl,dd,ul,fieldset{margin:0;padding:0;border:0}ul{list-style:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+svg{display:block;width:100%;fill:currentColor}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+[data-k]{white-space:pre-line}
+
+/* 시안 확인용 도구 막대 (실제 서비스에는 없음) */
+#bar{position:sticky;top:0;z-index:20;background:#222;color:#fff;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 16px;font-size:13px}
+#bar select,#bar button{height:36px;border-radius:4px;padding:0 12px;border:1px solid #555;background:#333;color:#fff;font-size:13px}
+#bar select{flex:0 1 190px;font-size:16px}#bar #cmode{font-size:13px;flex:0 1 auto}
+#bar button:hover{background:#444}#bar button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+#bar .sp{flex:1}#bar #btnEdit,#bar #save{background:var(--blue);border-color:var(--blue);font-weight:700}
+#sizes{display:flex;gap:4px}#tools{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:760px){#sizes{display:none}#bar #tools button{padding:0 10px}}
+#hid{background:#fff;border-bottom:1px solid var(--line);padding:16px;max-height:45vh;overflow:auto}
+#hid p{max-width:800px;margin:0 auto 12px;color:var(--k2);font-size:13px}
+#hid div{max-width:800px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 16px}
+#hid details{max-width:800px;margin:auto}#hid summary{cursor:pointer;font-weight:700;padding:6px 0 10px}#hid label{font-size:12px;color:var(--k3)}#hid input{display:block;width:100%;height:40px;margin-top:4px;background:var(--field);border:1px solid transparent;border-radius:4px;padding:0 12px;color:#000;font-size:14px}
+#hid input:focus{border-color:#000;outline:0}
+.editing [data-k]{outline:1px dashed var(--blue);outline-offset:2px;cursor:text;min-width:1em;min-height:1em;display:inline-block;user-select:text;-webkit-user-select:text}
+.editing [data-k]:hover{background:rgba(48,140,247,.14)}.editing [data-k]:focus{outline:2px solid var(--blue);background:#fff;color:#000}
+.editing button:disabled{opacity:1}
+
+/* 공통 화면 틀 */
+#stage{container:app/inline-size;margin:auto;background:#fff;min-height:calc(100vh - 52px)}
+#app{display:flex;flex-direction:column;min-height:calc(100vh - 52px);background:#fff}
+main{flex:1;outline:0}
+.w{padding-inline:20px}
+header{position:relative;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.mo{height:56px;display:flex;align-items:center;gap:10px;padding:0 20px}.mo b{flex:1;font-size:16px;line-height:22px}
+.ic{width:24px;height:24px;position:relative;flex:none}.ic::after{content:"";position:absolute;inset:-10px}
+.pc{display:none}
+.menu{position:absolute;right:20px;top:calc(100% + 4px);width:240px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 0;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.menu button{display:block;width:100%;text-align:left;padding:12px 20px}.menu button:hover{background:var(--hair)}
+footer{background:#000;color:#999;padding:40px 20px;font-size:12px}
+footer .lg{width:80px;color:#fff;margin-bottom:23px}footer li{line-height:20px;overflow-wrap:anywhere}footer .br{display:none}
+
+/* 버튼 */
+.btn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:48px;border-radius:4px;padding:13px 14px;font-weight:700;text-align:center}
+.pri{background:#000;color:#fff;font-size:16px}.pri:hover{background:#333}
+.pri:disabled{background:var(--hair);color:rgba(0,0,0,.55);cursor:default}
+.sec{background:#fff;border:1px solid var(--line)}.sec:hover{background:#f2f2f2}.sec:disabled{background:var(--hair);border-color:transparent;color:rgba(0,0,0,.55);cursor:default}
+.und{text-decoration:underline;text-underline-offset:3px}.und:hover{background:var(--hair)}
+.link{font-weight:700;text-decoration:underline;text-underline-offset:3px;position:relative}.link::after{content:"";position:absolute;inset:-12px -8px}
+
+/* 신청 */
+.hero{background:var(--fair);padding:30px 20px}
+.hero .in{display:grid;gap:24px}
+.hero h1{font-size:26px;line-height:34px;font-weight:800;margin:6px 0 10px}
+.hero .s{font-weight:700;font-size:13px;line-height:18px}
+.hero .art{display:none}
+.form{display:grid;gap:30px;padding:30px 20px 60px}
+h2{font-size:18px;line-height:24px;font-weight:800}
+.fl{display:block;font-size:14px;line-height:20px;font-weight:700;margin-bottom:12px;padding:0}
+.req{color:var(--red);margin-left:2px}
+.f input{display:block;width:100%;height:48px;background:var(--field);border:1px solid transparent;border-radius:4px;padding:0 14px;font-size:16px}
+.f input::placeholder{color:#757575}.f input:focus{border-color:#000;outline:0}.f input[aria-invalid=true]{border-color:var(--red)}
+.err{color:var(--red);font-size:12px;line-height:16px;margin-top:8px}
+.me{display:grid;gap:30px}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* 선택 칸: 입력칸과 같은 회색, 고르면 가이드의 선택 색 */
+.card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px;border:1px solid transparent;border-radius:4px;background:var(--field);cursor:pointer;transition:background .15s,border-color .15s}
+.card:hover{background:#ececec}
+.card input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.card:has(input:checked){border-color:var(--blue);background:rgba(48,140,247,.07);color:var(--blue);font-weight:700}
+.card:has(input:focus-visible){outline:2px solid #000;outline-offset:2px}
+.five{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.half{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rows{display:grid;gap:8px}
+.rows .card{flex-direction:row;justify-content:flex-start;text-align:left;gap:10px;padding:13px 14px}
+.rows .card::before,.ck label::before{content:"";box-sizing:border-box;flex:none;width:20px;height:20px;border:1px solid rgba(0,0,0,.3);border-radius:50%;background:#fff}
+.rows.multi .card::before,.ck label::before{border-radius:3px}
+.rows .card:has(input:checked)::before{border:6px solid var(--blue)}
+.rows.multi .card:has(input:checked)::before,.ck label:has(input:checked)::before{border-color:var(--blue);background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3.500 3.500L14 6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/18px no-repeat}
+.fh{font-size:12px;line-height:16px;color:var(--k2);margin:-6px 0 12px}
+.part{border-top:1px solid var(--line);padding-top:30px;display:grid;gap:30px}
+.agree{border:1px solid var(--line);border-radius:4px}
+.ck{display:flex;align-items:center;gap:12px;padding:0 14px}.ck+.ck{border-top:1px solid var(--hair)}.ck.all{background:var(--field);font-weight:700}
+.ck label{position:relative;flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 0;cursor:pointer}
+.ck input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.ck label:has(input:focus-visible){outline:2px solid #000;outline-offset:2px}
+.ck .link{font-size:12px;font-weight:400;flex:none}
+.days .card{min-height:72px}.days b{font-size:18px;line-height:24px;font-weight:800}.days .card>span{font-size:13px;line-height:18px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.end .hint{font-size:12px;line-height:18px;color:var(--k2);margin:-2px 0 12px}.end .hint.last{margin:12px 0 0}
+.go.two{grid-template-columns:1fr 2fr}.go .pri{order:2}
+.due{background:var(--field);border-radius:4px;padding:12px 14px;font-size:13px;line-height:18px;color:var(--k2)}
+.two{display:grid;gap:8px}
+
+/* 발급 완료, 초대권 */
+.done{padding:40px 20px 60px}
+.done h1{font-size:26px;line-height:34px;font-weight:800}.done h1+p{margin:8px 0 24px;color:var(--k2);font-size:13px}
+.tk{border-radius:8px;overflow:hidden;background:var(--field)}
+.tk h3{background:var(--fair);font-size:16px;line-height:22px;font-weight:800;padding:16px 20px}
+.tk .b{padding:24px 20px;display:grid;gap:20px}
+.qr{justify-self:center;text-align:center;font-size:12px;color:var(--k2)}
+.qr i{display:block;background:#fff;border-radius:4px;padding:16px;width:188px;margin:0 auto 10px;color:#000}
+.tk dl{border-top:1px dashed #bbb;padding-top:18px}
+.tk dl div{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:5px 0}.tk dt{color:var(--k2)}.tk dd{font-weight:700}
+.note{font-size:13px;color:var(--k2);margin:20px 0 28px}
+
+/* 마이페이지 */
+.pt{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:0 20px}
+.tabs button{height:50px;color:rgba(0,0,0,.7)}.tabs [aria-current]{font-weight:700;color:#000;box-shadow:inset 0 -2px #000}
+.list{padding:0 20px 80px}.list h2{font-size:22px;line-height:30px;padding:30px 0 12px;border-bottom:1px solid #000}
+.row{display:block;width:100%;text-align:left;padding:20px 0;border-bottom:1px solid var(--hair)}.row:hover .t{text-decoration:underline}
+.row .t{display:block;font-weight:700;font-size:16px;line-height:22px}.row .d{display:block;font-size:13px;color:rgba(0,0,0,.7);margin:4px 0 10px}
+.row .f{display:flex;justify-content:space-between;align-items:center}.row .m{display:flex;align-items:center;gap:0;font-size:12px}.row .m i{width:12px}
+.lab{display:inline-block;font-size:10px;line-height:11px;font-weight:700;padding:4px 8px;border:1px solid rgba(0,0,0,.15);border-radius:2px;background:#fff}
+.lab.on{background:#000;color:#fff;border-color:#000}
+.sec1{padding:30px 20px}.sec1+.sec1{border-top:8px solid var(--g)}
+.sec1 .ti{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.kv>div{display:flex;gap:10px;padding:12px 0;font-size:13px;line-height:18px}.kv>div+div{border-top:1px solid var(--hair)}
+.kv dt{font-weight:700;flex:0 0 72px}.kv dd{color:rgba(0,0,0,.7)}
+.sec1 .two{margin-top:24px}.sec1 .hint{font-size:13px;line-height:18px;color:var(--k2);margin-bottom:10px}
+
+/* 태블릿 640~1279 */
+@container app (min-width:640px){
+ .in,.form,.done,.list,.sec1,.tabs{width:100%;max-width:640px;margin-inline:auto}
+ .hero{padding:48px 20px}.hero .in{max-width:600px}.hero h1{font-size:32px;line-height:42px}
+ .hero .art{display:block;max-width:420px;order:-1}
+ .form{padding-block:40px 60px}.me{grid-template-columns:1fr 1fr;gap:30px 10px}.me .f:nth-child(3){grid-column:1/-1}.five{grid-template-columns:repeat(5,1fr)}.go.two{grid-template-columns:1fr 1fr}
+ .types{grid-template-columns:repeat(4,1fr)}
+ .tk .b{grid-template-columns:auto 1fr;gap:32px;padding:32px;align-items:center}
+ .tk dl{border-top:0;border-left:1px dashed #bbb;padding:10px 0 10px 32px}
+ .tk .b.solo{grid-template-columns:1fr}
+ .two{grid-template-columns:1fr 1fr}.two .pri{order:2}.two .full{grid-column:1/-1;order:3}
+}
+/* PC 1280 이상 */
+@container app (min-width:1280px){
+ #app{background:var(--g)}
+ .mo{display:none}.pc{display:flex;align-items:center;height:60px;width:1128px;margin:auto;gap:30px}
+ .pc .lg{width:80px}.pc nav{flex:1;display:flex;gap:30px;color:var(--k3)}
+ .pc .pf{width:36px;height:36px;border-radius:50%;overflow:hidden}.pc .gl{width:24px}
+ .menu{right:calc(50% - 564px)}
+ .hero{padding:64px 0}.hero .in{max-width:1128px;grid-template-columns:1fr 1fr;align-items:end;gap:40px}
+ .hero h1{font-size:40px;line-height:52px;margin:10px 0 14px}.hero .s{font-size:16px;line-height:22px}
+ .hero .art{max-width:none;order:0}
+ .box{width:800px;margin:0 auto 80px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+ .box.top{margin-top:40px}
+ .pt{display:block;width:800px;margin:40px auto;font-size:22px;line-height:30px;font-weight:800}
+ .in,.form,.done,.list,.sec1,.tabs{max-width:none}
+ .form,.sec1{padding:40px}.done{padding:56px 40px 60px}.list{padding:0 40px 80px}
+  footer{padding:50px 76px;display:flex;gap:26px;font-size:14px}footer ul{display:flex;flex-wrap:wrap;gap:10px 0}
+ footer li{line-height:15px}footer li+li{border-left:1px solid #444;margin-left:10px;padding-left:10px}footer .br{display:block;flex-basis:100%}footer li:last-child,footer .br,footer .br+li{border:0;margin:0;padding:0}footer li:last-child{flex-basis:100%}
+}
+
+dialog{width:min(320px,calc(100vw - 40px));border:0;border-radius:4px;padding:20px;color:#000}dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{padding-right:30px;margin-bottom:10px}dialog p{font-size:13px;line-height:20px}dialog .x{position:absolute;right:20px;top:20px}
+dialog .r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:24px}
+#toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);width:min(320px,calc(100vw - 40px));background:rgba(0,0,0,.9);color:#fff;border:1px solid rgba(255,255,255,.24);border-radius:4px;padding:14px;font-size:13px;z-index:30}
+[hidden]{display:none!important}
+#btnEdit,#save,#cancel,#reset,#down{display:none!important}</style>
+</head>
+<body>
+<div id="bar">
+  <select id="go" aria-label="볼 화면"></select>
+  <div id="sizes" role="group" aria-label="화면 크기"></div>
+  <span class="sp"></span>
+  <div id="tools">
+    <button id="btnEdit" type="button">수정하기</button>
+    <button id="save" type="button" hidden>저장</button>
+    <button id="cancel" type="button" hidden>취소</button>
+    <button id="reset" type="button" hidden>처음 문구로</button>
+    <select id="cmode" aria-label="동의 항목 비교"></select>
+    <button id="late" type="button" aria-pressed="false">행사 당일 보기</button>
+    <button id="down" type="button">HTML 내려받기</button>
+  </div>
+</div>
+<section id="hid" hidden aria-label="화면에 바로 안 보이는 문구"></section>
+<div id="stage"><div id="app"></div></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script type="application/json" id="copy">
+{
+"hero_top":"오픈 기념 · 신청하신 모든 분께 드립니다",
+"hero_title":"고양일러스트레이션페어\n초대권 받기",
+"hero_info":"2027. 3. 12(금) – 14(일) · 킨텍스 · 1인 1매",
+"name":"이름","phone":"휴대폰","email":"이메일","ph_email":"이메일을 입력해 주세요","err_email":"이메일 주소를 다시 확인해 주세요.","ph_name":"이름을 입력해 주세요","ph_phone":"휴대폰 번호를 입력해 주세요",
+"req":"*","day_title":"언제 오시나요?","type_title":"어떤 자격으로 오시나요?",
+"d0":"3.12","d1":"3.13","d2":"3.14","w0":"금요일","w1":"토요일","w2":"일요일",
+"f0":"3월 12일(금)","f1":"3월 13일(토)","f2":"3월 14일(일)",
+"t0":"일반 관람객","t1":"작가·창작자","t2":"바이어","t3":"프레스",
+"privacy":"초대권 발급, 입장 확인, 관람객 통계, 다음 회차 안내에 사용하며, 다음 회차까지 보관합니다.","sv_title":"설문","opt":"(선택)","sex_title":"성별","sex0":"여","sex1":"남","age_title":"연령대",
+"age0":"10대","age1":"20대","age2":"30대","age3":"40대","age4":"50대 이상","why_title":"방문 목적",
+"why0":"일반 관람","why1":"작품 및 굿즈 구매","why2":"기업 상품 할인 구매","why3":"시장조사 및 정보수집","why4":"차기년도 참가 검토","via_title":"고일페를 알게 된 경로",
+"via_hint":"여러 개를 고를 수 있어요.","via0":"고일페 공식 소셜미디어 (인스타그램, 페이스북, 트위터, 블로그, 유튜브, 뉴스레터 등)","via1":"참가자(작가, 기업 등) SNS 이벤트","via2":"인터넷 검색","via3":"참가자·지인 추천","via4":"모바일 광고 (인스타그램, 페이스북, 카카오톡 비즈보드 광고 등)",
+"via5":"AMA 프로젝트","via6":"기타 웹사이트","cnt_title":"일러스트레이션페어 방문 횟수","cnt_hint":"서일페, 부일페에 오신 횟수를 포함해 주세요.","cnt0":"첫 방문","cnt1":"2회~4회",
+"cnt2":"5회 이상","ag_title":"개인정보 동의","ag_all":"모두 동의 (선택 항목 포함)","see":"보기","ag_use":"[필수] 개인정보 수집·이용에 동의합니다.","ag_out":"[필수] 개인정보 처리 위탁에 동의합니다.",
+"ag_third":"[필수] 개인정보 제3자 제공에 동의합니다.","ag_mail":"[선택] 전시 관련 안내 이메일 수신에 동의합니다.","ag_sms":"[선택] 전시 관련 안내 문자 수신에 동의합니다.","ag_note":"선택 항목에 동의하지 않아도 초대권을 받을 수 있습니다.",
+"cta_both":"관람일과 자격을 선택해 주세요","cta_day":"관람일을 선택해 주세요","cta_type":"자격을 선택해 주세요","cta_survey":"설문에 답해 주세요","cta_agree":"필수 동의를 확인해 주세요","cta_ready":"초대권 받기",
+"done_title":"초대권이\n발급되었습니다","done_sub":"관람등록까지 끝났습니다. 입장할 때 QR을 보여주세요.",
+"ticket":"고양일러스트레이션페어 초대권","qr_note":"화면 예시용 QR입니다","day":"관람일","type":"구분","place":"장소","place_v":"킨텍스",
+"done_note":"QR은 {휴대폰} 번호로도 보내드립니다. 1매로 1명만 입장할 수 있습니다.",
+"btn_save":"QR 이미지 저장","btn_change":"등록 정보 변경","btn_list":"신청 내역에서 보기",
+"apply_head":"초대권 받기","done_head":"초대권 발급 완료","my":"마이페이지","tab_me":"내정보","tab_list":"신청 내역","more":"자세히보기",
+"status":"신청완료","detail_head":"신청 내역 상세","st_title":"신청 현황","st_state":"신청 상태","st_date":"신청일",
+"info_title":"등록 정보","due":"등록 정보는 행사 전날인 3월 11일(목)까지 바꿀 수 있어요.","due_end":"행사 전날인 3월 11일(목)에 변경이 마감되었어요.","btn_closed":"변경 기간이 끝났어요",
+"edit_head":"등록 정보 변경","edit_none":"변경한 내용이 없어요","edit_ready":"변경 내용 저장","edit_cancel":"취소",
+"to_saved":"등록 정보를 변경했어요.","to_qr":"QR 이미지를 저장했어요.","err_name":"이름을 입력해 주세요.","err_phone":"휴대폰 번호를 다시 확인해 주세요.",
+"pv_title":"개인정보 수집·이용 동의",
+"pv_body":"수집 항목: 이름, 휴대폰, 이메일, 관람일, 자격, 성별, 연령대, 방문 목적, 알게 된 경로, 방문 횟수, QR 입장 정보\n이용 목적: 초대권(QR) 발급, 신청 확인 및 본인 확인, 입장 확인, 전시 운영, 관람객 통계, 다음 회차 안내\n보관 기간: 다음 회차까지\n\n이메일과 성별은 입력한 경우에만 수집합니다.\n동의하지 않을 수 있으며, 이 경우 초대권을 받을 수 없습니다.",
+"po_title":"개인정보 처리 위탁 안내",
+"po_body":"수탁자: (주)시스포유\n위탁 업무: 사전등록 시스템 운영, QR 발급 및 관리, 등록 관리, 고객 응대 등\n보관 기간: 위탁계약 종료 시까지",
+"pt_title":"개인정보 제3자 제공 동의",
+"pt_body":"제공받는 자: 오씨메이커스\n제공 목적: 전시 운영, 입장 관리, 관람객 관리, 전시 관련 안내 및 서비스 제공\n제공 항목: 이름, 휴대폰, 이메일, 관람일, 자격, 성별, 연령대, 방문 목적, 알게 된 경로, 방문 횟수, QR 입장 정보\n보관 기간: 다음 회차까지",
+"pm_title":"안내 이메일 수신 동의",
+"pm_body":"전시 정보, 초대권, 뉴스레터를 이메일로 보내드립니다.\n보관 기간: 다음 회차까지\n\n동의하지 않아도 초대권을 받을 수 있습니다.",
+"ps_title":"안내 문자 수신 동의",
+"ps_body":"전시 정보와 안내를 문자로 보내드립니다.\n보관 기간: 다음 회차까지\n\n동의하지 않아도 초대권을 받을 수 있습니다.","ok":"확인",
+"lv_title":"변경을 그만할까요?","lv_body":"저장하지 않은 내용은 사라져요.","lv_stay":"계속 변경","lv_go":"그만하기"
+}
+</script>
+<script id="main">
+{
+const SRC=(()=>{const c=document.documentElement.cloneNode(true);c.querySelectorAll('script:not(#copy):not(#main)').forEach(x=>x.remove());return '<!DOCTYPE html>\n'+c.outerHTML})();
+const SVG={"logo":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 18\"><path transform=\"matrix(1,0,0,1,62.816,1.023)\" d=\"M8.49 16.37C6.83 16.37 5.36 16.02 4.08 15.33C2.81 14.62 1.81 13.65 1.09 12.43C0.36 11.19 0 9.78 0 8.2C0 6.6 0.36 5.18 1.09 3.96C1.81 2.72 2.81 1.76 4.08 1.06C5.34 0.35 6.8 0 8.45 0C10.11 0 11.57 0.35 12.84 1.06C14.11 1.76 15.1 2.72 15.83 3.96C16.55 5.18 16.91 6.6 16.91 8.2C16.91 9.78 16.55 11.19 15.83 12.43C15.12 13.65 14.13 14.62 12.86 15.33C11.59 16.02 10.14 16.37 8.49 16.37ZM8.49 12.52C9.31 12.52 10.02 12.34 10.64 11.98C11.26 11.6 11.74 11.09 12.09 10.44C12.44 9.79 12.61 9.04 12.61 8.2C12.61 7.35 12.43 6.6 12.07 5.95C11.72 5.29 11.23 4.78 10.6 4.42C9.98 4.04 9.26 3.85 8.45 3.85C7.65 3.85 6.93 4.04 6.29 4.42C5.68 4.78 5.18 5.29 4.82 5.95C4.48 6.6 4.3 7.35 4.3 8.2C4.3 9.04 4.48 9.79 4.85 10.44C5.21 11.09 5.7 11.6 6.32 11.98C6.95 12.34 7.68 12.52 8.49 12.52Z\"/><path transform=\"matrix(1,0,0,1,50.342,1.272)\" d=\"M0 0L0 15.85L10.78 15.85L10.78 12L4.19 12L4.19 9.78L4.19 6.05L4.19 3.85L10.62 3.85L10.62 0L0 0Z\"/><path transform=\"matrix(1,0,0,1,35.33,1.272)\" d=\"M0 15.85L0 0L6.57 0C7.76 0 8.82 0.23 9.74 0.7C10.66 1.15 11.37 1.79 11.89 2.6C12.42 3.4 12.68 4.33 12.68 5.39C12.68 6.45 12.42 7.39 11.89 8.22C11.37 9.03 10.66 9.68 9.74 10.14C8.82 10.6 7.76 10.82 6.57 10.82L4.19 10.82L4.19 15.85L0 15.85ZM8.51 15.85L4.98 9.62L8.13 7.27L13.31 15.85L8.51 15.85ZM4.19 6.97L6.34 6.97C6.72 6.97 7.05 6.91 7.34 6.77C7.62 6.63 7.85 6.45 8.02 6.2C8.18 5.96 8.26 5.69 8.26 5.39C8.26 4.94 8.08 4.57 7.72 4.28C7.37 3.98 6.91 3.83 6.34 3.83L4.19 3.83L4.19 6.97Z\"/><path transform=\"matrix(1,0,0,1,18.043,1.001)\" d=\"M8.11 16.39C6.52 16.39 5.12 16.05 3.89 15.35C2.69 14.64 1.74 13.68 1.04 12.45C0.35 11.22 0 9.8 0 8.2C0 6.6 0.35 5.18 1.04 3.96C1.74 2.72 2.69 1.76 3.89 1.06C5.12 0.35 6.52 0 8.11 0C9.33 0 10.43 0.21 11.41 0.63C12.39 1.06 13.24 1.65 13.95 2.4C14.66 3.15 15.2 4.03 15.58 5.03L11.59 6.29C11.38 5.8 11.11 5.37 10.78 5C10.45 4.63 10.05 4.34 9.6 4.14C9.16 3.95 8.66 3.85 8.11 3.85C7.37 3.85 6.71 4.04 6.14 4.42C5.56 4.78 5.11 5.28 4.78 5.93C4.46 6.58 4.3 7.34 4.3 8.2C4.3 9.04 4.47 9.8 4.8 10.46C5.13 11.11 5.58 11.62 6.16 12C6.75 12.36 7.42 12.54 8.17 12.54C8.76 12.54 9.27 12.45 9.69 12.25C10.13 12.04 10.5 11.75 10.8 11.39C11.12 11.01 11.39 10.57 11.62 10.08L15.6 11.34C15.24 12.34 14.7 13.22 13.99 13.99C13.28 14.75 12.43 15.34 11.43 15.76C10.44 16.18 9.33 16.39 8.11 16.39Z\"/><path transform=\"matrix(1,0,0,1,0,1.023)\" d=\"M8.49 16.37C6.83 16.37 5.36 16.02 4.08 15.33C2.81 14.62 1.81 13.65 1.09 12.43C0.36 11.19 0 9.78 0 8.2C0 6.6 0.36 5.18 1.09 3.96C1.81 2.72 2.81 1.76 4.08 1.06C5.34 0.35 6.8 0 8.45 0C10.11 0 11.57 0.35 12.84 1.06C14.11 1.76 15.1 2.72 15.83 3.96C16.55 5.18 16.91 6.6 16.91 8.2C16.91 9.78 16.55 11.19 15.83 12.43C15.12 13.65 14.13 14.62 12.86 15.33C11.59 16.02 10.14 16.37 8.49 16.37ZM8.49 12.52C9.31 12.52 10.02 12.34 10.64 11.98C11.26 11.6 11.74 11.09 12.09 10.44C12.44 9.79 12.61 9.04 12.61 8.2C12.61 7.35 12.43 6.6 12.07 5.95C11.72 5.29 11.23 4.78 10.6 4.42C9.98 4.04 9.26 3.85 8.45 3.85C7.65 3.85 6.93 4.04 6.29 4.42C5.68 4.78 5.18 5.29 4.82 5.95C4.48 6.6 4.3 7.35 4.3 8.2C4.3 9.04 4.48 9.79 4.85 10.44C5.21 11.09 5.7 11.6 6.32 11.98C6.95 12.34 7.68 12.52 8.49 12.52Z\"/><path transform=\"matrix(1,0,0,1,54.934,7.634)\" d=\"M0.64 0L5.82 0L5.82 3.02L0 3.02L0.64 0Z\"/><\/svg>","home":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path transform=\"matrix(0.707,0.707,-0.707,0.707,12,1.233)\" d=\"M7.07 19.47L7.78 18.76L7.07 19.47ZM19.47 7.07L18.76 7.78L19.47 7.07ZM0.17 12.57L-0.53 13.28L0.17 12.57ZM12.57 0.17L13.28 -0.53L12.57 0.17ZM1.8 1.36L1.67 0.37L1.8 1.36ZM1.36 1.8L0.37 1.67L1.36 1.8ZM1.92 2.36L12.28 1.02L12.03 -0.96L1.67 0.37L1.92 2.36ZM1.02 12.28L2.36 1.92L0.37 1.67L-0.96 12.03L1.02 12.28ZM11.87 0.88L18.76 7.78L20.18 6.36L13.28 -0.53L11.87 0.88ZM18.76 7.07L7.07 18.76L8.49 20.18L20.18 8.49L18.76 7.07ZM7.78 18.76L0.88 11.87L-0.53 13.28L6.36 20.18L7.78 18.76ZM7.07 18.76C7.27 18.57 7.58 18.57 7.78 18.76L6.36 20.18C6.95 20.76 7.9 20.76 8.49 20.18L7.07 18.76ZM18.76 7.78C18.57 7.58 18.57 7.27 18.76 7.07L20.18 8.49C20.76 7.9 20.76 6.95 20.18 6.36L18.76 7.78ZM-0.96 12.03C-1.02 12.49 -0.86 12.95 -0.53 13.28L0.88 11.87C0.99 11.97 1.04 12.13 1.02 12.28L-0.96 12.03ZM12.28 1.02C12.13 1.04 11.97 0.99 11.87 0.88L13.28 -0.53C12.95 -0.86 12.49 -1.02 12.03 -0.96L12.28 1.02ZM1.67 0.37C0.99 0.46 0.46 0.99 0.37 1.67L2.36 1.92C2.33 2.15 2.15 2.33 1.92 2.36L1.67 0.37Z\"/><path transform=\"matrix(1,0,0,1,12,14)\" d=\"M-1 0L-1 7L1 7L1 0L-1 0Z\"/><\/svg>","menu":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path transform=\"matrix(1,0,0,1,3,12)\" d=\"M0 -1C-0.55 -1 -1 -0.55 -1 0C-1 0.55 -0.55 1 0 1L0 -1ZM18 1C18.55 1 19 0.55 19 0C19 -0.55 18.55 -1 18 -1L18 1ZM0 1L18 1L18 -1L0 -1L0 1Z\"/><path transform=\"matrix(1,0,0,1,3,19.5)\" d=\"M0 -1C-0.55 -1 -1 -0.55 -1 0C-1 0.55 -0.55 1 0 1L0 -1ZM18 1C18.55 1 19 0.55 19 0C19 -0.55 18.55 -1 18 -1L18 1ZM0 1L18 1L18 -1L0 -1L0 1Z\"/><path transform=\"matrix(1,0,0,1,3,4.5)\" d=\"M0 -1C-0.55 -1 -1 -0.55 -1 0C-1 0.55 -0.55 1 0 1L0 -1ZM18 1C18.55 1 19 0.55 19 0C19 -0.55 18.55 -1 18 -1L18 1ZM0 1L18 1L18 -1L0 -1L0 1Z\"/><\/svg>","arrow":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\"><path transform=\"matrix(1,0,0,1,4.5,2.464)\" d=\"M3.54 3.54L3.89 3.89L4.24 3.54L3.89 3.18L3.54 3.54ZM0.35 7.42L3.89 3.89L3.18 3.18L-0.35 6.72L0.35 7.42ZM3.89 3.18L0.35 -0.35L-0.35 0.35L3.18 3.89L3.89 3.18Z\"/><\/svg>","title":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1500 192\"><path transform=\"matrix(1,0,0,1,0.9,14.1)\" d=\"M70.65 0L70.65 10.8L42.03 10.8L42.03 63.9L28.53 63.9L28.53 10.8L0 10.8L0 0L70.65 0ZM152.07 0L152.07 63.9L138.48 63.9L138.48 36.36L92.58 36.36L92.58 63.9L79.08 63.9L79.08 0L92.58 0L92.58 26.37L138.48 26.37L138.48 0L152.07 0ZM182.54 53.82L232.04 53.82L232.04 63.9L169.04 63.9L169.04 0L231.41 0L231.41 10.08L182.54 10.08L182.54 26.55L229.88 26.55L229.88 36.09L182.54 36.09L182.54 53.82Z\"/><path transform=\"matrix(1,0,0,1,271.67,11.94)\" d=\"M38.88 68.22C15.03 68.22 0 54.27 0 34.47C0 14.13 16.47 0 42.03 0C62.01 0 76.41 8.1 80.46 20.88L66.51 23.31C63.81 15.48 54.63 9.99 41.49 9.99C24.21 9.99 13.59 19.71 13.59 34.38C13.59 48.69 24.39 58.41 41.58 58.41C57.96 58.41 68.22 50.76 68.49 41.22L68.49 40.77L41.13 40.77L41.13 31.59L80.55 31.59L80.55 66.06L70.47 66.06L69.75 54.72C64.62 62.55 54.27 68.22 38.88 68.22ZM134.02 68.22C108.64 68.22 91.63 54.45 91.63 34.11C91.63 13.68 108.73 0 134.02 0C159.49 0 176.41 13.68 176.41 34.11C176.41 54.54 159.49 68.22 134.02 68.22ZM134.02 58.05C151.12 58.05 162.64 48.24 162.64 34.11C162.64 19.89 151.03 10.17 134.02 10.17C117.01 10.17 105.4 19.98 105.4 34.11C105.4 48.33 117.01 58.05 134.02 58.05ZM210.37 66.06L210.37 43.65L177.52 2.16L192.64 2.16L214.51 30.24C215.68 31.86 216.49 33.03 216.85 34.2L217.03 34.2C217.39 33.12 218.2 31.86 219.46 30.24L241.51 2.16L256.72 2.16L223.42 43.65L223.42 66.06L210.37 66.06ZM247.01 66.06L281.3 2.16L296.51 2.16L330.71 66.06L316.58 66.06L309.56 52.47L268.16 52.47L261.14 66.06L247.01 66.06ZM273.02 43.2L304.79 43.2L292.46 19.44C291.56 17.55 289.94 13.95 288.95 11.52L288.77 11.52C287.87 13.86 286.16 17.64 285.35 19.44L273.02 43.2ZM338.71 66.06L338.71 2.16L353.48 2.16L394.33 46.08C396.23 48.15 398.11 50.76 398.92 52.47L399.29 52.47L399.19 44.64L399.19 2.16L411.17 2.16L411.17 66.06L396.31 66.06L355.45 22.14C353.56 20.07 351.76 17.55 350.95 15.75L350.6 15.75L350.6 23.58L350.6 66.06L338.71 66.06ZM462.39 68.22C438.54 68.22 423.51 54.27 423.51 34.47C423.51 14.13 439.98 0 465.54 0C485.52 0 499.92 8.1 503.97 20.88L490.02 23.31C487.32 15.48 478.14 9.99 465 9.99C447.72 9.99 437.1 19.71 437.1 34.38C437.1 48.69 447.9 58.41 465.09 58.41C481.47 58.41 491.73 50.76 492 41.22L492 40.77L464.64 40.77L464.64 31.59L504.06 31.59L504.06 66.06L493.98 66.06L493.26 54.72C488.13 62.55 477.78 68.22 462.39 68.22Z\"/><path transform=\"matrix(1,0,0,1,9.45,113.94)\" d=\"M13.5 66.06L0 66.06L0 2.16L13.5 2.16L13.5 66.06ZM30.54 66.06L30.54 2.16L44.04 2.16L44.04 55.17L90.21 55.17L90.21 66.06L30.54 66.06ZM100.64 66.06L100.64 2.16L114.14 2.16L114.14 55.17L160.31 55.17L160.31 66.06L100.64 66.06ZM164.78 2.16L178.28 2.16L178.28 36C178.28 47.97 186.65 57.33 201.5 57.33C216.17 57.33 224.63 47.97 224.63 36L224.63 2.16L238.13 2.16L238.13 36.99C238.13 55.26 224.99 68.22 201.5 68.22C177.83 68.22 164.78 55.17 164.78 36.9L164.78 2.16ZM284.47 68.22C263.68 68.22 250.09 61.47 244.6 48.87L255.76 43.56C260.17 52.83 269.89 58.14 284.92 58.14C298.6 58.14 304.9 55.17 304.9 48.6C304.9 43.2 301.12 40.77 291.31 39.87L271.15 37.8C256.03 36.27 248.92 30.6 248.92 19.53C248.92 7.2 260.71 0 281.77 0C299.95 0 311.92 5.49 318.22 16.47L307.87 22.41C303.73 14.4 295.18 9.99 281.23 9.99C269.08 9.99 262.51 13.05 262.51 18.81C262.51 24.12 265.84 26.1 275.92 27.18L294.64 28.98C311.56 30.78 318.67 35.91 318.67 47.34C318.67 60.84 306.7 68.22 284.47 68.22ZM389.72 2.16L389.72 12.96L361.1 12.96L361.1 66.06L347.6 66.06L347.6 12.96L319.07 12.96L319.07 2.16L389.72 2.16ZM452.07 66.06L435.32 41.76L411.65 41.76L411.65 66.06L398.15 66.06L398.15 2.16L440.63 2.16C459.71 2.16 465.2 12.6 465.2 21.69C465.2 28.8 461.33 37.26 449.72 40.14L467.63 66.06L452.07 66.06ZM411.65 11.88L411.65 32.31L437.85 32.31C447.92 32.31 450.98 27 450.98 21.87C450.98 17.01 448.02 11.88 437.85 11.88L411.65 11.88ZM540.79 66.06L533.86 52.56L492.82 52.56L485.89 66.06L471.4 66.06L505.42 2.16L521.26 2.16L555.28 66.06L540.79 66.06ZM497.68 43.02L529 43.02L516.94 19.35C516.04 17.46 514.42 13.5 513.43 10.98L513.25 10.98C512.26 13.5 510.64 17.46 509.74 19.35L497.68 43.02ZM613.72 2.16L613.72 12.96L585.1 12.96L585.1 66.06L571.6 66.06L571.6 12.96L543.07 12.96L543.07 2.16L613.72 2.16ZM635.65 66.06L622.15 66.06L622.15 2.16L635.65 2.16L635.65 66.06ZM687.97 68.22C662.5 68.22 645.58 54.54 645.58 34.11C645.58 13.59 662.5 0 687.97 0C713.44 0 730.45 13.59 730.45 34.11C730.45 54.63 713.44 68.22 687.97 68.22ZM687.97 57.78C704.8 57.78 716.23 48.15 716.23 34.11C716.23 19.98 704.8 10.44 687.97 10.44C671.14 10.44 659.8 19.98 659.8 34.11C659.8 48.15 671.14 57.78 687.97 57.78ZM740.37 66.06L740.37 2.16L755.49 2.16L795.81 44.64C797.7 46.71 799.5 49.05 800.49 51.21L800.76 51.21C800.76 48.42 800.67 45.72 800.67 42.84L800.67 2.16L812.91 2.16L812.91 66.06L799.14 66.06L757.56 22.68C755.67 20.7 753.78 18.09 752.88 16.29L752.61 16.29L752.61 24.21L752.61 66.06L740.37 66.06Z\"/><path transform=\"matrix(1,0,0,1,867.45,116.1)\" d=\"M62.37 10.17L13.5 10.17L13.5 26.91L60.84 26.91L60.84 36.99L13.5 36.99L13.5 63.9L0 63.9L0 0L62.37 0L62.37 10.17ZM127.25 63.9L120.32 50.4L79.28 50.4L72.35 63.9L57.86 63.9L91.88 0L107.72 0L141.74 63.9L127.25 63.9ZM84.14 40.86L115.46 40.86L103.4 17.19C102.5 15.3 100.88 11.34 99.89 8.82L99.71 8.82C98.72 11.34 97.1 15.3 96.2 17.19L84.14 40.86ZM164.24 63.9L150.74 63.9L150.74 0L164.24 0L164.24 63.9ZM235.19 63.9L218.45 39.6L194.78 39.6L194.78 63.9L181.28 63.9L181.28 0L223.76 0C242.84 0 248.33 10.44 248.33 19.53C248.33 26.64 244.46 35.1 232.85 37.98L250.76 63.9L235.19 63.9ZM194.78 9.72L194.78 30.15L220.97 30.15C231.05 30.15 234.11 24.84 234.11 19.71C234.11 14.85 231.14 9.72 220.97 9.72L194.78 9.72ZM320.69 63.9L288.02 0L303.05 0L326.27 46.53C327.44 48.96 328.07 50.76 328.52 52.56L328.79 52.56C329.24 50.76 329.87 48.96 331.04 46.53L354.26 0L369.29 0L336.53 63.9L320.69 63.9ZM379.84 51.39L379.84 63.9L364.27 63.9L364.27 51.39L379.84 51.39ZM402.53 63.9L402.53 18.45C399.83 21.69 393.98 24.12 386.24 24.12L382.55 24.12L382.55 13.14L384.71 13.14C394.61 13.14 401.36 8.46 404.24 1.35L415.31 1.35L415.31 63.9L402.53 63.9Z\"/><\/svg>","close":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path transform=\"matrix(1,0,0,1,4.5,4.5)\" d=\"M15.53 14.47L0.53 -0.53L-0.53 0.53L14.47 15.53L15.53 14.47ZM0.53 15.53L15.53 0.53L14.47 -0.53L-0.53 14.47L0.53 15.53Z\"/><\/svg>","lang":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 17 17\"><path transform=\"matrix(1,0,0,1,1,1)\" d=\"M15 7.5C15 8.97 14.57 10.41 13.75 11.64C12.94 12.87 11.78 13.83 10.42 14.41C9.07 14.98 7.57 15.14 6.12 14.87C4.67 14.6 3.33 13.91 2.28 12.88C1.22 11.86 0.49 10.54 0.17 9.1C-0.14 7.66 -0.02 6.16 0.51 4.79C1.04 3.41 1.97 2.23 3.18 1.38C4.38 0.53 5.81 0.06 7.28 0.01C7.43 0 7.57 0 7.71 0.01C9.66 0.07 11.52 0.88 12.88 2.28C14.24 3.68 15 5.55 15 7.5ZM4.99 13.43C5.15 13.5 5.31 13.56 5.48 13.62C4.49 11.91 3.98 9.98 3.99 8.01L1.07 8.01C1.17 9.19 1.58 10.31 2.27 11.27C2.96 12.23 3.9 12.97 4.99 13.43ZM1.56 4.99C1.29 5.62 1.13 6.29 1.07 6.96L3.99 6.96C3.98 5.01 4.49 3.09 5.46 1.39C5.3 1.44 5.14 1.5 4.99 1.56C3.44 2.22 2.21 3.45 1.56 4.99ZM9.96 6.96C9.94 6.23 9.85 5.5 9.71 4.78C9.57 4.04 9.35 3.32 9.04 2.64C8.61 1.74 8.08 1.15 7.62 1.06C7.54 1.06 7.46 1.06 7.38 1.06C6.92 1.15 6.38 1.74 5.96 2.64C5.65 3.32 5.42 4.04 5.29 4.78C5.14 5.5 5.06 6.23 5.04 6.96L9.96 6.96ZM9.04 12.34C9.35 11.65 9.57 10.94 9.71 10.2C9.85 9.48 9.94 8.75 9.96 8.01L5.04 8.01C5.06 8.75 5.15 9.48 5.29 10.2C5.42 10.94 5.65 11.65 5.96 12.34C6.42 13.32 7.01 13.93 7.5 13.93C7.99 13.93 8.58 13.32 9.04 12.34L9.04 12.34ZM13.44 10.01C13.71 9.37 13.88 8.7 13.93 8.01L11.01 8.01C11.02 9.98 10.5 11.91 9.52 13.62C9.69 13.56 9.85 13.5 10.01 13.43C11.56 12.78 12.79 11.55 13.44 10.01ZM10.01 1.56C9.86 1.5 9.7 1.44 9.54 1.39C10.51 3.09 11.01 5.01 11.01 6.96L13.93 6.96C13.83 5.79 13.41 4.67 12.72 3.72C12.03 2.77 11.09 2.02 10.01 1.56Z\"/><path transform=\"matrix(1,0,0,1,1,1)\" d=\"M15 7.5L14.9 7.5L14.9 7.5L15 7.5ZM7.28 0.01L7.29 0.11L7.3 0.11L7.28 0.01ZM7.71 0.01L7.7 0.11L7.71 0.11L7.71 0.01ZM4.99 13.43L4.95 13.53L4.95 13.53L4.99 13.43ZM5.48 13.62L5.45 13.71L5.69 13.79L5.56 13.57L5.48 13.62ZM3.99 8.01L4.09 8.01L4.09 7.91L3.99 7.91L3.99 8.01ZM1.07 8.01L1.07 7.91L0.96 7.91L0.97 8.02L1.07 8.01ZM1.56 4.99L1.46 4.95L1.46 4.95L1.56 4.99ZM1.07 6.96L0.97 6.96L0.96 7.06L1.07 7.06L1.07 6.96ZM3.99 6.96L3.99 7.06L4.09 7.06L4.09 6.96L3.99 6.96ZM5.46 1.39L5.54 1.44L5.67 1.21L5.43 1.29L5.46 1.39ZM4.99 1.56L4.95 1.47L4.95 1.47L4.99 1.56ZM9.96 6.96L9.96 7.06L10.06 7.06L10.06 6.96L9.96 6.96ZM9.71 4.78L9.61 4.8L9.61 4.8L9.71 4.78ZM9.04 2.64L9.13 2.6L9.13 2.6L9.04 2.64ZM7.62 1.06L7.64 0.96L7.63 0.96L7.62 0.96L7.62 1.06ZM7.38 1.06L7.38 0.96L7.37 0.96L7.36 0.96L7.38 1.06ZM5.96 2.64L5.87 2.6L5.87 2.6L5.96 2.64ZM5.29 4.78L5.38 4.8L5.38 4.8L5.29 4.78ZM5.04 6.96L4.94 6.96L4.94 7.06L5.04 7.06L5.04 6.96ZM9.04 12.34L8.95 12.3L8.88 12.44L9.04 12.44L9.04 12.34ZM9.71 10.2L9.61 10.18L9.61 10.18L9.71 10.2ZM9.96 8.01L10.06 8.02L10.06 7.91L9.96 7.91L9.96 8.01ZM5.04 8.01L5.04 7.91L4.94 7.91L4.94 8.02L5.04 8.01ZM5.29 10.2L5.39 10.18L5.39 10.18L5.29 10.2ZM5.96 12.34L5.87 12.38L5.87 12.38L5.96 12.34ZM9.04 12.34L9.13 12.38L9.19 12.24L9.04 12.24L9.04 12.34ZM13.44 10.01L13.54 10.05L13.54 10.05L13.44 10.01ZM13.93 8.01L14.03 8.02L14.04 7.91L13.93 7.91L13.93 8.01ZM11.01 8.01L11.01 7.91L10.91 7.91L10.91 8.01L11.01 8.01ZM9.52 13.62L9.43 13.57L9.3 13.79L9.55 13.71L9.52 13.62ZM10.01 13.43L10.05 13.53L10.05 13.53L10.01 13.43ZM10.01 1.56L10.05 1.47L10.05 1.47L10.01 1.56ZM9.54 1.39L9.57 1.29L9.32 1.21L9.45 1.44L9.54 1.39ZM11.01 6.96L10.91 6.96L10.91 7.06L11.01 7.06L11.01 6.96ZM13.93 6.96L13.93 7.06L14.04 7.06L14.03 6.95L13.93 6.96ZM14.9 7.5C14.9 8.95 14.47 10.38 13.67 11.59L13.84 11.7C14.66 10.45 15.1 8.99 15.1 7.5L14.9 7.5ZM13.67 11.59C12.87 12.8 11.72 13.75 10.38 14.32L10.46 14.5C11.84 13.92 13.01 12.94 13.84 11.7L13.67 11.59ZM10.38 14.32C9.04 14.88 7.57 15.04 6.14 14.77L6.1 14.97C7.57 15.25 9.09 15.08 10.46 14.5L10.38 14.32ZM6.14 14.77C4.71 14.51 3.39 13.82 2.34 12.81L2.21 12.95C3.28 13.99 4.63 14.7 6.1 14.97L6.14 14.77ZM2.34 12.81C1.3 11.8 0.58 10.5 0.27 9.08L0.07 9.12C0.39 10.58 1.13 11.91 2.21 12.95L2.34 12.81ZM0.27 9.08C-0.04 7.66 0.08 6.18 0.6 4.82L0.42 4.75C-0.12 6.14 -0.24 7.66 0.07 9.12L0.27 9.08ZM0.6 4.82C1.13 3.47 2.05 2.3 3.24 1.46L3.12 1.3C1.9 2.16 0.96 3.36 0.42 4.75L0.6 4.82ZM3.24 1.46C4.42 0.62 5.83 0.16 7.29 0.11L7.28 -0.09C5.79 -0.04 4.34 0.44 3.12 1.3L3.24 1.46ZM7.3 0.11C7.43 0.1 7.57 0.1 7.7 0.11L7.73 -0.09C7.57 -0.1 7.42 -0.1 7.27 -0.09L7.3 0.11ZM7.71 0.11C9.63 0.17 11.46 0.97 12.8 2.35L12.95 2.21C11.57 0.79 9.69 -0.03 7.71 -0.09L7.71 0.11ZM12.8 2.35C14.15 3.73 14.9 5.58 14.9 7.5L15.1 7.5C15.1 5.52 14.33 3.62 12.95 2.21L12.8 2.35ZM4.95 13.53C5.11 13.59 5.28 13.66 5.45 13.71L5.51 13.52C5.35 13.47 5.19 13.41 5.03 13.34L4.95 13.53ZM5.56 13.57C4.59 11.88 4.08 9.96 4.09 8.01L3.89 8.01C3.88 10 4.4 11.95 5.39 13.67L5.56 13.57ZM3.99 7.91L1.07 7.91L1.07 8.11L3.99 8.11L3.99 7.91ZM0.97 8.02C1.07 9.21 1.49 10.36 2.19 11.33L2.35 11.21C1.67 10.27 1.26 9.16 1.17 8L0.97 8.02ZM2.19 11.33C2.89 12.3 3.85 13.06 4.95 13.53L5.03 13.34C3.96 12.89 3.03 12.15 2.35 11.21L2.19 11.33ZM1.46 4.95C1.19 5.59 1.03 6.27 0.97 6.96L1.17 6.97C1.23 6.3 1.39 5.65 1.65 5.03L1.46 4.95ZM1.07 7.06L3.99 7.06L3.99 6.86L1.07 6.86L1.07 7.06ZM4.09 6.96C4.08 5.03 4.58 3.12 5.54 1.44L5.37 1.34C4.39 3.05 3.88 4.99 3.89 6.96L4.09 6.96ZM5.43 1.29C5.27 1.35 5.11 1.41 4.95 1.47L5.03 1.66C5.18 1.59 5.33 1.53 5.49 1.48L5.43 1.29ZM4.95 1.47C3.38 2.14 2.13 3.39 1.46 4.95L1.65 5.03C2.29 3.51 3.51 2.3 5.03 1.66L4.95 1.47ZM10.06 6.96C10.04 6.22 9.95 5.48 9.81 4.76L9.61 4.8C9.75 5.51 9.84 6.24 9.86 6.97L10.06 6.96ZM9.81 4.76C9.67 4.01 9.44 3.29 9.13 2.6L8.95 2.68C9.25 3.36 9.48 4.07 9.61 4.8L9.81 4.76ZM9.13 2.6C8.91 2.14 8.67 1.76 8.42 1.48C8.17 1.2 7.9 1.01 7.64 0.96L7.6 1.16C7.8 1.2 8.03 1.35 8.27 1.61C8.5 1.87 8.74 2.24 8.95 2.68L9.13 2.6ZM7.62 0.96C7.54 0.96 7.46 0.96 7.38 0.96L7.38 1.16C7.46 1.16 7.54 1.16 7.62 1.16L7.62 0.96ZM7.36 0.96C7.1 1.01 6.83 1.2 6.58 1.48C6.33 1.76 6.08 2.14 5.87 2.6L6.05 2.68C6.26 2.24 6.49 1.87 6.73 1.61C6.97 1.35 7.2 1.2 7.4 1.16L7.36 0.96ZM5.87 2.6C5.56 3.29 5.33 4.01 5.19 4.76L5.38 4.8C5.52 4.07 5.74 3.36 6.05 2.68L5.87 2.6ZM5.19 4.76C5.05 5.49 4.96 6.22 4.94 6.96L5.14 6.97C5.16 6.24 5.24 5.51 5.38 4.8L5.19 4.76ZM5.04 7.06L9.96 7.06L9.96 6.86L5.04 6.86L5.04 7.06ZM9.13 12.38C9.44 11.69 9.67 10.96 9.81 10.22L9.61 10.18C9.48 10.91 9.25 11.62 8.95 12.3L9.13 12.38ZM9.81 10.22C9.95 9.49 10.03 8.75 10.06 8.02L9.86 8.01C9.84 8.74 9.75 9.46 9.61 10.18L9.81 10.22ZM9.96 7.91L5.04 7.91L5.04 8.11L9.96 8.11L9.96 7.91ZM4.94 8.02C4.96 8.75 5.05 9.49 5.19 10.22L5.39 10.18C5.25 9.46 5.16 8.74 5.14 8.01L4.94 8.02ZM5.19 10.22C5.33 10.96 5.56 11.69 5.87 12.38L6.05 12.3C5.75 11.62 5.52 10.91 5.39 10.18L5.19 10.22ZM5.87 12.38C6.1 12.88 6.37 13.28 6.65 13.57C6.92 13.85 7.22 14.03 7.5 14.03L7.5 13.83C7.3 13.83 7.05 13.7 6.79 13.43C6.54 13.17 6.28 12.78 6.05 12.29L5.87 12.38ZM7.5 14.03C7.78 14.03 8.08 13.85 8.35 13.57C8.63 13.28 8.89 12.88 9.13 12.38L8.95 12.29C8.72 12.78 8.46 13.17 8.21 13.43C7.95 13.7 7.7 13.83 7.5 13.83L7.5 14.03ZM9.04 12.24L9.04 12.24L9.04 12.44L9.04 12.44L9.04 12.24ZM13.54 10.05C13.81 9.4 13.98 8.72 14.03 8.02L13.83 8C13.78 8.68 13.62 9.34 13.35 9.97L13.54 10.05ZM13.93 7.91L11.01 7.91L11.01 8.11L13.93 8.11L13.93 7.91ZM10.91 8.01C10.92 9.96 10.41 11.88 9.43 13.57L9.61 13.67C10.6 11.95 11.12 10 11.11 8.01L10.91 8.01ZM9.55 13.71C9.72 13.66 9.89 13.6 10.05 13.53L9.97 13.34C9.81 13.41 9.65 13.47 9.49 13.52L9.55 13.71ZM10.05 13.53C11.62 12.86 12.87 11.61 13.54 10.05L13.35 9.97C12.71 11.49 11.49 12.7 9.97 13.34L10.05 13.53ZM10.05 1.47C9.89 1.41 9.73 1.35 9.57 1.29L9.51 1.48C9.67 1.53 9.82 1.59 9.97 1.66L10.05 1.47ZM9.45 1.44C10.41 3.12 10.91 5.03 10.91 6.96L11.11 6.96C11.11 4.99 10.6 3.05 9.63 1.34L9.45 1.44ZM11.01 7.06L13.93 7.06L13.93 6.86L11.01 6.86L11.01 7.06ZM14.03 6.95C13.93 5.77 13.5 4.63 12.8 3.66L12.64 3.78C13.32 4.71 13.73 5.82 13.83 6.97L14.03 6.95ZM12.8 3.66C12.1 2.69 11.15 1.94 10.05 1.47L9.97 1.66C11.04 2.11 11.96 2.84 12.64 3.78L12.8 3.66Z\"/><\/svg>"};const QR={"n":21,"p":"M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1z"};
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const BASE=JSON.parse($('#copy').textContent), KEY='ocreo-invite:'+location.pathname;
+let copy={...BASE};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.base===JSON.stringify(BASE))copy={...BASE,...s.copy}}catch(e){}
+/* 화면에 바로 안 보이는 문구 */
+const HID={cta_both:'신청 버튼: 관람일과 자격을 고르기 전',cta_day:'신청 버튼: 관람일만 남았을 때',cta_type:'신청 버튼: 자격만 남았을 때',cta_survey:'신청 버튼: 설문이 남았을 때',cta_agree:'신청 버튼: 필수 동의가 남았을 때',cta_ready:'신청 버튼: 다 골랐을 때',edit_none:'변경 버튼: 바꾼 내용 없음',edit_ready:'변경 버튼: 바꾼 내용 있음',to_saved:'알림: 변경 완료',to_qr:'알림: QR 저장',ph_name:'이름 칸: 비었을 때 안내',err_name:'이름 칸: 오류',ph_phone:'휴대폰 칸: 비었을 때 안내',err_phone:'휴대폰 칸: 오류',ph_email:'이메일 칸: 비었을 때 안내',err_email:'이메일 칸: 오류',pv_title:'수집·이용 팝업: 제목',pv_body:'수집·이용 팝업: 내용 (줄바꿈은 \\n)',po_title:'처리 위탁 팝업: 제목',po_body:'처리 위탁 팝업: 내용',pt_title:'제3자 제공 팝업: 제목',pt_body:'제3자 제공 팝업: 내용',pm_title:'이메일 수신 팝업: 제목',pm_body:'이메일 수신 팝업: 내용',ps_title:'문자 수신 팝업: 제목',ps_body:'문자 수신 팝업: 내용',ok:'동의 팝업: 버튼',due_end:'변경 기한: 마감 뒤 안내',btn_closed:'변경 기한: 마감 뒤 버튼',lv_title:'변경 취소 팝업: 제목',lv_body:'변경 취소 팝업: 내용',lv_stay:'변경 취소 팝업: 남기 버튼',lv_go:'변경 취소 팝업: 나가기 버튼'};
+const PAGES={apply:'1. 초대권 신청',done:'2. 발급 완료',list:'3. 신청 내역',detail:'4. 신청 내역 상세',edit:'5. 등록 정보 변경'};
+/* 등록 정보 변경 마감: 행사 첫날 0시(한국 시간)부터 변경 불가 */
+const CLOSE_AT=Date.parse('2027-03-12T00:00:00+09:00');let asClosed=false;
+const closed=()=>asClosed||Date.now()>=CLOSE_AT;
+const HEAD={apply:'apply_head',done:'done_head',list:'my',detail:'detail_head',edit:'edit_head'};
+const user={name:'김오크',phone:'010-1234-5678',email:'ocreo@example.com'};
+/* 설문과 동의. 동의 항목은 [이름, 필수 여부, 팝업] */
+const blank=()=>({sex:null,age:null,why:null,via:[],cnt:null,agree:[]});
+const AG=[['use',1,'pv'],['out',1,'po'],['third',1,'pt'],['mail',0,'pm'],['sms',0,'ps']];
+const CM=['동의: 시스포유 샘플대로','동의: 처리 위탁 빼기','동의: 위탁, 제3자 제공 빼기'];let cm=0;
+const ags=()=>AG.filter(a=>!(cm>0&&a[0]==='out')&&!(cm>1&&a[0]==='third'));
+/* 예시 데이터. 신청하면 이 값이 바뀐다 */
+let ticket={...user,...blank(),day:1,type:0,date:'26.12.29'};
+let draft=null, stale=false, menu=false, editing=false, keep=null, page='';
+
+const fill=s=>s.replaceAll('{휴대폰}',ticket.phone);
+const T=k=>`<span data-k="${k}"${editing?' contenteditable="true" spellcheck="false"':''}>${esc(editing?copy[k]:fill(copy[k]))}</span>`;
+const kv=(k,v)=>`<div><dt>${T(k)}</dt><dd>${v}</dd></div>`;
+const qr=()=>`<div class="qr"><i><svg viewBox="0 0 ${QR.n} ${QR.n}" shape-rendering="crispEdges" role="img" aria-label="예시 QR"><path d="${QR.p}"/></svg></i>${T('qr_note')}</div>`;
+
+const header=()=>`<header>
+ <div class="mo"><button class="ic" data-go="apply" aria-label="처음 화면">${SVG.home}</button><b>${T(HEAD[page])}</b><button class="ic" data-act="menu" aria-label="메뉴" aria-expanded="${menu}">${SVG.menu}</button></div>
+ <div class="pc"><button class="lg" data-go="apply" aria-label="OCREO 처음 화면">${SVG.logo}</button><nav aria-label="주요 메뉴">${['페어','참가 신청','페어스토리','포트폴리오','공지사항','바이어 등록'].map(x=>`<button data-act="none">${x}</button>`).join('')}</nav><button class="pf" data-act="menu" aria-label="내 메뉴" aria-expanded="${menu}"><svg viewBox="0 0 90 90"><path fill="#d2d4ff" d="M0 0h90v90H0z"/><g opacity=".1"><circle cx="45.5" cy="36.500" r="16.500"/><circle cx="45" cy="99" r="42"/></g></svg></button><i class="gl">${SVG.lang}</i></div>
+ ${menu?`<div class="menu">${['내 정보','신청 내역','프로필','관심 목록','컬렉션','로그아웃'].map(x=>`<button ${x==='신청 내역'?'data-go="list"':'data-act="none"'}>${x}</button>`).join('')}</div>`:''}</header>`;
+const footer=`<footer><div class="lg">${SVG.logo}</div><ul>${['(주) 오씨메이커스','대표이사 : 주정연','주소 : 경기도 과천시 과천대로 7길 33, 디테크타워 A동 905호','','사업자등록번호 : 821-87-00238','참가 및 관람 문의 : support@seoulillustrationfair.co.kr','제휴 문의 : partnership@seoulillustrationfair.co.kr','오크레오 문의 : ocreo@ocreo.kr'].map(x=>x?`<li>${x}</li>`:'<li class="br" aria-hidden="true"></li>').join('')}</ul></footer>`;
+
+const REQ=()=>`<span class="req" aria-hidden="true">${T('req')}</span>`;
+const field=(k,type,auto,must=1)=>`<div class="f"><label class="fl" for="in_${k}">${T(k)}${must?REQ():' '+T('opt')}</label><input id="in_${k}" name="${k}" type="${type}" autocomplete="${auto}" maxlength="${k==='phone'?13:k==='email'?60:30}" ${must?'required':''} aria-describedby="er_${k}" placeholder="${esc(copy['ph_'+k])}" value="${esc(draft[k])}"><p class="err" id="er_${k}" role="alert" hidden>${T('err_'+k)}</p></div>`;
+/* 설문: 시스포유 관람 등록 질문지 기준 */
+const ask=(k,n,cls,{must=1,multi=0,hint=''}={})=>`<fieldset><legend class="fl">${T(k+'_title')}${must?REQ():' '+T('opt')}</legend>${hint?`<p class="fh">${T(hint)}</p>`:''}<div class="${cls}">${Array.from({length:n},(_,i)=>`<label class="card"><input type="${multi?'checkbox':'radio'}" name="${k}" id="${k}${i}" value="${i}" ${(multi?draft[k].includes(i):draft[k]===i)?'checked data-on="1"':''}><span>${T(k+i)}</span></label>`).join('')}</div></fieldset>`;
+const survey=()=>`<section class="part"><h2>${T('sv_title')}</h2>${ask('sex',2,'half',{must:0})}${ask('age',5,'five')}${ask('why',5,'rows')}${ask('via',7,'rows multi',{multi:1,hint:'via_hint'})}${ask('cnt',3,'three',{hint:'cnt_hint'})}</section>`;
+const allOn=()=>ags().every(a=>draft.agree.includes(a[0]));
+const consent=()=>`<section class="part end"><div><h2 class="fl">${T('ag_title')}</h2><p class="hint">${T('privacy')}</p><div class="agree"><div class="ck all"><label><input type="checkbox" name="all" id="ag_all" ${allOn()?'checked':''}><span>${T('ag_all')}</span></label></div>${ags().map(([k,,p])=>`<div class="ck"><label><input type="checkbox" name="agree" id="ag_${k}" value="${k}" ${draft.agree.includes(k)?'checked':''}><span>${T('ag_'+k)}</span></label><button type="button" class="link" data-act="see" data-p="${p}" aria-label="${esc(copy['ag_'+k]+' '+copy.see)}">${T('see')}</button></div>`).join('')}</div><p class="hint last">${T('ag_note')}</p></div></section>`;
+const form=()=>`<form class="form" id="form" novalidate>${page==='edit'?`<p class="due">${T('due')}</p>`:''}
+ <div class="me">${field('name','text','name')}${field('phone','tel','tel')}${field('email','email','email',0)}</div>
+ <fieldset><legend class="fl">${T('day_title')}${REQ()}</legend><div class="days">${[0,1,2].map(i=>`<label class="card"><b>${T('d'+i)}</b><span>${T('w'+i)}</span><input type="radio" required name="day" id="day${i}" value="${i}" ${draft.day===i?'checked':''}></label>`).join('')}</div></fieldset>
+ <fieldset><legend class="fl">${T('type_title')}${REQ()}</legend><div class="types">${[0,1,2,3].map(i=>`<label class="card"><input type="radio" required name="type" id="type${i}" value="${i}" ${draft.type===i?'checked':''}>${T('t'+i)}</label>`).join('')}</div></fieldset>
+ ${page==='apply'?survey()+consent():''}
+ <div class="go ${page==='edit'?'two':''}"><button class="btn pri" id="cta"></button>${page==='edit'?`<button type="button" class="btn sec" data-go="detail">${T('edit_cancel')}</button>`:''}</div></form>`;
+/* 이름, 휴대폰 확인 */
+const digits=s=>s.replace(/\D/g,'').slice(0,11);
+const hy=s=>{const n=digits(s);return n.length<4?n:n.length<8?n.slice(0,3)+'-'+n.slice(3):n.slice(0,3)+'-'+n.slice(3,n.length-4)+'-'+n.slice(-4)};
+const good=k=>k==='name'?!!draft.name.trim():k==='email'?!draft.email.trim()||/^\S+@\S+\.\S+$/.test(draft.email.trim()):/^01[016789]\d{7,8}$/.test(digits(draft.phone));
+const mark=(k,ok)=>{$('#in_'+k).setAttribute('aria-invalid',!ok);$('#er_'+k).hidden=ok;return ok};
+const changed=()=>draft&&['name','phone','email','day','type'].some(k=>(k==='name'||k==='email'?draft[k].trim():draft[k])!==ticket[k]);
+function cta(){const b=$('#cta');if(!b)return;let k,ok;
+ if(page==='edit'){ok=changed();k=ok?'edit_ready':'edit_none'}
+ else{const d=draft.day!=null,t=draft.type!=null,v=['age','why','cnt'].every(x=>draft[x]!=null)&&draft.via.length>0,a=ags().every(x=>!x[1]||draft.agree.includes(x[0]));ok=d&&t&&v&&a;k=ok?'cta_ready':!d&&!t?'cta_both':!d?'cta_day':!t?'cta_type':!v?'cta_survey':'cta_agree'}
+ b.disabled=!ok&&!editing;b.innerHTML=T(k)}
+
+const changeBtn=c=>closed()?`<button class="btn sec ${c}" ${editing?'':'disabled'}>${T('btn_closed')}</button>`:`<button class="btn ${c}" data-go="edit">${T('btn_change')}</button>`;
+const due=()=>T(closed()?'due_end':'due');
+const VIEW={
+apply:()=>`<div class="hero"><div class="in"><div><p class="s">${T('hero_top')}</p><h1>${T('hero_title')}</h1><p class="s">${T('hero_info')}</p></div><div class="art" role="img" aria-label="THE GOYANG ILLUSTRATION FAIR V.1">${SVG.title}</div></div></div><div class="box top">${form()}</div>`,
+done:()=>`<div class="box top"><div class="done"><h1>${T('done_title')}</h1><p>${T('done_sub')}</p>
+ <div class="tk"><h3>${T('ticket')}</h3><div class="b">${qr()}<dl>${kv('name',esc(ticket.name))}${kv('day',T('f'+ticket.day))}${kv('type',T('t'+ticket.type))}${kv('place',T('place_v'))}</dl></div></div>
+ <p class="note">${T('done_note')}<br>${due()}</p><div class="two"><button class="btn pri" data-act="qr">${T('btn_save')}</button>${changeBtn('sec')}<button class="btn und full" data-go="list">${T('btn_list')}</button></div></div></div>`,
+list:()=>{const r=(t,d,l,on,go)=>`<li><button class="row" ${go?'data-go="detail"':'data-act="none"'}><span class="t">${t}</span><span class="d">${d}</span><span class="f"><span class="lab ${on?'on':''}">${l}</span><span class="m">${T('more')}<i>${SVG.arrow}</i></span></span></button></li>`;
+ return `<p class="pt">${T('my')}</p><div class="box"><div class="tabs"><button data-act="none">${T('tab_me')}</button><button aria-current="page">${T('tab_list')}</button></div><div class="list"><h2>2026</h2><ul>${r(T('ticket'),ticket.date,T('status'),0,1)}${r('서울일러스트레이션페어V.21','26.07.12','참가확정',1)}${r('크리에이터 인증 신청','26.04.05','인증완료',1)}</ul></div></div>`},
+detail:()=>`<p class="pt">${T('detail_head')}</p><div class="box"><section class="sec1"><div class="ti"><h2>${T('st_title')}</h2><span class="lab">${T('status')}</span></div><dl class="kv">${kv('st_state',T('status'))}${kv('st_date',ticket.date)}</dl></section>
+ <section class="sec1"><div class="tk"><h3>${T('ticket')}</h3><div class="b solo">${qr()}</div></div><div class="two"><button class="btn sec full" data-act="qr">${T('btn_save')}</button></div></section>
+ <section class="sec1"><div class="ti"><h2>${T('info_title')}</h2></div><p class="hint">${due()}</p><dl class="kv">${kv('name',esc(ticket.name))}${kv('phone',esc(ticket.phone))}${ticket.email?kv('email',esc(ticket.email)):''}${kv('day',T('f'+ticket.day))}${kv('type',T('t'+ticket.type))}${kv('place',T('place_v'))}</dl><div class="two">${changeBtn(closed()?'full':'pri full')}</div></section></div>`,
+edit:()=>`<p class="pt">${T('edit_head')}</p><div class="box">${form()}</div>`};
+
+function render(){$('#app').innerHTML=header()+`<main tabindex="-1">${VIEW[page]()}</main>`+footer;cta();$('#go').value=page}
+function route(){const p=location.hash.slice(1);let n=VIEW[p]?p:'apply';if(n==='edit'&&closed()&&!editing){toast(copy.due_end);n='detail';history.replaceState(null,'','#detail')}
+ if(n===page)return;page=n;menu=false;
+ draft=n==='edit'?{...ticket}:n==='apply'?{...user,...blank(),day:null,type:null}:null;
+ render();scrollTo(0,0);$('main').focus({preventScroll:true})}
+const go=p=>{menu=false;if(p===page)render();else location.hash=p};
+
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+function dlg(title,body,btns){const d=$('#dlg');d.innerHTML=`<h2 id="dt">${esc(title)}</h2><button class="x ic" aria-label="닫기">${SVG.close}</button><p style="white-space:pre-line">${esc(body)}</p><div class="r">${btns.map((b,i)=>`<button class="btn ${i===btns.length-1?'pri':'sec'}">${esc(b[0])}</button>`).join('')}</div>`;d.setAttribute('aria-labelledby','dt');
+ d.querySelector('.x').onclick=()=>d.close();d.querySelectorAll('.r button').forEach((b,i)=>b.onclick=()=>{d.close();btns[i][1]?.()});d.showModal()}
+async function saveQR(){const W=720,H=1040,c=Object.assign(document.createElement('canvas'),{width:W,height:H}),x=c.getContext('2d');
+ try{await Promise.all([document.fonts.load('700 30px NSN','가'),document.fonts.load('800 36px NSN','가')])}catch(e){}
+ const F='NSN,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#00b4d8';x.fillRect(0,0,W,120);x.fillStyle='#000';x.font='800 34px '+F;x.fillText(copy.ticket.replace(/\n/g,' '),48,72,W-96);
+ x.save();x.translate(140,180);x.scale(440/QR.n,440/QR.n);x.fill(new Path2D(QR.p));x.restore();
+ x.textAlign='center';x.fillStyle='#4d4d4d';x.font='400 24px '+F;x.fillText(copy.qr_note,W/2,670,W-96);x.textAlign='left';
+ [['name',ticket.name],['day',copy['f'+ticket.day]],['type',copy['t'+ticket.type]],['place',copy.place_v]].forEach(([k,v],i)=>{const y=770+i*62;x.fillStyle='#4d4d4d';x.font='400 28px '+F;x.fillText(copy[k],48,y,150);x.fillStyle='#000';x.font='700 28px '+F;x.fillText(v,210,y,W-258)});
+ c.toBlob(async b=>toast(await dl(b,'고일페_초대권_QR.png')?copy.to_qr:'내려받지 못했어요. 잠시 뒤 다시 눌러 주세요.'))}
+let saver=null;
+async function dl(b,n){if(self.claude?.use){if(!saver)return false;try{await saver.save({filename:n,data:b});return true}catch(e){return false}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return true}
+
+const ACT={menu(){menu=!menu;render();document.querySelectorAll('[data-act=menu]').forEach(b=>b.offsetParent&&b.focus())},none(){menu=false;render();toast('이 시안에는 없는 화면이에요.')},
+ see(b){dlg(copy[b.dataset.p+'_title'],copy[b.dataset.p+'_body'],[[copy.ok]])},qr:saveQR};
+const stage=$('#stage');
+stage.addEventListener('click',e=>{
+ if(editing){e.preventDefault();e.stopPropagation();return}
+ const b=e.target.closest('[data-go],[data-act]');
+ if(!b){if(menu&&!e.target.closest('.menu')){menu=false;$('.menu')?.remove()}return}
+ if(b.dataset.act)return ACT[b.dataset.act](b);
+ const p=b.dataset.go;if(page==='edit'&&p!=='edit'&&changed())return dlg(copy.lv_title,copy.lv_body,[[copy.lv_go,()=>go(p)],[copy.lv_stay]]);go(p)},true);
+stage.addEventListener('change',e=>{const x=e.target,k=x.name;
+ if(x.type==='radio')draft[k]=+x.value;
+ else if(k==='via')draft.via=[...stage.querySelectorAll('[name=via]:checked')].map(i=>+i.value);
+ else if(k==='all'){stage.querySelectorAll('[name=agree]').forEach(i=>i.checked=x.checked);draft.agree=x.checked?ags().map(a=>a[0]):[]}
+ else if(k==='agree'){draft.agree=[...stage.querySelectorAll('[name=agree]:checked')].map(i=>i.value);$('#ag_all').checked=allOn()}
+ else return;cta()});
+/* 성별은 선택 문항이라 고른 답을 다시 누르면 지워진다 */
+stage.addEventListener('click',e=>{const x=e.target;if(!editing&&x.name==='sex'&&draft.sex===+x.value&&x.dataset.on){x.checked=false;draft.sex=null;delete x.dataset.on}else if(x.name==='sex'){stage.querySelectorAll('[name=sex]').forEach(i=>delete i.dataset.on);x.dataset.on=1}});
+stage.addEventListener('input',e=>{const x=e.target,k=x.name;if(k!=='name'&&k!=='phone'&&k!=='email')return;
+ if(k==='phone'&&!e.isComposing){const at=digits(x.value.slice(0,x.selectionStart)).length,v=hy(x.value);if(v!==x.value){x.value=v;let i=0,c=0;while(i<v.length&&c<at)if(/\d/.test(v[i++]))c++;x.setSelectionRange(i,i)}}
+ draft[k]=x.value;if(x.getAttribute('aria-invalid')==='true'&&good(k))mark(k,true);cta()});
+stage.addEventListener('focusout',e=>{const k=e.target.name;if((k==='name'||k==='phone'||k==='email')&&draft&&e.target.isConnected){mark(k,good(k));if(stale&&!/^in_/.test(e.relatedTarget?.id)&&!e.relatedTarget){stale=false;setTimeout(render)}}});
+stage.addEventListener('submit',e=>{e.preventDefault();if(editing)return;
+ draft.name=draft.name.trim();draft.email=draft.email.trim();const bad=['name','phone','email'].filter(k=>!mark(k,good(k)));if(bad.length&&!(page==='edit'&&closed()))return $('#in_'+bad[0]).focus();
+ if(page==='edit'){if(closed()){draft=null;go('detail');return toast(copy.due_end)}if(!changed())return;ticket={...ticket,...draft};go('detail');setTimeout(()=>toast(copy.to_saved),50)}
+ else if(!$('#cta').disabled){const n=new Date();ticket={...draft,date:[n.getFullYear()%100,n.getMonth()+1,n.getDate()].map(v=>String(v).padStart(2,'0')).join('.')};go('done')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu){menu=false;render()}});
+
+/* 문구 수정 */
+const put=(k,v,from)=>{copy[k]=v;document.querySelectorAll(`[data-k="${k}"]`).forEach(x=>x!==from&&(x.textContent=v));const i=$('#h_'+k);if(i&&i!==from)i.value=v.replace(/\n/g,'\\n')};
+stage.addEventListener('input',e=>{const x=e.target.closest('[data-k]');if(editing&&x)put(x.dataset.k,x.innerText.replace(/\n$/,''),x)});
+stage.addEventListener('paste',e=>{if(!editing)return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+stage.addEventListener('drop',e=>editing&&e.preventDefault());
+stage.addEventListener('keydown',e=>{if(!editing||!e.target.closest('[data-k]')||e.isComposing)return;
+ if(e.key==='Enter'){e.preventDefault();document.execCommand('insertLineBreak')}
+ else if(e.key===' '&&e.target.closest('button')){e.preventDefault();document.execCommand('insertText',false,' ')}});
+stage.addEventListener('keyup',e=>{if(editing&&e.key===' ')e.preventDefault()});
+$('#hid').addEventListener('input',e=>put(e.target.id.slice(2),e.target.value.replace(/\\n/g,'\n'),e.target));
+function mode(on){editing=on;document.body.classList.toggle('editing',on);['save','cancel','reset'].forEach(i=>$('#'+i).hidden=!on);$('#btnEdit').hidden=$('#down').hidden=on;$('#hid').hidden=!on;
+ if(on)$('#hid').innerHTML='<p>아래 화면에서 파란 점선 글자를 눌러 바로 고치세요. {휴대폰} 자리에는 실제 번호가 들어가요. </p><details><summary>화면에 바로 안 보이는 문구 고치기 (버튼 상태, 알림, 팝업)</summary><div>'+Object.entries(HID).map(([k,l])=>`<label>${l}<input id="h_${k}" value="${esc(copy[k].replace(/\n/g,'\\n'))}"></label>`).join('')+'</div></details>';
+ render()}
+$('#btnEdit').onclick=()=>{keep={...copy};menu=false;mode(true)};
+$('#cancel').onclick=()=>{copy=keep;mode(false)};
+$('#reset').onclick=()=>{copy={...BASE};mode(true);toast('처음 문구를 불러왔어요. 저장을 눌러야 적용돼요.')};
+$('#save').onclick=async()=>{
+ if(store){const ch=Object.keys(BASE).filter(k=>copy[k]!==keep[k]),next={...shared};ch.forEach(k=>next[k]=copy[k]);$('#save').disabled=true;
+  try{await store.set({copy:next});shared=next;copy=merge(next);mode(false);toast('문구를 저장했어요. 이 링크를 보는 사람에게도 보여요.')}
+  catch(e){toast('저장하지 못했어요. 편집 권한이 있는지 확인해 주세요.')}
+  $('#save').disabled=false;return}
+ if(self.claude?.use&&!dbDone)return toast('저장 준비 중이에요. 잠시 뒤 다시 눌러 주세요.');
+ let ok=true;try{localStorage.setItem(KEY,JSON.stringify({base:JSON.stringify(BASE),copy}))}catch(e){ok=false}
+ mode(false);toast(ok?'이 브라우저에만 저장했어요. 다른 사람에게 줄 때는 HTML 내려받기를 눌러 주세요.':'이 브라우저에는 저장이 안 돼요. HTML 내려받기로 보관해 주세요.')};
+$('#down').onclick=async()=>{const j=JSON.stringify(copy,null,1).replace(/</g,'\\u003c');const ok=await dl(new Blob([SRC.replace(/(<script type="application\/json" id="copy">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+'\n'+j+'\n'+b)],{type:'text/html'}),'고일페_초대권_수정본.html');toast(ok?'고친 문구가 담긴 HTML을 내려받았어요.':'내려받지 못했어요. 잠시 뒤 다시 눌러 주세요.')};
+
+$('#late').onclick=()=>{asClosed=!asClosed;$('#late').setAttribute('aria-pressed',asClosed);if(asClosed&&page==='edit'&&!editing){draft=null;go('detail')}else render()};
+
+$('#cmode').innerHTML=CM.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+$('#cmode').onchange=e=>{cm=+e.target.value;if(draft?.agree)draft.agree=draft.agree.filter(k=>ags().some(a=>a[0]===k));if(page!=='apply')go('apply');else render()};
+
+/* 화면 크기 보기 */
+const SZ=[['화면에 맞춤',0],['모바일 360',360],['태블릿 768',768],['PC 1280',1280]];let sz=0;
+const size=()=>{const w=SZ[sz][1],v=document.documentElement.clientWidth;stage.style.width=w?w+'px':'';stage.style.zoom=w>v?v/w:'';$('#sizes').innerHTML=SZ.map((s,i)=>`<button type="button" aria-pressed="${i===sz}" data-i="${i}">${s[0]}</button>`).join('')};
+$('#sizes').onclick=e=>{const b=e.target.closest('button');if(b){sz=+b.dataset.i;size()}};
+addEventListener('resize',()=>{if(innerWidth<=760)sz=0;size()});
+$('#go').innerHTML=Object.entries(PAGES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#go').onchange=e=>go(e.target.value);
+addEventListener('hashchange',route);size();
+/* 아티팩트에서 열었을 때: 고친 문구를 함께 보는 저장소와 내려받기 연결 */
+let store=null,shared={},dbDone=false;
+const merge=o=>{const c={...BASE};for(const k in BASE)if(typeof o?.[k]==='string')c[k]=o[k];return c};
+const hot=self.claude?.hot;
+hot?.snapshot?.(()=>({draft,ticket,page,editing,copy,keep}));
+const start=d=>{route();if(!d?.page||d.page!==page)return;ticket={...user,...blank(),...d.ticket};draft=d.draft&&{...user,...blank(),...d.draft};if(d.editing){copy={...BASE,...d.copy};keep=d.keep;mode(true)}else render()};
+hot?.ready?hot.ready(start):start(hot?.data);
+if(self.claude?.use){
+ claude.use('downloads').then(x=>{saver=x;if(!x)$('#down').hidden=true}).catch(()=>{});
+ claude.use('db').then(db=>{dbDone=true;if(!db)return;store=db.doc('copy/current');
+  store.onSnapshot(s=>{shared=(s.exists&&s.data().copy)||{};if(editing)return;copy=merge(shared);if(/^in_/.test(document.activeElement?.id))stale=true;else render()},()=>{})}).catch(()=>{dbDone=true});
+}
+}
+</script>
+</body>
+</html>
