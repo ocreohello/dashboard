@@ -73,7 +73,6 @@ h2{font-size:18px;line-height:24px;font-weight:800}
 .f input::placeholder{color:#757575}.f input:focus{border-color:#000;outline:0}.f input[aria-invalid=true]{border-color:var(--red)}
 .err{color:var(--red);font-size:12px;line-height:16px;margin-top:8px}
 .me{display:grid;gap:30px}
-.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* 선택 칸: 입력칸과 같은 회색, 고르면 가이드의 선택 색 */
 .card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px;border:1px solid transparent;border-radius:4px;background:var(--field);cursor:pointer;transition:background .15s,border-color .15s}
 .card:hover{background:#ececec}
@@ -93,16 +92,11 @@ h2{font-size:18px;line-height:24px;font-weight:800}
 .ck label{position:relative;flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 0;cursor:pointer}
 .ck input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.ck label:has(input:focus-visible){outline:2px solid #000;outline-offset:2px}
 .ck .link{font-size:12px;font-weight:400;flex:none}
-.days .card{min-height:72px}.days b{font-size:18px;line-height:24px;font-weight:800}.days .card>span{font-size:13px;line-height:18px}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 .end .hint{font-size:12px;line-height:18px;color:var(--k2);margin:-2px 0 12px}.end .hint.last{margin:12px 0 0}
 .go.two{grid-template-columns:1fr 2fr}.go .pri{order:2}
 .due{background:var(--field);border-radius:4px;padding:12px 14px;font-size:13px;line-height:18px;color:var(--k2)}
 .two{display:grid;gap:8px}
-
-.qt{display:flex;align-items:center;justify-content:space-between;background:var(--field);border-radius:4px;padding:6px}.qn{display:flex;align-items:center;justify-content:center;gap:2px;flex:1;height:44px;font-size:18px;line-height:24px;font-weight:800;cursor:text}.qn input{width:3.2em;height:44px;border:0;background:none;text-align:right;font-size:18px;font-weight:800;padding:0;border-radius:4px}.qn span{min-width:3.2em}
-.rd{width:44px;height:44px;border-radius:4px;background:#fff;border:1px solid var(--line);font-size:20px;line-height:1;flex:none;display:grid;place-items:center}.rd:hover{background:#f2f2f2}.rd:disabled{color:rgba(0,0,0,.25);background:transparent;cursor:default}.rd svg{width:24px;height:24px}
-.pg{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:8px;color:#000}.pg b{min-width:44px;font-size:16px;line-height:22px}.qr p{margin-bottom:4px}
 
 /* 발급 완료, 초대권 */
 .done{padding:40px 20px 60px}
@@ -138,7 +132,6 @@ h2{font-size:18px;line-height:24px;font-weight:800}
  .hero{padding:48px 20px}.hero .in{max-width:600px}.hero h1{font-size:32px;line-height:42px}
  .hero .art{display:block;max-width:420px;order:-1}
  .form{padding-block:40px 60px}.me{grid-template-columns:1fr 1fr;gap:30px 10px}.me .f:nth-child(3){grid-column:1/-1}.five{grid-template-columns:repeat(5,1fr)}.go.two{grid-template-columns:1fr 1fr}
- .types{grid-template-columns:repeat(4,1fr)}
  .tk .b{grid-template-columns:auto 1fr;gap:32px;padding:32px;align-items:center}
  .tk dl{border-top:0;border-left:1px dashed #bbb;padding:10px 0 10px 32px}
  .tk .b.solo{grid-template-columns:1fr}
@@ -193,22 +186,18 @@ dialog .r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;marg
 {
 "hero_top":"오픈 기념 · 신청하신 모든 분께 드립니다",
 "hero_title":"고양일러스트레이션페어\n초대권 받기",
-"hero_info":"2027. 3. 12(금) – 14(일) · 킨텍스 · 한 계정으로 여러 장",
+"hero_info":"2027. 3. 12(금) – 14(일) · 킨텍스",
 "name":"이름","phone":"휴대폰","email":"이메일","ph_email":"이메일을 입력해 주세요","err_email":"이메일 주소를 다시 확인해 주세요.","ph_name":"이름을 입력해 주세요","ph_phone":"휴대폰 번호를 입력해 주세요",
-"req":"*","qty_title":"몇 장 필요하신가요?","qty_hint":"함께 오시는 분 몫까지 고를 수 있어요. 관람일과 자격은 모든 초대권에 똑같이 적용돼요.","unit":"장","qty":"매수","day_title":"언제 오시나요?","type_title":"어떤 자격으로 오시나요?",
-"d0":"3.12","d1":"3.13","d2":"3.14","w0":"금요일","w1":"토요일","w2":"일요일",
-"f0":"3월 12일(금)","f1":"3월 13일(토)","f2":"3월 14일(일)",
-"t0":"일반 관람객","t1":"작가·창작자","t2":"바이어","t3":"프레스",
-"privacy":"초대권 발급, 입장 확인, 관람객 통계, 다음 회차 안내에 사용하며, 다음 회차까지 보관합니다.","sv_title":"설문","opt":"(선택)","sex_title":"성별","sex0":"여","sex1":"남","age_title":"연령대",
+"req":"*","privacy":"초대권 발급, 입장 확인, 관람객 통계, 다음 회차 안내에 사용하며, 다음 회차까지 보관합니다.","sv_title":"설문","opt":"(선택)","sex_title":"성별","sex0":"여","sex1":"남","age_title":"연령대",
 "age0":"10대","age1":"20대","age2":"30대","age3":"40대","age4":"50대 이상","why_title":"방문 목적",
 "why0":"일반 관람","why1":"작품 및 굿즈 구매","why2":"기업 상품 할인 구매","why3":"시장조사 및 정보수집","why4":"차기년도 참가 검토","via_title":"고일페를 알게 된 경로",
 "via_hint":"여러 개를 고를 수 있어요.","via0":"고일페 공식 소셜미디어 (인스타그램, 페이스북, 트위터, 블로그, 유튜브, 뉴스레터 등)","via1":"참가자(작가, 기업 등) SNS 이벤트","via2":"인터넷 검색","via3":"참가자·지인 추천","via4":"모바일 광고 (인스타그램, 페이스북, 카카오톡 비즈보드 광고 등)",
 "via5":"AMA 프로젝트","via6":"기타 웹사이트","cnt_title":"일러스트레이션페어 방문 횟수","cnt_hint":"서일페, 부일페에 오신 횟수를 포함해 주세요.","cnt0":"첫 방문","cnt1":"2회~4회",
 "cnt2":"5회 이상","ag_title":"개인정보 동의","ag_all":"모두 동의 (선택 항목 포함)","see":"보기","ag_use":"[필수] 개인정보 수집·이용에 동의합니다.","ag_out":"[필수] 개인정보 처리 위탁에 동의합니다.",
 "ag_mail":"[선택] 광고성 정보 이메일 수신에 동의합니다.","ag_sms":"[선택] 광고성 정보 문자 수신에 동의합니다.","ag_note":"선택 항목에 동의하지 않아도 초대권을 받을 수 있습니다.",
-"cta_both":"관람일과 자격을 선택해 주세요","cta_day":"관람일을 선택해 주세요","cta_type":"자격을 선택해 주세요","cta_survey":"설문에 답해 주세요","cta_agree":"필수 동의를 확인해 주세요","cta_ready":"초대권 받기",
+"cta_survey":"설문에 답해 주세요","cta_agree":"필수 동의를 확인해 주세요","cta_ready":"초대권 받기",
 "done_title":"초대권이\n발급되었습니다","done_sub":"관람등록까지 끝났습니다. 입장할 때 QR을 보여주세요.",
-"ticket":"고양일러스트레이션페어 초대권","qr_note":"화면 예시용 QR입니다","qr_sub":"한 사람이 QR 하나씩 사용해요.","day":"관람일","type":"구분","place":"장소","place_v":"킨텍스",
+"ticket":"고양일러스트레이션페어 초대권","qr_note":"화면 예시용 QR입니다","term":"기간","term_v":"2027. 3. 12(금) – 14(일)","place":"장소","place_v":"킨텍스",
 "done_note":"QR은 {휴대폰} 번호로도 보내드립니다.\nQR 1개로 1명만 입장할 수 있습니다.",
 "btn_save":"QR 이미지 저장","btn_change":"등록 정보 변경","btn_list":"신청 내역에서 보기",
 "apply_head":"초대권 받기","done_head":"초대권 발급 완료","my":"마이페이지","tab_me":"내정보","tab_list":"신청 내역","more":"자세히보기",
@@ -217,7 +206,7 @@ dialog .r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;marg
 "edit_head":"등록 정보 변경","edit_ready":"변경 내용 저장","edit_cancel":"취소",
 "to_saved":"등록 정보를 변경했어요.","to_qr":"QR 이미지를 저장했어요.","err_name":"이름을 입력해 주세요.","err_phone":"휴대폰 번호를 다시 확인해 주세요.",
 "pv_title":"개인정보 수집·이용 동의",
-"pv_body":"수집 항목: 이름, 휴대폰, 이메일, 신청 매수, 관람일, 자격, 성별, 연령대, 방문 목적, 알게 된 경로, 방문 횟수, QR 입장 정보\n이용 목적: 초대권(QR) 발급, 신청 확인 및 본인 확인, 입장 확인, 전시 운영, 관람객 통계, 다음 회차 안내\n보관 기간: 다음 회차까지\n\n이메일과 성별은 입력한 경우에만 수집합니다.\n동의하지 않을 수 있으며, 이 경우 초대권을 받을 수 없습니다.",
+"pv_body":"수집 항목: 이름, 휴대폰, 이메일, 성별, 연령대, 방문 목적, 알게 된 경로, 방문 횟수, QR 입장 정보\n이용 목적: 초대권(QR) 발급, 신청 확인 및 본인 확인, 입장 확인, 전시 운영, 관람객 통계, 다음 회차 안내\n보관 기간: 다음 회차까지\n\n이메일과 성별은 입력한 경우에만 수집합니다.\n동의하지 않을 수 있으며, 이 경우 초대권을 받을 수 없습니다.",
 "po_title":"개인정보 처리 위탁 동의",
 "po_body":"수탁자: (주)시스포유\n위탁 업무: 사전등록 시스템 운영, QR 발급 및 관리, 등록 관리, 고객 응대 등\n보관 기간: 다음 회차까지\n\n동의하지 않을 수 있으며, 이 경우 초대권을 받을 수 없습니다.",
 "pm_title":"광고성 정보 이메일 수신 동의",
@@ -236,7 +225,7 @@ const BASE=JSON.parse($('#copy').textContent), KEY='ocreo-invite:'+location.path
 let copy={...BASE};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.base===JSON.stringify(BASE))copy={...BASE,...s.copy}}catch(e){}
 /* 화면에 바로 안 보이는 문구 */
-const HID={cta_both:'신청 버튼: 관람일과 자격을 고르기 전',cta_day:'신청 버튼: 관람일만 남았을 때',cta_type:'신청 버튼: 자격만 남았을 때',cta_survey:'신청 버튼: 설문이 남았을 때',cta_agree:'신청 버튼: 필수 동의가 남았을 때',cta_ready:'신청 버튼: 다 골랐을 때',to_saved:'알림: 변경 완료',to_qr:'알림: QR 저장',ph_name:'이름 칸: 비었을 때 안내',err_name:'이름 칸: 오류',ph_phone:'휴대폰 칸: 비었을 때 안내',err_phone:'휴대폰 칸: 오류',ph_email:'이메일 칸: 비었을 때 안내',err_email:'이메일 칸: 오류',pv_title:'수집·이용 팝업: 제목',pv_body:'수집·이용 팝업: 내용 (줄바꿈은 \\n)',po_title:'처리 위탁 팝업: 제목',po_body:'처리 위탁 팝업: 내용',pm_title:'이메일 수신 팝업: 제목',pm_body:'이메일 수신 팝업: 내용',ps_title:'문자 수신 팝업: 제목',ps_body:'문자 수신 팝업: 내용',ok:'동의 팝업: 버튼',due_end:'변경 기한: 마감 뒤 안내',btn_closed:'변경 기한: 마감 뒤 버튼',lv_title:'변경 취소 팝업: 제목',lv_body:'변경 취소 팝업: 내용',lv_stay:'변경 취소 팝업: 남기 버튼',lv_go:'변경 취소 팝업: 나가기 버튼'};
+const HID={cta_survey:'신청 버튼: 설문이 남았을 때',cta_agree:'신청 버튼: 필수 동의가 남았을 때',cta_ready:'신청 버튼: 다 골랐을 때',to_saved:'알림: 변경 완료',to_qr:'알림: QR 저장',ph_name:'이름 칸: 비었을 때 안내',err_name:'이름 칸: 오류',ph_phone:'휴대폰 칸: 비었을 때 안내',err_phone:'휴대폰 칸: 오류',ph_email:'이메일 칸: 비었을 때 안내',err_email:'이메일 칸: 오류',pv_title:'수집·이용 팝업: 제목',pv_body:'수집·이용 팝업: 내용 (줄바꿈은 \\n)',po_title:'처리 위탁 팝업: 제목',po_body:'처리 위탁 팝업: 내용',pm_title:'이메일 수신 팝업: 제목',pm_body:'이메일 수신 팝업: 내용',ps_title:'문자 수신 팝업: 제목',ps_body:'문자 수신 팝업: 내용',ok:'동의 팝업: 버튼',due_end:'변경 기한: 마감 뒤 안내',btn_closed:'변경 기한: 마감 뒤 버튼',lv_title:'변경 취소 팝업: 제목',lv_body:'변경 취소 팝업: 내용',lv_stay:'변경 취소 팝업: 남기 버튼',lv_go:'변경 취소 팝업: 나가기 버튼'};
 const PAGES={apply:'1. 초대권 신청',done:'2. 발급 완료',list:'3. 신청 내역',detail:'4. 신청 내역 상세',edit:'5. 등록 정보 변경'};
 /* 등록 정보 변경 마감: 행사 첫날 0시(한국 시간)부터 변경 불가 */
 const CLOSE_AT=Date.parse('2027-03-12T00:00:00+09:00');let asClosed=false;
@@ -244,22 +233,17 @@ const closed=()=>asClosed||Date.now()>=CLOSE_AT;
 const HEAD={apply:'apply_head',done:'done_head',list:'my',detail:'detail_head',edit:'edit_head'};
 const user={name:'김오크',phone:'010-1234-5678',email:'ocreo@example.com'};
 /* 설문과 동의. 동의 항목은 [이름, 필수 여부, 팝업] */
-/* 매수: 계정당 제한 없음. 더하기, 빼기 버튼이나 숫자 입력으로 고른다 */
-const blank=()=>({qty:1,sex:null,age:null,why:null,via:[],cnt:null,agree:[]});
+const blank=()=>({sex:null,age:null,why:null,via:[],cnt:null,agree:[]});
 const AG=[['use',1,'pv'],['out',1,'po'],['mail',0,'pm'],['sms',0,'ps']];
 const ags=()=>AG;
 /* 예시 데이터. 신청하면 이 값이 바뀐다 */
-let ticket={...user,...blank(),qty:3,day:1,type:0,date:'27.01.04'}, nth=0;
+let ticket={...user,...blank(),date:'27.01.04'};
 let draft=null, stale=false, menu=false, editing=false, keep=null, page='';
 
 const fill=s=>s.replaceAll('{휴대폰}',ticket.phone);
 const T=k=>`<span data-k="${k}"${editing?' contenteditable="true" spellcheck="false"':''}>${esc(editing?copy[k]:fill(copy[k]))}</span>`;
 const kv=(k,v)=>`<div><dt>${T(k)}</dt><dd>${v}</dd></div>`;
-/* 장마다 다른 QR로 보이게 가운데 무늬만 바꾼 예시 */
-const qrp=i=>{if(!i)return QR.p;const on=new Set([...QR.p.matchAll(/M(\d+) (\d+)/g)].map(m=>m[1]+' '+m[2])),n=QR.n;let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const fix=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9)||x===6||y===6;let v=on.has(x+' '+y);if(!fix&&(x*(i+2)+y*(i+3)+x*y)%5<2)v=!v;if(v)d+=`M${x} ${y}h1v1h-1z`}return d};
-const qty=()=>`${ticket.qty}${T('unit')}`;
-const qr=()=>{const q=ticket.qty;nth=Math.min(nth,q-1);return `<div class="qr"><i><svg viewBox="0 0 ${QR.n} ${QR.n}" shape-rendering="crispEdges" role="img" aria-label="예시 QR ${nth+1}"><path d="${qrp(nth)}"/></svg></i>${q>1?`<div class="pg"><button type="button" class="rd" data-act="prev" aria-label="앞 QR" ${nth?'':'disabled'}>${ARR(1)}</button><b aria-live="polite">${nth+1} / ${q}</b><button type="button" class="rd" data-act="next" aria-label="다음 QR" ${nth<q-1?'':'disabled'}>${ARR()}</button></div><p>${T('qr_sub')}</p>`:''}${T('qr_note')}</div>`};
-const ARR=l=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${l?'M14.500 6l-6 6 6 6':'M9.500 6l6 6-6 6'}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const qr=()=>`<div class="qr"><i><svg viewBox="0 0 ${QR.n} ${QR.n}" shape-rendering="crispEdges" role="img" aria-label="예시 QR"><path d="${QR.p}"/></svg></i>${T('qr_note')}</div>`;
 
 const header=()=>`<header>
  <div class="mo"><button class="ic" data-go="apply" aria-label="처음 화면">${SVG.home}</button><b>${T(HEAD[page])}</b><button class="ic" data-act="menu" aria-label="메뉴" aria-expanded="${menu}">${SVG.menu}</button></div>
@@ -276,9 +260,6 @@ const allOn=()=>ags().every(a=>draft.agree.includes(a[0]));
 const consent=()=>`<section class="part end"><div><h2 class="fl">${T('ag_title')}</h2><p class="hint">${T('privacy')}</p><div class="agree"><div class="ck all"><label><input type="checkbox" name="all" id="ag_all" ${allOn()?'checked':''}><span>${T('ag_all')}</span></label></div>${ags().map(([k,,p])=>`<div class="ck"><label><input type="checkbox" name="agree" id="ag_${k}" value="${k}" ${draft.agree.includes(k)?'checked':''}><span>${T('ag_'+k)}</span></label><button type="button" class="link" data-act="see" data-p="${p}" aria-label="${esc(copy['ag_'+k]+' '+copy.see)}">${T('see')}</button></div>`).join('')}</div><p class="hint last">${T('ag_note')}</p></div></section>`;
 const form=()=>`<form class="form" id="form" novalidate>${page==='edit'?`<p class="due">${T('due')}</p>`:''}
  <div class="me">${field('name','text','name')}${field('phone','tel','tel')}${field('email','email','email',0)}</div>
- ${page==='apply'?`<fieldset><legend class="fl">${T('qty_title')}${REQ()}</legend><p class="fh">${T('qty_hint')}</p><div class="qt"><button type="button" class="rd" data-act="less" aria-label="한 장 빼기" ${draft.qty>1?'':'disabled'}>−</button><label class="qn"><input id="qty" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="${esc(copy.qty)}" value="${draft.qty}"><span>${T('unit')}</span></label><button type="button" class="rd" data-act="more" aria-label="한 장 더하기">+</button></div></fieldset>`:''}
- <fieldset><legend class="fl">${T('day_title')}${REQ()}</legend><div class="days">${[0,1,2].map(i=>`<label class="card"><b>${T('d'+i)}</b><span>${T('w'+i)}</span><input type="radio" required name="day" id="day${i}" value="${i}" ${draft.day===i?'checked':''}></label>`).join('')}</div></fieldset>
- <fieldset><legend class="fl">${T('type_title')}${REQ()}</legend><div class="types">${[0,1,2,3].map(i=>`<label class="card"><input type="radio" required name="type" id="type${i}" value="${i}" ${draft.type===i?'checked':''}>${T('t'+i)}</label>`).join('')}</div></fieldset>
  ${page==='apply'?survey()+consent():''}
  <div class="go ${page==='edit'?'two':''}"><button class="btn pri" id="cta"></button>${page==='edit'?`<button type="button" class="btn sec" data-go="detail">${T('edit_cancel')}</button>`:''}</div></form>`;
 /* 이름, 휴대폰 확인 */
@@ -286,10 +267,10 @@ const digits=s=>s.replace(/\D/g,'').slice(0,11);
 const hy=s=>{const n=digits(s);return n.length<4?n:n.length<8?n.slice(0,3)+'-'+n.slice(3):n.slice(0,3)+'-'+n.slice(3,n.length-4)+'-'+n.slice(-4)};
 const good=k=>k==='name'?!!draft.name.trim():k==='email'?!draft.email.trim()||/^\S+@\S+\.\S+$/.test(draft.email.trim()):/^01[016789]\d{7,8}$/.test(digits(draft.phone));
 const mark=(k,ok)=>{$('#in_'+k).setAttribute('aria-invalid',!ok);$('#er_'+k).hidden=ok;return ok};
-const changed=()=>draft&&['name','phone','email','day','type'].some(k=>(k==='name'||k==='email'?draft[k].trim():draft[k])!==ticket[k]);
+const changed=()=>draft&&['name','phone','email'].some(k=>draft[k].trim()!==ticket[k]);
 function cta(){const b=$('#cta');if(!b)return;let k,ok;
  if(page==='edit'){ok=changed();k='edit_ready'}
- else{const d=draft.day!=null,t=draft.type!=null,v=['age','why','cnt'].every(x=>draft[x]!=null)&&draft.via.length>0,a=ags().every(x=>!x[1]||draft.agree.includes(x[0]));ok=d&&t&&v&&a;k=ok?'cta_ready':!d&&!t?'cta_both':!d?'cta_day':!t?'cta_type':!v?'cta_survey':'cta_agree'}
+ else{const v=['age','why','cnt'].every(x=>draft[x]!=null)&&draft.via.length>0,a=ags().every(x=>!x[1]||draft.agree.includes(x[0]));ok=v&&a;k=ok?'cta_ready':!v?'cta_survey':'cta_agree'}
  b.disabled=!ok&&!editing;b.innerHTML=T(k)}
 
 const changeBtn=c=>closed()?`<button class="btn sec ${c}" ${editing?'':'disabled'}>${T('btn_closed')}</button>`:`<button class="btn ${c}" data-go="edit">${T('btn_change')}</button>`;
@@ -297,19 +278,19 @@ const due=()=>T(closed()?'due_end':'due');
 const VIEW={
 apply:()=>`<div class="hero"><div class="in"><div><p class="s">${T('hero_top')}</p><h1>${T('hero_title')}</h1><p class="s">${T('hero_info')}</p></div><div class="art" role="img" aria-label="THE GOYANG ILLUSTRATION FAIR V.1">${SVG.title}</div></div></div><div class="box top">${form()}</div>`,
 done:()=>`<div class="box top"><div class="done"><h1>${T('done_title')}</h1><p>${T('done_sub')}</p>
- <div class="tk"><h3>${T('ticket')}</h3><div class="b">${qr()}<dl>${kv('name',esc(ticket.name))}${kv('qty',qty())}${kv('day',T('f'+ticket.day))}${kv('type',T('t'+ticket.type))}${kv('place',T('place_v'))}</dl></div></div>
+ <div class="tk"><h3>${T('ticket')}</h3><div class="b">${qr()}<dl>${kv('name',esc(ticket.name))}${kv('term',T('term_v'))}${kv('place',T('place_v'))}</dl></div></div>
  <p class="note">${T('done_note')}<br>${due()}</p><div class="two"><button class="btn pri" data-act="qr">${T('btn_save')}</button>${changeBtn('sec')}<button class="btn und full" data-go="list">${T('btn_list')}</button></div></div></div>`,
 list:()=>{const r=(t,d,l,on,go)=>`<li><button class="row" ${go?'data-go="detail"':'data-act="none"'}><span class="t">${t}</span><span class="d">${d}</span><span class="f"><span class="lab ${on?'on':''}">${l}</span><span class="m">${T('more')}<i>${SVG.arrow}</i></span></span></button></li>`;
- return `<p class="pt">${T('my')}</p><div class="box"><div class="tabs"><button data-act="none">${T('tab_me')}</button><button aria-current="page">${T('tab_list')}</button></div><div class="list"><h2>20${ticket.date.slice(0,2)}</h2><ul>${r(T('ticket'),ticket.date+' · '+qty(),T('status'),0,1)}</ul><h2>2026</h2><ul>${r('서울일러스트레이션페어V.21','26.07.12','참가확정',1)}${r('크리에이터 인증 신청','26.04.05','인증완료',1)}</ul></div></div>`},
+ return `<p class="pt">${T('my')}</p><div class="box"><div class="tabs"><button data-act="none">${T('tab_me')}</button><button aria-current="page">${T('tab_list')}</button></div><div class="list"><h2>20${ticket.date.slice(0,2)}</h2><ul>${r(T('ticket'),ticket.date,T('status'),0,1)}</ul><h2>2026</h2><ul>${r('서울일러스트레이션페어V.21','26.07.12','참가확정',1)}${r('크리에이터 인증 신청','26.04.05','인증완료',1)}</ul></div></div>`},
 detail:()=>`<p class="pt">${T('detail_head')}</p><div class="box"><section class="sec1"><div class="ti"><h2>${T('st_title')}</h2><span class="lab">${T('status')}</span></div><dl class="kv">${kv('st_state',T('status'))}${kv('st_date',ticket.date)}</dl></section>
  <section class="sec1"><div class="tk"><h3>${T('ticket')}</h3><div class="b solo">${qr()}</div></div><div class="two"><button class="btn sec full" data-act="qr">${T('btn_save')}</button></div></section>
- <section class="sec1"><div class="ti"><h2>${T('info_title')}</h2></div><p class="hint">${due()}</p><dl class="kv">${kv('name',esc(ticket.name))}${kv('phone',esc(ticket.phone))}${ticket.email?kv('email',esc(ticket.email)):''}${kv('qty',qty())}${kv('day',T('f'+ticket.day))}${kv('type',T('t'+ticket.type))}${kv('place',T('place_v'))}</dl><div class="two">${changeBtn(closed()?'full':'pri full')}</div></section></div>`,
+ <section class="sec1"><div class="ti"><h2>${T('info_title')}</h2></div><p class="hint">${due()}</p><dl class="kv">${kv('name',esc(ticket.name))}${kv('phone',esc(ticket.phone))}${ticket.email?kv('email',esc(ticket.email)):''}${kv('term',T('term_v'))}${kv('place',T('place_v'))}</dl><div class="two">${changeBtn(closed()?'full':'pri full')}</div></section></div>`,
 edit:()=>`<p class="pt">${T('edit_head')}</p><div class="box">${form()}</div>`};
 
 function render(){$('#app').innerHTML=header()+`<main tabindex="-1">${VIEW[page]()}</main>`+footer;cta();$('#go').value=page}
 function route(){const p=location.hash.slice(1);let n=VIEW[p]?p:'apply';if(n==='edit'&&closed()&&!editing){toast(copy.due_end);n='detail';history.replaceState(null,'','#detail')}
  if(n===page)return;page=n;menu=false;
- draft=n==='edit'?{...ticket}:n==='apply'?{...user,...blank(),day:null,type:null}:null;
+ draft=n==='edit'?{...ticket}:n==='apply'?{...user,...blank()}:null;
  render();scrollTo(0,0);$('main').focus({preventScroll:true})}
 const go=p=>{menu=false;if(p===page)render();else location.hash=p};
 
@@ -319,18 +300,16 @@ function dlg(title,body,btns){const d=$('#dlg');d.innerHTML=`<h2 id="dt">${esc(t
 async function saveQR(){const W=720,H=1040,c=Object.assign(document.createElement('canvas'),{width:W,height:H}),x=c.getContext('2d');
  try{await Promise.all([document.fonts.load('700 30px NSN','가'),document.fonts.load('800 36px NSN','가')])}catch(e){}
  const F='NSN,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#00b4d8';x.fillRect(0,0,W,120);x.fillStyle='#000';x.font='800 34px '+F;x.fillText(copy.ticket.replace(/\n/g,' '),48,72,W-96);
- x.save();x.translate(140,180);x.scale(440/QR.n,440/QR.n);x.fill(new Path2D(qrp(nth)));x.restore();
- x.textAlign='center';x.fillStyle='#4d4d4d';x.font='400 24px '+F;x.fillText((ticket.qty>1?`${nth+1} / ${ticket.qty} · `:'')+copy.qr_note,W/2,670,W-96);x.textAlign='left';
- [['name',ticket.name],['day',copy['f'+ticket.day]],['type',copy['t'+ticket.type]],['place',copy.place_v]].forEach(([k,v],i)=>{const y=770+i*62;x.fillStyle='#4d4d4d';x.font='400 28px '+F;x.fillText(copy[k],48,y,150);x.fillStyle='#000';x.font='700 28px '+F;x.fillText(v,210,y,W-258)});
- c.toBlob(async b=>toast(await dl(b,ticket.qty>1?`고일페_초대권_QR_${nth+1}.png`:'고일페_초대권_QR.png')?copy.to_qr:'내려받지 못했어요. 잠시 뒤 다시 눌러 주세요.'))}
+ x.save();x.translate(140,180);x.scale(440/QR.n,440/QR.n);x.fill(new Path2D(QR.p));x.restore();
+ x.textAlign='center';x.fillStyle='#4d4d4d';x.font='400 24px '+F;x.fillText(copy.qr_note,W/2,670,W-96);x.textAlign='left';
+ [['name',ticket.name],['term',copy.term_v],['place',copy.place_v]].forEach(([k,v],i)=>{const y=770+i*62;x.fillStyle='#4d4d4d';x.font='400 28px '+F;x.fillText(copy[k],48,y,150);x.fillStyle='#000';x.font='700 28px '+F;x.fillText(v,210,y,W-258)});
+ c.toBlob(async b=>toast(await dl(b,'고일페_초대권_QR.png')?copy.to_qr:'내려받지 못했어요. 잠시 뒤 다시 눌러 주세요.'))}
 let saver=null;
 async function dl(b,n){if(self.claude?.use){if(!saver)return false;try{await saver.save({filename:n,data:b});return true}catch(e){return false}}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return true}
 
 const ACT={menu(){menu=!menu;render();document.querySelectorAll('[data-act=menu]').forEach(b=>b.offsetParent&&b.focus())},none(){menu=false;render();toast('이 시안에는 없는 화면이에요.')},
- see(b){dlg(copy[b.dataset.p+'_title'],copy[b.dataset.p+'_body'],[[copy.ok]])},qr:saveQR,less(){step(-1)},more(){step(1)},prev(){flip(-1)},next(){flip(1)}};
-const step=n=>{draft.qty=Math.max(1,Math.min(9999,draft.qty+n));$('#qty').value=draft.qty;$('[data-act=less]').disabled=draft.qty<=1};
-const flip=n=>{nth=Math.max(0,Math.min(ticket.qty-1,nth+n));$('.qr').outerHTML=qr();($(`.pg [data-act=${n<0?'prev':'next'}]:not(:disabled)`)||$('.pg button:not(:disabled)')).focus()};
+ see(b){dlg(copy[b.dataset.p+'_title'],copy[b.dataset.p+'_body'],[[copy.ok]])},qr:saveQR};
 const stage=$('#stage');
 stage.addEventListener('click',e=>{
  if(editing){e.preventDefault();e.stopPropagation();return}
@@ -338,9 +317,7 @@ stage.addEventListener('click',e=>{
  if(!b){if(menu&&!e.target.closest('.menu')){menu=false;$('.menu')?.remove()}return}
  if(b.dataset.act)return ACT[b.dataset.act](b);
  const p=b.dataset.go;if(page==='edit'&&p!=='edit'&&changed())return dlg(copy.lv_title,copy.lv_body,[[copy.lv_go,()=>go(p)],[copy.lv_stay]]);go(p)},true);
-stage.addEventListener('input',e=>{const x=e.target;if(editing||x.id!=='qty')return;x.value=x.value.replace(/\D/g,'').replace(/^0+/,'');draft.qty=+x.value||1;$('[data-act=less]').disabled=draft.qty<=1});
 stage.addEventListener('change',e=>{const x=e.target,k=x.name;
- if(x.id==='qty'){x.value=draft.qty;return}
  if(x.type==='radio')draft[k]=+x.value;
  else if(k==='via')draft.via=[...stage.querySelectorAll('[name=via]:checked')].map(i=>+i.value);
  else if(k==='all'){stage.querySelectorAll('[name=agree]').forEach(i=>i.checked=x.checked);draft.agree=x.checked?ags().map(a=>a[0]):[]}
@@ -355,7 +332,7 @@ stage.addEventListener('focusout',e=>{const k=e.target.name;if((k==='name'||k===
 stage.addEventListener('submit',e=>{e.preventDefault();if(editing)return;
  draft.name=draft.name.trim();draft.email=draft.email.trim();const bad=['name','phone','email'].filter(k=>!mark(k,good(k)));if(bad.length&&!(page==='edit'&&closed()))return $('#in_'+bad[0]).focus();
  if(page==='edit'){if(closed()){draft=null;go('detail');return toast(copy.due_end)}if(!changed())return;ticket={...ticket,...draft};go('detail');setTimeout(()=>toast(copy.to_saved),50)}
- else if(!$('#cta').disabled){const n=new Date();nth=0;ticket={...draft,date:[n.getFullYear()%100,n.getMonth()+1,n.getDate()].map(v=>String(v).padStart(2,'0')).join('.')};go('done')}});
+ else if(!$('#cta').disabled){const n=new Date();ticket={...draft,date:[n.getFullYear()%100,n.getMonth()+1,n.getDate()].map(v=>String(v).padStart(2,'0')).join('.')};go('done')}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu){menu=false;render()}});
 
 /* 문구 수정 */
