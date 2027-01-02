@@ -88,11 +88,29 @@ h2{font-size:18px;line-height:24px;font-weight:800}
 .fh{font-size:12px;line-height:16px;color:var(--k2);margin:-6px 0 12px}
 .part{border-top:1px solid var(--line);padding-top:30px;display:grid;gap:30px}
 .agree{border:1px solid var(--line);border-radius:4px}
+/* 접는 항목: 누르면 펼쳐지고, 고른 답은 접힌 줄에 보인다 */
+.fds{display:grid;border:1px solid var(--line);border-radius:4px}.fd+.fd{border-top:1px solid var(--line)}.mate>.fds{margin:0 -2px}
+.fd summary,.fd .sm{display:grid;grid-template-columns:1fr 20px;gap:2px 10px;align-items:center;padding:13px 14px;min-height:48px;cursor:pointer;list-style:none}.fd summary::-webkit-details-marker{display:none}.fd summary:hover{background:var(--hair)}
+.fd .ft{font-weight:700}.fd .fa{grid-column:1;font-size:13px;line-height:18px;color:#6b6b6b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fd .fa.on{color:var(--blue);font-weight:700}
+.fd .cv{grid-column:2;grid-row:1/3;width:20px;height:20px;transition:transform .15s}.fd[open] .cv{transform:rotate(180deg)}
+.fd .in2{padding:4px 14px 18px}.fd .in2>.fh{margin:0 0 12px}.fd .me{padding-top:6px}
+.fd summary:focus-visible{outline-offset:-2px}
+#memo{background:#fff6dd;color:#4a3800;font-size:12px;line-height:18px;padding:8px 16px;border-bottom:1px solid #eadfb8}
+/* 함께 오는 사람 */
+.part .lead{font-size:13px;line-height:18px;color:var(--k2);margin-top:8px}
+.mates,.mate{display:grid;gap:12px}.mates:empty{display:none}.mate{gap:26px;border:1px solid var(--line);border-radius:8px;padding:18px 16px 20px}
+.mh{display:flex;align-items:center;justify-content:space-between}.mh h3{font-size:16px;line-height:22px;font-weight:800;outline:0}.mh .link{font-size:13px;font-weight:400}
+.same{display:flex;align-items:center;gap:12px;background:var(--field);border-radius:4px;padding:12px 14px}.same p{flex:1;font-size:13px;line-height:18px;color:var(--k2)}.same b{display:block;color:#000}.same .link{flex:none;font-size:13px}
+.gd{display:grid;gap:26px}.gd:empty{display:none}.gd .ck{border:1px solid var(--line);border-radius:4px}.mate .fl+.fh{margin-top:-6px}
+.add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;border:1px dashed rgba(0,0,0,.35);border-radius:4px;font-weight:700}.add:hover{background:var(--hair)}.add svg{width:20px;height:20px}
+.six{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rd{width:44px;height:44px;border-radius:4px;background:#fff;border:1px solid var(--line);flex:none;display:grid;place-items:center}.rd:hover{background:#f2f2f2}.rd:disabled{color:rgba(0,0,0,.25);background:transparent;cursor:default}.rd svg{width:24px;height:24px}
+.pg{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;color:#000}.pg b{min-width:84px;font-size:14px;line-height:20px}.qr .pg b>i{display:block;font-style:normal;background:none;padding:0;margin:0;width:auto}.qr p{margin-bottom:4px}
 .ck{display:flex;align-items:center;gap:12px;padding:0 14px}.ck+.ck{border-top:1px solid var(--hair)}.ck.all{background:var(--field);font-weight:700}
 .ck label{position:relative;flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 0;cursor:pointer}
 .ck input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.ck label:has(input:focus-visible){outline:2px solid #000;outline-offset:2px}
 .ck .link{font-size:12px;font-weight:400;flex:none}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+@media(prefers-reduced-motion:reduce){.card,.fd .cv{transition:none}}
 .end .hint{font-size:12px;line-height:18px;color:var(--k2);margin:-2px 0 12px}.end .hint.last{margin:12px 0 0}
 .go.two{grid-template-columns:1fr 2fr}.go .pri{order:2}
 .due{background:var(--field);border-radius:4px;padding:12px 14px;font-size:13px;line-height:18px;color:var(--k2)}
@@ -141,7 +159,7 @@ h2{font-size:18px;line-height:24px;font-weight:800}
 @container app (min-width:1280px){
  #app{background:var(--g)}
  .mo{display:none}.pc{display:flex;align-items:center;height:60px;width:1128px;margin:auto;gap:30px}
- .pc .lg{width:80px}.pc nav{flex:1;display:flex;gap:30px;color:var(--k3)}
+ .pc .inv{color:#000;font-weight:700}.pc .lg{width:80px}.pc nav{flex:1;display:flex;gap:30px;color:var(--k3)}
  .pc .pf{width:36px;height:36px;border-radius:50%;overflow:hidden}.pc .gl{width:24px}
  .menu{right:calc(50% - 564px)}
  .hero{padding:64px 0}.hero .in{max-width:1128px;grid-template-columns:1fr 1fr;align-items:end;gap:40px}
@@ -177,6 +195,7 @@ dialog .r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;marg
     <button id="down" type="button">HTML 내려받기</button>
   </div>
 </div>
+<p id="memo">1/4(월) 시스포유 확인 후 확정: 함께 오는 사람 추가, 처리 위탁 동의, 휴대폰 번호가 없는 사람의 QR</p>
 <section id="hid" hidden aria-label="화면에 바로 안 보이는 문구"></section>
 <div id="stage"><div id="app"></div></div>
 <dialog id="dlg"></dialog>
@@ -195,18 +214,26 @@ dialog .r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;marg
 "via5":"AMA 프로젝트","via6":"기타 웹사이트","cnt_title":"일러스트레이션페어 방문 횟수","cnt_hint":"서일페, 부일페에 오신 횟수를 포함해 주세요.","cnt0":"첫 방문","cnt1":"2회~4회",
 "cnt2":"5회 이상","ag_title":"개인정보 동의","ag_all":"모두 동의 (선택 항목 포함)","see":"보기","ag_use":"[필수] 개인정보 수집·이용에 동의합니다.","ag_out":"[필수] 개인정보 처리 위탁에 동의합니다.",
 "ag_mail":"[선택] 광고성 정보 이메일 수신에 동의합니다.","ag_sms":"[선택] 광고성 정보 문자 수신에 동의합니다.","ag_note":"선택 항목에 동의하지 않아도 초대권을 받을 수 있습니다.",
-"cta_survey":"설문에 답해 주세요","cta_agree":"필수 동의를 확인해 주세요","cta_ready":"초대권 받기",
-"done_title":"초대권이\n발급되었습니다","done_sub":"관람등록까지 끝났습니다. 입장할 때 QR을 보여주세요.",
+"pick":"선택해 주세요","sv_lead":"항목을 누르면 펼쳐집니다.","via_more":"외 {수}개","menu_inv":"초대권 신청",
+"cta_survey":"설문에 답해 주세요","cta_mate":"함께 오는 사람의 답을 채워 주세요","cta_agree":"필수 동의를 확인해 주세요","cta_ready":"초대권 받기","cta_ready_n":"초대권 {장}장 받기",
+"age_hint":"만 14세 미만은 보호자가 신청해 주세요.","mt_title":"함께 오는 사람","mt_lead":"한 사람마다 QR이 하나씩 발급됩니다. 가족이나 친구 몫도 신청할 수 있어요.","mt_add":"사람 추가하기","mate":"동반","mt_del":"지우기","self":"신청자",
+"mt_phone_hint":"번호가 없으면 비워 두세요. 신청자가 QR을 보여주면 됩니다.","age_u":"10세 미만","kid_title":"만 14세 미만인가요?","kid1":"네","kid0":"아니요",
+"ag_guard":"[필수] 보호자로서 이 아동의 개인정보 수집·이용과 처리 위탁에 동의합니다.","same_title":"방문 목적, 알게 된 경로, 방문 횟수","same_on":"신청자와 같은 답으로 저장돼요.","same_off":"이 사람의 답을 따로 골라 주세요.","same_edit":"따로 답하기","same_back":"신청자와 같게",
+"err_dup":"이미 적은 번호예요. 번호가 없으면 비워 두세요.","md_title":"{동반}을 지울까요?","md_body":"입력한 내용도 함께 지워져요.","md_no":"취소","md_yes":"지우기",
+"done_title":"초대권이\n발급되었습니다","done_title_n":"초대권 {장}장이\n발급되었습니다","done_sub":"관람등록까지 끝났습니다. 입장할 때 QR을 보여주세요.",
 "ticket":"고양일러스트레이션페어 초대권","qr_note":"화면 예시용 QR입니다","term":"기간","term_v":"2027. 3. 12(금) – 14(일)","place":"장소","place_v":"킨텍스",
+"qr_sub":"한 사람이 QR 하나씩 사용해요.","unit":"장","done_note_n":"휴대폰 번호를 적은 사람에게는 그 번호로도 QR을 보내드립니다.\n번호가 없는 사람의 QR은 이 화면이나 신청 내역에서 보여주세요.\nQR 1개로 1명만 입장할 수 있습니다.",
 "done_note":"QR은 {휴대폰} 번호로도 보내드립니다.\nQR 1개로 1명만 입장할 수 있습니다.",
 "btn_save":"QR 이미지 저장","btn_change":"등록 정보 변경","btn_list":"신청 내역에서 보기",
 "apply_head":"초대권 받기","done_head":"초대권 발급 완료","my":"마이페이지","tab_me":"내정보","tab_list":"신청 내역","more":"자세히보기",
-"status":"신청완료","detail_head":"신청 내역 상세","st_title":"신청 현황","st_state":"신청 상태","st_date":"신청일",
+"status":"신청완료","detail_head":"신청 내역 상세","st_title":"신청 현황","st_state":"신청 상태","st_date":"신청일","mt_cnt":"초대권",
 "info_title":"등록 정보","due":"등록 정보는 행사 전날인 3월 11일(목)까지 바꿀 수 있어요.","due_end":"행사 전날인 3월 11일(목)에 변경이 마감되었어요.","btn_closed":"변경 기간이 끝났어요",
 "edit_head":"등록 정보 변경","edit_ready":"변경 내용 저장","edit_cancel":"취소",
 "to_saved":"등록 정보를 변경했어요.","to_qr":"QR 이미지를 저장했어요.","err_name":"이름을 입력해 주세요.","err_phone":"휴대폰 번호를 다시 확인해 주세요.",
 "pv_title":"개인정보 수집·이용 동의",
-"pv_body":"수집 항목: 이름, 휴대폰, 이메일, 성별, 연령대, 방문 목적, 알게 된 경로, 방문 횟수, QR 입장 정보\n이용 목적: 초대권(QR) 발급, 신청 확인 및 본인 확인, 입장 확인, 전시 운영, 관람객 통계, 다음 회차 안내\n보관 기간: 다음 회차까지\n\n이메일과 성별은 입력한 경우에만 수집합니다.\n동의하지 않을 수 있으며, 이 경우 초대권을 받을 수 없습니다.",
+"pv_body":"수집 항목\n신청자: 이름, 휴대폰, 이메일, 성별, 연령대, 방문 목적, 알게 된 경로, 방문 횟수, QR 입장 정보\n함께 오는 사람: 휴대폰, 성별, 연령대, 만 14세 미만 여부, 방문 목적, 알게 된 경로, 방문 횟수, QR 입장 정보\n\n이용 목적: 초대권(QR) 발급, 신청 확인 및 본인 확인, 입장 확인, 전시 운영, 관람객 통계, 다음 회차 안내\n보관 기간: 다음 회차까지\n\n이메일, 성별과 함께 오는 사람의 휴대폰은 입력한 경우에만 수집합니다.\n동의하지 않을 수 있으며, 이 경우 초대권을 받을 수 없습니다.",
+"pg_title":"만 14세 미만 아동의 보호자 동의",
+"pg_body":"수집 항목: 휴대폰, 성별, 연령대, 만 14세 미만 여부, 방문 목적, 알게 된 경로, 방문 횟수, QR 입장 정보\n이용 목적: 초대권(QR) 발급, 입장 확인, 전시 운영, 관람객 통계\n처리 위탁: (주)시스포유 (QR 발급 및 관리 등)\n보관 기간: 다음 회차까지\n\n휴대폰과 성별은 입력한 경우에만 수집합니다.\n동의하지 않을 수 있으며, 이 경우 이 아동의 초대권을 받을 수 없습니다.",
 "po_title":"개인정보 처리 위탁 동의",
 "po_body":"수탁자: (주)시스포유\n위탁 업무: 사전등록 시스템 운영, QR 발급 및 관리, 등록 관리, 고객 응대 등\n보관 기간: 다음 회차까지\n\n동의하지 않을 수 있으며, 이 경우 초대권을 받을 수 없습니다.",
 "pm_title":"광고성 정보 이메일 수신 동의",
@@ -225,7 +252,7 @@ const BASE=JSON.parse($('#copy').textContent), KEY='ocreo-invite:'+location.path
 let copy={...BASE};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.base===JSON.stringify(BASE))copy={...BASE,...s.copy}}catch(e){}
 /* 화면에 바로 안 보이는 문구 */
-const HID={cta_survey:'신청 버튼: 설문이 남았을 때',cta_agree:'신청 버튼: 필수 동의가 남았을 때',cta_ready:'신청 버튼: 다 골랐을 때',to_saved:'알림: 변경 완료',to_qr:'알림: QR 저장',ph_name:'이름 칸: 비었을 때 안내',err_name:'이름 칸: 오류',ph_phone:'휴대폰 칸: 비었을 때 안내',err_phone:'휴대폰 칸: 오류',ph_email:'이메일 칸: 비었을 때 안내',err_email:'이메일 칸: 오류',pv_title:'수집·이용 팝업: 제목',pv_body:'수집·이용 팝업: 내용 (줄바꿈은 \\n)',po_title:'처리 위탁 팝업: 제목',po_body:'처리 위탁 팝업: 내용',pm_title:'이메일 수신 팝업: 제목',pm_body:'이메일 수신 팝업: 내용',ps_title:'문자 수신 팝업: 제목',ps_body:'문자 수신 팝업: 내용',ok:'동의 팝업: 버튼',due_end:'변경 기한: 마감 뒤 안내',btn_closed:'변경 기한: 마감 뒤 버튼',lv_title:'변경 취소 팝업: 제목',lv_body:'변경 취소 팝업: 내용',lv_stay:'변경 취소 팝업: 남기 버튼',lv_go:'변경 취소 팝업: 나가기 버튼'};
+const HID={via_more:'접힌 줄: 여러 개 골랐을 때',cta_survey:'신청 버튼: 설문이 남았을 때',cta_mate:'신청 버튼: 함께 오는 사람의 답이 남았을 때',cta_agree:'신청 버튼: 필수 동의가 남았을 때',cta_ready:'신청 버튼: 다 골랐을 때 (1장)',cta_ready_n:'신청 버튼: 다 골랐을 때 (여러 장)',kid_title:'동반 10대: 나이 확인 질문',kid1:'동반 10대: 네',kid0:'동반 10대: 아니요',same_off:'동반 설문: 따로 답할 때 안내',same_back:'동반 설문: 되돌리기 버튼',err_dup:'휴대폰 칸: 같은 번호일 때',md_title:'동반 지우기 팝업: 제목',md_body:'동반 지우기 팝업: 내용',md_no:'동반 지우기 팝업: 취소',md_yes:'동반 지우기 팝업: 지우기',done_title:'발급 완료 제목 (1장)',done_note:'발급 완료 안내 (1장)',pg_title:'보호자 동의 팝업: 제목',pg_body:'보호자 동의 팝업: 내용',to_saved:'알림: 변경 완료',to_qr:'알림: QR 저장',ph_name:'이름 칸: 비었을 때 안내',err_name:'이름 칸: 오류',ph_phone:'휴대폰 칸: 비었을 때 안내',err_phone:'휴대폰 칸: 오류',ph_email:'이메일 칸: 비었을 때 안내',err_email:'이메일 칸: 오류',pv_title:'수집·이용 팝업: 제목',pv_body:'수집·이용 팝업: 내용 (줄바꿈은 \\n)',po_title:'처리 위탁 팝업: 제목',po_body:'처리 위탁 팝업: 내용',pm_title:'이메일 수신 팝업: 제목',pm_body:'이메일 수신 팝업: 내용',ps_title:'문자 수신 팝업: 제목',ps_body:'문자 수신 팝업: 내용',ok:'동의 팝업: 버튼',due_end:'변경 기한: 마감 뒤 안내',btn_closed:'변경 기한: 마감 뒤 버튼',lv_title:'변경 취소 팝업: 제목',lv_body:'변경 취소 팝업: 내용',lv_stay:'변경 취소 팝업: 남기 버튼',lv_go:'변경 취소 팝업: 나가기 버튼'};
 const PAGES={apply:'1. 초대권 신청',done:'2. 발급 완료',list:'3. 신청 내역',detail:'4. 신청 내역 상세',edit:'5. 등록 정보 변경'};
 /* 등록 정보 변경 마감: 행사 첫날 0시(한국 시간)부터 변경 불가 */
 const CLOSE_AT=Date.parse('2027-03-12T00:00:00+09:00');let asClosed=false;
@@ -233,64 +260,103 @@ const closed=()=>asClosed||Date.now()>=CLOSE_AT;
 const HEAD={apply:'apply_head',done:'done_head',list:'my',detail:'detail_head',edit:'edit_head'};
 const user={name:'김오크',phone:'010-1234-5678',email:'ocreo@example.com'};
 /* 설문과 동의. 동의 항목은 [이름, 필수 여부, 팝업] */
-const blank=()=>({sex:null,age:null,why:null,via:[],cnt:null,agree:[]});
+const blank=()=>({sex:null,age:null,why:null,via:[],cnt:null,agree:[],mates:[]});
+/* 함께 오는 사람. age -1은 10세 미만, own이 없으면 나머지 설문은 신청자와 같은 답 */
+const newMate=o=>({phone:'',sex:null,age:null,kid:null,guard:false,own:null,...o});
 const AG=[['use',1,'pv'],['out',1,'po'],['mail',0,'pm'],['sms',0,'ps']];
 const ags=()=>AG;
 /* 예시 데이터. 신청하면 이 값이 바뀐다 */
-let ticket={...user,...blank(),date:'27.01.04'};
-let draft=null, stale=false, menu=false, editing=false, keep=null, page='';
+let ticket={...user,...blank(),mates:[newMate({phone:'010-2345-6789',age:0,kid:0}),newMate({age:-1,guard:true})],date:'27.01.20'};
+let draft=null, stale=false, menu=false, editing=false, keep=null, page='', nth=0;
 
-const fill=s=>s.replaceAll('{휴대폰}',ticket.phone);
+const count=()=>((page==='apply'&&draft)||ticket).mates.length+1;
+const fill=s=>s.replaceAll('{휴대폰}',ticket.phone).replaceAll('{장}',count());
 const T=k=>`<span data-k="${k}"${editing?' contenteditable="true" spellcheck="false"':''}>${esc(editing?copy[k]:fill(copy[k]))}</span>`;
 const kv=(k,v)=>`<div><dt>${T(k)}</dt><dd>${v}</dd></div>`;
-const qr=()=>`<div class="qr"><i><svg viewBox="0 0 ${QR.n} ${QR.n}" shape-rendering="crispEdges" role="img" aria-label="예시 QR"><path d="${QR.p}"/></svg></i>${T('qr_note')}</div>`;
+/* 사람마다 다른 QR로 보이게 가운데 무늬만 바꾼 예시 */
+const qrp=i=>{if(!i)return QR.p;const on=new Set([...QR.p.matchAll(/M(\d+) (\d+)/g)].map(m=>m[1]+' '+m[2])),n=QR.n;let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const fix=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9)||x===6||y===6;let v=on.has(x+' '+y);if(!fix&&(x*(i+2)+y*(i+3)+x*y)%5<2)v=!v;if(v)d+=`M${x} ${y}h1v1h-1z`}return d};
+const ARR=l=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${l?'M14.5 6l-6 6 6 6':'M9.5 6l6 6-6 6'}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const mateT=i=>`${T('mate')} ${i+1}`, ageT=m=>T(m.age<0?'age_u':'age'+m.age);
+const who=i=>i?mateT(i-1):`${esc(ticket.name)} (${T('self')})`;
+const qr=()=>{const q=ticket.mates.length+1;nth=Math.min(nth,q-1);return `<div class="qr">${q>1?`<div class="pg"><button type="button" class="rd" data-act="prev" aria-label="앞 사람 QR" ${nth?'':'disabled'}>${ARR(1)}</button><b aria-live="polite"><i>${nth?mateT(nth-1):T('self')}</i>${nth+1} / ${q}</b><button type="button" class="rd" data-act="next" aria-label="다음 사람 QR" ${nth<q-1?'':'disabled'}>${ARR()}</button></div>`:''}<i><svg viewBox="0 0 ${QR.n} ${QR.n}" shape-rendering="crispEdges" role="img" aria-label="예시 QR ${nth+1}"><path d="${qrp(nth)}"/></svg></i>${q>1?`<p>${T('qr_sub')}</p>`:''}${T('qr_note')}</div>`};
+const tkInfo=()=>{const m=nth&&ticket.mates[nth-1];return `<dl>${kv('name',ticket.mates.length?who(nth):esc(ticket.name))}${m?kv('age_title',ageT(m)):''}${m&&m.phone?kv('phone',esc(m.phone)):''}${kv('term',T('term_v'))}${kv('place',T('place_v'))}</dl>`};
 
 const header=()=>`<header>
  <div class="mo"><button class="ic" data-go="apply" aria-label="처음 화면">${SVG.home}</button><b>${T(HEAD[page])}</b><button class="ic" data-act="menu" aria-label="메뉴" aria-expanded="${menu}">${SVG.menu}</button></div>
- <div class="pc"><button class="lg" data-go="apply" aria-label="OCREO 처음 화면">${SVG.logo}</button><nav aria-label="주요 메뉴">${['페어','참가 신청','페어스토리','포트폴리오','공지사항','바이어 등록'].map(x=>`<button data-act="none">${x}</button>`).join('')}</nav><button class="pf" data-act="menu" aria-label="내 메뉴" aria-expanded="${menu}"><svg viewBox="0 0 90 90"><path fill="#d2d4ff" d="M0 0h90v90H0z"/><g opacity=".1"><circle cx="45.5" cy="36.500" r="16.500"/><circle cx="45" cy="99" r="42"/></g></svg></button><i class="gl">${SVG.lang}</i></div>
- ${menu?`<div class="menu">${['내 정보','신청 내역','프로필','관심 목록','컬렉션','로그아웃'].map(x=>`<button ${x==='신청 내역'?'data-go="list"':'data-act="none"'}>${x}</button>`).join('')}</div>`:''}</header>`;
+ <div class="pc"><button class="lg" data-go="apply" aria-label="OCREO 처음 화면">${SVG.logo}</button><nav aria-label="주요 메뉴"><button data-go="apply" class="inv">${T('menu_inv')}</button>${['페어','참가 신청','페어스토리','포트폴리오','공지사항','바이어 등록'].map(x=>`<button data-act="none">${x}</button>`).join('')}</nav><button class="pf" data-act="menu" aria-label="내 메뉴" aria-expanded="${menu}"><svg viewBox="0 0 90 90"><path fill="#d2d4ff" d="M0 0h90v90H0z"/><g opacity=".1"><circle cx="45.5" cy="36.500" r="16.500"/><circle cx="45" cy="99" r="42"/></g></svg></button><i class="gl">${SVG.lang}</i></div>
+ ${menu?`<div class="menu"><button data-go="apply"><b>${T('menu_inv')}</b></button>${['내 정보','신청 내역','프로필','관심 목록','컬렉션','로그아웃'].map(x=>`<button ${x==='신청 내역'?'data-go="list"':'data-act="none"'}>${x}</button>`).join('')}</div>`:''}</header>`;
 const footer=`<footer><div class="lg">${SVG.logo}</div><ul>${['(주) 오씨메이커스','대표이사 : 주정연','주소 : 경기도 과천시 과천대로 7길 33, 디테크타워 A동 905호','','사업자등록번호 : 821-87-00238','참가 및 관람 문의 : support@seoulillustrationfair.co.kr','제휴 문의 : partnership@seoulillustrationfair.co.kr','오크레오 문의 : ocreo@ocreo.kr'].map(x=>x?`<li>${x}</li>`:'<li class="br" aria-hidden="true"></li>').join('')}</ul></footer>`;
 
 const REQ=()=>`<span class="req" aria-hidden="true">${T('req')}</span>`;
 const field=(k,type,auto,must=1)=>`<div class="f"><label class="fl" for="in_${k}">${T(k)}${must?REQ():' '+T('opt')}</label><input id="in_${k}" name="${k}" type="${type}" autocomplete="${auto}" maxlength="${k==='phone'?13:k==='email'?60:30}" ${must?'required':''} aria-describedby="er_${k}" placeholder="${esc(copy['ph_'+k])}" value="${esc(draft[k])}"><p class="err" id="er_${k}" role="alert" hidden>${T('err_'+k)}</p></div>`;
 /* 설문: 시스포유 관람 등록 질문지 기준 */
-const ask=(k,n,cls,{must=1,multi=0,hint=''}={})=>`<fieldset><legend class="fl">${T(k+'_title')}${must?REQ():' '+T('opt')}</legend>${hint?`<p class="fh">${T(hint)}</p>`:''}<div class="${cls}">${Array.from({length:n},(_,i)=>`<label class="card"><input type="${multi?'checkbox':'radio'}" name="${k}" id="${k}${i}" value="${i}" ${(multi?draft[k].includes(i):draft[k]===i)?'checked data-on="1"':''}><span>${T(k+i)}</span></label>`).join('')}</div></fieldset>`;
-const survey=()=>`<section class="part"><h2>${T('sv_title')}</h2>${ask('sex',2,'half',{must:0})}${ask('age',5,'five')}${ask('why',5,'rows')}${ask('via',7,'rows multi',{multi:1,hint:'via_hint'})}${ask('cnt',3,'three',{hint:'cnt_hint'})}</section>`;
+const opt=(name,v,label,on,multi)=>`<label class="card"><input type="${multi?'checkbox':'radio'}" name="${name}" id="${name}${v<0?'u':v}" value="${v}" ${on?'checked data-on="1"':''}><span>${label}</span></label>`;
+const CV='<svg class="cv" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.500"/></svg>';
+let op=new Set();const holdOpen=()=>{if($('.fd'))op=new Set([...document.querySelectorAll('.fd[open]')].map(d=>d.dataset.f))};
+/* 접는 항목 하나. 문구를 고칠 때는 모두 펼쳐 둔다 */
+const fold=(id,title,ans,body)=>{const h=`<span class="ft">${title}</span><span class="fa ${ans?'on':''}" id="fa_${id}">${ans||T('pick')}</span>`;return editing?`<div class="fd"><div class="sm">${h}</div><div class="in2">${body}</div></div>`:`<details class="fd" data-f="${id}" ${op.has(id)?'open':''}><summary>${h}${CV}</summary><div class="in2">${body}</div></details>`};
+/* 접힌 줄에 보일 답 */
+const ansOf=(k,v)=>Array.isArray(v)?(v.length?esc(copy[k+v[0]].split(' (')[0])+(v.length>1?' '+esc(copy.via_more.replace('{수}',v.length-1)):''):''):v==null?'':esc(copy[v<0?k+'_u':k+v]);
+const showAns=(n,k,v)=>{const e=$('#fa_'+n);if(!e)return;const a=ansOf(k,v);e.className='fa'+(a?' on':'');e.innerHTML=a||T('pick')};
+const ask=(k,n,cls,{must=1,multi=0,hint='',o=draft,pre='',ids}={})=>fold(pre+k,T(k+'_title')+(must?REQ():' '+T('opt')),ansOf(k,o[k]),`${hint?`<p class="fh">${T(hint)}</p>`:''}<fieldset aria-label="${esc(copy[k+'_title'])}"><div class="${cls}">${(ids||[...Array(n).keys()]).map(i=>opt(pre+k,i,T(i<0?k+'_u':k+i),multi?o[k].includes(i):o[k]===i,multi)).join('')}</div></fieldset>`);
+const rest=x=>ask('why',5,'rows',x)+ask('via',7,'rows multi',{...x,multi:1,hint:'via_hint'})+ask('cnt',3,'three',{...x,hint:'cnt_hint'});
+const survey=()=>`<section class="part"><div><h2>${T('sv_title')}</h2><p class="lead">${T('sv_lead')}</p></div><div class="fds">${ask('sex',2,'half',{must:0})}${ask('age',5,'five',{hint:'age_hint'})}${rest({})}</div></section>`;
+/* 함께 오는 사람: 휴대폰(선택), 연령대, 성별은 새로 받고 나머지 설문은 신청자 답을 따라간다 */
+const mphone=(m,i)=>`<div class="f"><label class="fl" for="in_m${i}_phone">${T('phone')} ${T('opt')}</label><p class="fh">${T('mt_phone_hint')}</p><input id="in_m${i}_phone" name="m${i}_phone" type="tel" autocomplete="off" maxlength="13" aria-describedby="er_m${i}_phone" placeholder="${esc(copy.ph_phone)}" value="${esc(m.phone)}"><p class="err" id="er_m${i}_phone" role="alert" hidden></p></div>`;
+const isKid=m=>m.age===-1||(m.age===0&&m.kid===1);
+const guard=(m,i)=>(m.age===0?`<fieldset><legend class="fl">${T('kid_title')}${REQ()}</legend><div class="half">${opt(`m${i}_kid`,1,T('kid1'),m.kid===1)}${opt(`m${i}_kid`,0,T('kid0'),m.kid===0)}</div></fieldset>`:'')+(isKid(m)?`<div class="ck"><label><input type="checkbox" name="m${i}_guard" id="m${i}_guard" ${m.guard?'checked':''}><span>${T('ag_guard')}</span></label><button type="button" class="link" data-act="see" data-p="pg" aria-label="${esc(copy.pg_title+' '+copy.see)}">${T('see')}</button></div>`:'');
+const mate=(m,i)=>`<div class="mate" role="group" aria-labelledby="mh${i}"><div class="mh"><h3 id="mh${i}" tabindex="-1">${mateT(i)}</h3><button type="button" class="link" data-act="del" data-i="${i}" aria-label="${esc(copy.mate)} ${i+1} ${esc(copy.mt_del)}">${T('mt_del')}</button></div>
+ <div class="fds">${ask('age',0,'six',{o:m,pre:`m${i}_`,ids:[-1,0,1,2,3,4]})}${ask('sex',2,'half',{must:0,o:m,pre:`m${i}_`})}</div><div class="gd" id="gd${i}">${guard(m,i)}</div>
+ ${mphone(m,i)}
+ <div class="same"><p><b>${T('same_title')}</b>${T(m.own?'same_off':'same_on')}</p><button type="button" class="link" data-act="own" data-i="${i}">${T(m.own?'same_back':'same_edit')}</button></div>${m.own?`<div class="fds">${rest({o:m.own,pre:`m${i}_`})}</div>`:''}</div>`;
+const matesIn=()=>(editing&&!draft.mates.length?[newMate({age:-1})]:draft.mates).map(mate).join('');
+const mates=()=>`<section class="part"><div><h2>${T('mt_title')}</h2><p class="lead">${T('mt_lead')}</p></div><div class="mates" id="mates">${matesIn()}</div><button type="button" class="add" data-act="add"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2"/></svg>${T('mt_add')}</button></section>`;
+const redraw=()=>{holdOpen();$('#mates').innerHTML=matesIn();cta()};
 const allOn=()=>ags().every(a=>draft.agree.includes(a[0]));
 const consent=()=>`<section class="part end"><div><h2 class="fl">${T('ag_title')}</h2><p class="hint">${T('privacy')}</p><div class="agree"><div class="ck all"><label><input type="checkbox" name="all" id="ag_all" ${allOn()?'checked':''}><span>${T('ag_all')}</span></label></div>${ags().map(([k,,p])=>`<div class="ck"><label><input type="checkbox" name="agree" id="ag_${k}" value="${k}" ${draft.agree.includes(k)?'checked':''}><span>${T('ag_'+k)}</span></label><button type="button" class="link" data-act="see" data-p="${p}" aria-label="${esc(copy['ag_'+k]+' '+copy.see)}">${T('see')}</button></div>`).join('')}</div><p class="hint last">${T('ag_note')}</p></div></section>`;
+const meIn=()=>`<div class="me">${field('name','text','name')}${field('phone','tel','tel')}${field('email','email','email',0)}</div>`;
+const meAns=()=>[draft.name,draft.phone].filter(x=>x.trim()).map(esc).join(' · ');
 const form=()=>`<form class="form" id="form" novalidate>${page==='edit'?`<p class="due">${T('due')}</p>`:''}
- <div class="me">${field('name','text','name')}${field('phone','tel','tel')}${field('email','email','email',0)}</div>
- ${page==='apply'?survey()+consent():''}
+ ${page==='apply'?`<div class="fds">${fold('me',T('info_title')+REQ(),meAns(),meIn())}</div>`:meIn()}
+ ${page==='apply'?survey()+mates()+consent():draft.mates.length?`<section class="part"><h2>${T('mt_title')}</h2>${draft.mates.map((m,i)=>`<div><p class="fl">${mateT(i)} · ${ageT(m)}</p>${mphone(m,i)}</div>`).join('')}</section>`:''}
  <div class="go ${page==='edit'?'two':''}"><button class="btn pri" id="cta"></button>${page==='edit'?`<button type="button" class="btn sec" data-go="detail">${T('edit_cancel')}</button>`:''}</div></form>`;
 /* 이름, 휴대폰 확인 */
 const digits=s=>s.replace(/\D/g,'').slice(0,11);
 const hy=s=>{const n=digits(s);return n.length<4?n:n.length<8?n.slice(0,3)+'-'+n.slice(3):n.slice(0,3)+'-'+n.slice(3,n.length-4)+'-'+n.slice(-4)};
-const good=k=>k==='name'?!!draft.name.trim():k==='email'?!draft.email.trim()||/^\S+@\S+\.\S+$/.test(draft.email.trim()):/^01[016789]\d{7,8}$/.test(digits(draft.phone));
-const mark=(k,ok)=>{$('#in_'+k).setAttribute('aria-invalid',!ok);$('#er_'+k).hidden=ok;return ok};
-const changed=()=>draft&&['name','phone','email'].some(k=>draft[k].trim()!==ticket[k]);
+const okPhone=v=>/^01[016789]\d{7,8}$/.test(digits(v));
+/* m0_phone 같은 이름에서 몇 번째 사람의 어느 칸인지 찾는다 */
+const mk=n=>{const m=/^m(\d+)_(\w+)$/.exec(n||'');return m&&draft?.mates[+m[1]]?{i:+m[1],k:m[2],o:draft.mates[+m[1]]}:null};
+/* 칸의 오류 문구 이름. 문제가 없으면 빈 값 */
+const errOf=n=>{const m=mk(n);if(m){const v=digits(m.o.phone);if(!v)return'';if(!okPhone(v))return'err_phone';return [draft.phone,...draft.mates.slice(0,m.i).map(x=>x.phone)].some(x=>digits(x)===v)?'err_dup':''}
+ return (n==='name'?!!draft.name.trim():n==='email'?!draft.email.trim()||/^\S+@\S+\.\S+$/.test(draft.email.trim()):okPhone(draft.phone))?'':'err_'+n};
+const mark=n=>{const e=errOf(n),p=$('#er_'+n);$('#in_'+n).setAttribute('aria-invalid',!!e);p.hidden=!e;if(e)p.innerHTML=T(e);return !e};
+const fields=()=>['name','phone','email',...draft.mates.map((_,i)=>`m${i}_phone`)];
+const changed=()=>draft&&(['name','phone','email'].some(k=>draft[k].trim()!==ticket[k])||draft.mates.some((m,i)=>m.phone!==ticket.mates[i].phone));
+const full=o=>o.why!=null&&o.cnt!=null&&o.via.length>0;
+const mateOk=m=>m.age!=null&&(m.age!==0||m.kid!=null)&&(!isKid(m)||m.guard)&&(!m.own||full(m.own));
 function cta(){const b=$('#cta');if(!b)return;let k,ok;
  if(page==='edit'){ok=changed();k='edit_ready'}
- else{const v=['age','why','cnt'].every(x=>draft[x]!=null)&&draft.via.length>0,a=ags().every(x=>!x[1]||draft.agree.includes(x[0]));ok=v&&a;k=ok?'cta_ready':!v?'cta_survey':'cta_agree'}
+ else{const v=draft.age!=null&&full(draft),w=draft.mates.every(mateOk),a=ags().every(x=>!x[1]||draft.agree.includes(x[0]));ok=v&&w&&a;k=ok?(draft.mates.length?'cta_ready_n':'cta_ready'):!v?'cta_survey':!w?'cta_mate':'cta_agree'}
  b.disabled=!ok&&!editing;b.innerHTML=T(k)}
 
 const changeBtn=c=>closed()?`<button class="btn sec ${c}" ${editing?'':'disabled'}>${T('btn_closed')}</button>`:`<button class="btn ${c}" data-go="edit">${T('btn_change')}</button>`;
 const due=()=>T(closed()?'due_end':'due');
 const VIEW={
 apply:()=>`<div class="hero"><div class="in"><div><p class="s">${T('hero_top')}</p><h1>${T('hero_title')}</h1><p class="s">${T('hero_info')}</p></div><div class="art" role="img" aria-label="THE GOYANG ILLUSTRATION FAIR V.1">${SVG.title}</div></div></div><div class="box top">${form()}</div>`,
-done:()=>`<div class="box top"><div class="done"><h1>${T('done_title')}</h1><p>${T('done_sub')}</p>
- <div class="tk"><h3>${T('ticket')}</h3><div class="b">${qr()}<dl>${kv('name',esc(ticket.name))}${kv('term',T('term_v'))}${kv('place',T('place_v'))}</dl></div></div>
- <p class="note">${T('done_note')}<br>${due()}</p><div class="two"><button class="btn pri" data-act="qr">${T('btn_save')}</button>${changeBtn('sec')}<button class="btn und full" data-go="list">${T('btn_list')}</button></div></div></div>`,
+done:()=>`<div class="box top"><div class="done"><h1>${T(ticket.mates.length?'done_title_n':'done_title')}</h1><p>${T('done_sub')}</p>
+ <div class="tk"><h3>${T('ticket')}</h3><div class="b">${qr()}${tkInfo()}</div></div>
+ <p class="note">${T(ticket.mates.length?'done_note_n':'done_note')}<br>${due()}</p><div class="two"><button class="btn pri" data-act="qr">${T('btn_save')}</button>${changeBtn('sec')}<button class="btn und full" data-go="list">${T('btn_list')}</button></div></div></div>`,
 list:()=>{const r=(t,d,l,on,go)=>`<li><button class="row" ${go?'data-go="detail"':'data-act="none"'}><span class="t">${t}</span><span class="d">${d}</span><span class="f"><span class="lab ${on?'on':''}">${l}</span><span class="m">${T('more')}<i>${SVG.arrow}</i></span></span></button></li>`;
- return `<p class="pt">${T('my')}</p><div class="box"><div class="tabs"><button data-act="none">${T('tab_me')}</button><button aria-current="page">${T('tab_list')}</button></div><div class="list"><h2>20${ticket.date.slice(0,2)}</h2><ul>${r(T('ticket'),ticket.date,T('status'),0,1)}</ul><h2>2026</h2><ul>${r('서울일러스트레이션페어V.21','26.07.12','참가확정',1)}${r('크리에이터 인증 신청','26.04.05','인증완료',1)}</ul></div></div>`},
-detail:()=>`<p class="pt">${T('detail_head')}</p><div class="box"><section class="sec1"><div class="ti"><h2>${T('st_title')}</h2><span class="lab">${T('status')}</span></div><dl class="kv">${kv('st_state',T('status'))}${kv('st_date',ticket.date)}</dl></section>
+ return `<p class="pt">${T('my')}</p><div class="box"><div class="tabs"><button data-act="none">${T('tab_me')}</button><button aria-current="page">${T('tab_list')}</button></div><div class="list"><h2>20${ticket.date.slice(0,2)}</h2><ul>${r(T('ticket'),ticket.date+(ticket.mates.length?` · ${count()}${T('unit')}`:''),T('status'),0,1)}</ul><h2>2026</h2><ul>${r('서울일러스트레이션페어V.21','26.07.12','참가확정',1)}${r('크리에이터 인증 신청','26.04.05','인증완료',1)}</ul></div></div>`},
+detail:()=>`<p class="pt">${T('detail_head')}</p><div class="box"><section class="sec1"><div class="ti"><h2>${T('st_title')}</h2><span class="lab">${T('status')}</span></div><dl class="kv">${kv('st_state',T('status'))}${kv('st_date',ticket.date)}${kv('mt_cnt',count()+T('unit'))}</dl></section>
  <section class="sec1"><div class="tk"><h3>${T('ticket')}</h3><div class="b solo">${qr()}</div></div><div class="two"><button class="btn sec full" data-act="qr">${T('btn_save')}</button></div></section>
- <section class="sec1"><div class="ti"><h2>${T('info_title')}</h2></div><p class="hint">${due()}</p><dl class="kv">${kv('name',esc(ticket.name))}${kv('phone',esc(ticket.phone))}${ticket.email?kv('email',esc(ticket.email)):''}${kv('term',T('term_v'))}${kv('place',T('place_v'))}</dl><div class="two">${changeBtn(closed()?'full':'pri full')}</div></section></div>`,
+ <section class="sec1"><div class="ti"><h2>${T('info_title')}</h2></div><p class="hint">${due()}</p><dl class="kv">${kv('name',esc(ticket.name))}${kv('phone',esc(ticket.phone))}${ticket.email?kv('email',esc(ticket.email)):''}${kv('term',T('term_v'))}${kv('place',T('place_v'))}${ticket.mates.map((m,i)=>`<div><dt>${mateT(i)}</dt><dd>${ageT(m)}${m.phone?' · '+esc(m.phone):''}</dd></div>`).join('')}</dl><div class="two">${changeBtn(closed()?'full':'pri full')}</div></section></div>`,
 edit:()=>`<p class="pt">${T('edit_head')}</p><div class="box">${form()}</div>`};
 
-function render(){$('#app').innerHTML=header()+`<main tabindex="-1">${VIEW[page]()}</main>`+footer;cta();$('#go').value=page}
+function render(){holdOpen();$('#app').innerHTML=header()+`<main tabindex="-1">${VIEW[page]()}</main>`+footer;cta();$('#go').value=page}
 function route(){const p=location.hash.slice(1);let n=VIEW[p]?p:'apply';if(n==='edit'&&closed()&&!editing){toast(copy.due_end);n='detail';history.replaceState(null,'','#detail')}
  if(n===page)return;page=n;menu=false;
- draft=n==='edit'?{...ticket}:n==='apply'?{...user,...blank()}:null;
+ nth=0;draft=n==='edit'?structuredClone(ticket):n==='apply'?{...user,...blank()}:null;
  render();scrollTo(0,0);$('main').focus({preventScroll:true})}
 const go=p=>{menu=false;if(p===page)render();else location.hash=p};
 
@@ -300,37 +366,47 @@ function dlg(title,body,btns){const d=$('#dlg');d.innerHTML=`<h2 id="dt">${esc(t
 async function saveQR(){const W=720,H=1040,c=Object.assign(document.createElement('canvas'),{width:W,height:H}),x=c.getContext('2d');
  try{await Promise.all([document.fonts.load('700 30px NSN','가'),document.fonts.load('800 36px NSN','가')])}catch(e){}
  const F='NSN,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#00b4d8';x.fillRect(0,0,W,120);x.fillStyle='#000';x.font='800 34px '+F;x.fillText(copy.ticket.replace(/\n/g,' '),48,72,W-96);
- x.save();x.translate(140,180);x.scale(440/QR.n,440/QR.n);x.fill(new Path2D(QR.p));x.restore();
- x.textAlign='center';x.fillStyle='#4d4d4d';x.font='400 24px '+F;x.fillText(copy.qr_note,W/2,670,W-96);x.textAlign='left';
- [['name',ticket.name],['term',copy.term_v],['place',copy.place_v]].forEach(([k,v],i)=>{const y=770+i*62;x.fillStyle='#4d4d4d';x.font='400 28px '+F;x.fillText(copy[k],48,y,150);x.fillStyle='#000';x.font='700 28px '+F;x.fillText(v,210,y,W-258)});
- c.toBlob(async b=>toast(await dl(b,'고일페_초대권_QR.png')?copy.to_qr:'내려받지 못했어요. 잠시 뒤 다시 눌러 주세요.'))}
+ x.save();x.translate(140,180);x.scale(440/QR.n,440/QR.n);x.fill(new Path2D(qrp(nth)));x.restore();
+ x.textAlign='center';x.fillStyle='#4d4d4d';x.font='400 24px '+F;x.fillText((ticket.mates.length?`${nth+1} / ${ticket.mates.length+1} · `:'')+copy.qr_note,W/2,670,W-96);x.textAlign='left';
+ [['name',nth?`${copy.mate} ${nth}`:ticket.name],['term',copy.term_v],['place',copy.place_v]].forEach(([k,v],i)=>{const y=770+i*62;x.fillStyle='#4d4d4d';x.font='400 28px '+F;x.fillText(copy[k],48,y,150);x.fillStyle='#000';x.font='700 28px '+F;x.fillText(v,210,y,W-258)});
+ c.toBlob(async b=>toast(await dl(b,`고일페_초대권_QR${nth?'_동반'+nth:''}.png`)?copy.to_qr:'내려받지 못했어요. 잠시 뒤 다시 눌러 주세요.'))}
 let saver=null;
 async function dl(b,n){if(self.claude?.use){if(!saver)return false;try{await saver.save({filename:n,data:b});return true}catch(e){return false}}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return true}
 
 const ACT={menu(){menu=!menu;render();document.querySelectorAll('[data-act=menu]').forEach(b=>b.offsetParent&&b.focus())},none(){menu=false;render();toast('이 시안에는 없는 화면이에요.')},
- see(b){dlg(copy[b.dataset.p+'_title'],copy[b.dataset.p+'_body'],[[copy.ok]])},qr:saveQR};
+ see(b){dlg(copy[b.dataset.p+'_title'],copy[b.dataset.p+'_body'],[[copy.ok]])},qr:saveQR,
+ add(){holdOpen();shut();draft.mates.push(newMate());op.add(`m${draft.mates.length-1}_age`);$('#mates').innerHTML=matesIn();cta();const h=$('#mh'+(draft.mates.length-1));h.focus({preventScroll:true});h.closest('.mate').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
+ del(b){const i=+b.dataset.i,m=draft.mates[i],go=()=>{holdOpen();op=new Set([...op].filter(x=>!/^m\d/.test(x)));draft.mates.splice(i,1);$('#mates').innerHTML=matesIn();cta();($('#mh'+Math.min(i,draft.mates.length-1))||$('.add')).focus()};
+  if(JSON.stringify(m)===JSON.stringify(newMate()))return go();dlg(copy.md_title.replace('{동반}',`${copy.mate} ${i+1}`),copy.md_body,[[copy.md_no],[copy.md_yes,go]])},
+ own(b){const i=+b.dataset.i,m=draft.mates[i];m.own=m.own?null:{why:draft.why,via:[...draft.via],cnt:draft.cnt};redraw();$(`[data-act=own][data-i="${i}"]`).focus()},
+ prev(){flip(-1)},next(){flip(1)}};
+/* 다른 항목을 열면 앞에 연 항목은 접는다 */
+const shut=keep=>{document.querySelectorAll('.fd[open]').forEach(d=>{if(d!==keep)d.open=false});op=new Set()};
+const flip=n=>{nth=Math.max(0,Math.min(ticket.mates.length,nth+n));$('.qr').outerHTML=qr();const d=$('.tk dl');if(d)d.outerHTML=tkInfo();($(`.pg [data-act=${n<0?'prev':'next'}]:not(:disabled)`)||$('.pg button:not(:disabled)')).focus()};
 const stage=$('#stage');
 stage.addEventListener('click',e=>{
  if(editing){e.preventDefault();e.stopPropagation();return}
+ const fs=e.target.closest('summary');if(fs){const d=fs.parentNode;if(!d.open){const y=fs.getBoundingClientRect().top;shut(d);scrollBy(0,fs.getBoundingClientRect().top-y)}return}
  const b=e.target.closest('[data-go],[data-act]');
  if(!b){if(menu&&!e.target.closest('.menu')){menu=false;$('.menu')?.remove()}return}
  if(b.dataset.act)return ACT[b.dataset.act](b);
  const p=b.dataset.go;if(page==='edit'&&p!=='edit'&&changed())return dlg(copy.lv_title,copy.lv_body,[[copy.lv_go,()=>go(p)],[copy.lv_stay]]);go(p)},true);
-stage.addEventListener('change',e=>{const x=e.target,k=x.name;
- if(x.type==='radio')draft[k]=+x.value;
- else if(k==='via')draft.via=[...stage.querySelectorAll('[name=via]:checked')].map(i=>+i.value);
+stage.addEventListener('change',e=>{const x=e.target,m=mk(x.name),k=m?m.k:x.name,o=m?(['why','via','cnt'].includes(k)?m.o.own:m.o):draft;
+ if(x.type==='radio'){o[k]=+x.value;if(m&&(k==='age'||k==='kid')){if(k==='age')m.o.kid=null;m.o.guard=false;if(k==='age')$('#gd'+m.i).innerHTML=guard(m.o,m.i);else{$('#gd'+m.i).innerHTML=guard(m.o,m.i);$('#'+x.id).focus()}}}
+ else if(k==='via')o.via=[...stage.querySelectorAll(`[name=${x.name}]:checked`)].map(i=>+i.value);
+ else if(k==='guard')o.guard=x.checked;
  else if(k==='all'){stage.querySelectorAll('[name=agree]').forEach(i=>i.checked=x.checked);draft.agree=x.checked?ags().map(a=>a[0]):[]}
  else if(k==='agree'){draft.agree=[...stage.querySelectorAll('[name=agree]:checked')].map(i=>i.value);$('#ag_all').checked=allOn()}
- else return;cta()});
+ else return;if(/^(sex|age|why|via|cnt)$/.test(k))showAns(x.name,k,o[k]);cta()});
 /* 성별은 선택 문항이라 고른 답을 다시 누르면 지워진다 */
-stage.addEventListener('click',e=>{const x=e.target;if(!editing&&x.name==='sex'&&draft.sex===+x.value&&x.dataset.on){x.checked=false;draft.sex=null;delete x.dataset.on}else if(x.name==='sex'){stage.querySelectorAll('[name=sex]').forEach(i=>delete i.dataset.on);x.dataset.on=1}});
-stage.addEventListener('input',e=>{const x=e.target,k=x.name;if(k!=='name'&&k!=='phone'&&k!=='email')return;
- if(k==='phone'&&!e.isComposing){const at=digits(x.value.slice(0,x.selectionStart)).length,v=hy(x.value);if(v!==x.value){x.value=v;let i=0,c=0;while(i<v.length&&c<at)if(/\d/.test(v[i++]))c++;x.setSelectionRange(i,i)}}
- draft[k]=x.value;if(x.getAttribute('aria-invalid')==='true'&&good(k))mark(k,true);cta()});
-stage.addEventListener('focusout',e=>{const k=e.target.name;if((k==='name'||k==='phone'||k==='email')&&draft&&e.target.isConnected){mark(k,good(k));if(stale&&!/^in_/.test(e.relatedTarget?.id)&&!e.relatedTarget){stale=false;setTimeout(render)}}});
+stage.addEventListener('click',e=>{const x=e.target;if(editing||!/^(m\d+_)?sex$/.test(x.name||''))return;const o=mk(x.name)?.o||draft;if(o.sex===+x.value&&x.dataset.on){x.checked=false;o.sex=null;delete x.dataset.on;showAns(x.name,'sex',null)}else{stage.querySelectorAll(`[name=${x.name}]`).forEach(i=>delete i.dataset.on);x.dataset.on=1}});
+stage.addEventListener('input',e=>{const x=e.target,k=x.name,m=mk(k);if(!/^(name|email|(m\d+_)?phone)$/.test(k||''))return;
+ if(k.endsWith('phone')&&!e.isComposing){const at=digits(x.value.slice(0,x.selectionStart)).length,v=hy(x.value);if(v!==x.value){x.value=v;let i=0,c=0;while(i<v.length&&c<at)if(/\d/.test(v[i++]))c++;x.setSelectionRange(i,i)}}
+ if(m)m.o.phone=x.value;else{draft[k]=x.value;const e=$('#fa_me');if(e){const a=meAns();e.className='fa'+(a?' on':'');e.innerHTML=a||T('pick')}}if(x.getAttribute('aria-invalid')==='true'&&!errOf(k))mark(k);cta()});
+stage.addEventListener('focusout',e=>{const k=e.target.name;if(/^(name|email|(m\d+_)?phone)$/.test(k||'')&&draft&&e.target.isConnected){mark(k);if(stale&&!/^in_/.test(e.relatedTarget?.id)&&!e.relatedTarget){stale=false;setTimeout(render)}}});
 stage.addEventListener('submit',e=>{e.preventDefault();if(editing)return;
- draft.name=draft.name.trim();draft.email=draft.email.trim();const bad=['name','phone','email'].filter(k=>!mark(k,good(k)));if(bad.length&&!(page==='edit'&&closed()))return $('#in_'+bad[0]).focus();
+ draft.name=draft.name.trim();draft.email=draft.email.trim();const bad=fields().filter(k=>!mark(k));if(bad.length&&!(page==='edit'&&closed())){const e=$('#in_'+bad[0]),d=e.closest('details');if(d)d.open=true;return e.focus()}
  if(page==='edit'){if(closed()){draft=null;go('detail');return toast(copy.due_end)}if(!changed())return;ticket={...ticket,...draft};go('detail');setTimeout(()=>toast(copy.to_saved),50)}
  else if(!$('#cta').disabled){const n=new Date();ticket={...draft,date:[n.getFullYear()%100,n.getMonth()+1,n.getDate()].map(v=>String(v).padStart(2,'0')).join('.')};go('done')}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu){menu=false;render()}});
