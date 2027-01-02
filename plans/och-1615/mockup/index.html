@@ -6,11 +6,12 @@
 <title>고일페 초대권 받기</title>
 <meta name="robots" content="noindex">
 <style>
-/* 글꼴: 나눔스퀘어 네오 (PC에 있으면 그대로, 없으면 네이버 배포 주소) */
-@font-face{font-family:NSN;font-weight:400;src:local("NanumSquareNeoOTF-Rg"),url(../../fonts/neo-400.woff2) format("woff2"),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-bRg.woff2) format("woff2")}
-@font-face{font-family:NSN;font-weight:700;src:local("NanumSquareNeoOTF-Bd"),url(../../fonts/neo-700.woff2) format("woff2"),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-cBd.woff2) format("woff2")}
-@font-face{font-family:NSN;font-weight:800;src:local("NanumSquareNeoOTF-Eb"),url(../../fonts/neo-800.woff2) format("woff2"),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-dEb.woff2) format("woff2")}
-/* OCREO Foundation 값 */
+/* 글꼴: 나눔스퀘어 네오 (디자인 시스템 글꼴 NanumSquare Neo. 함께 올린 파일을 쓰고, 없으면 네이버 배포 주소) */
+@font-face{font-family:NSN;font-weight:400;src:url(../../fonts/neo-400.woff2) format("woff2"),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-bRg.woff2) format("woff2")}
+@font-face{font-family:NSN;font-weight:700;src:url(../../fonts/neo-700.woff2) format("woff2"),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-cBd.woff2) format("woff2")}
+@font-face{font-family:NSN;font-weight:800;src:url(../../fonts/neo-800.woff2) format("woff2"),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-dEb.woff2) format("woff2")}
+/* OCREO Foundation 값
+   글자: Emphasis 1 22/30 800, Emphasis 2 18/24 800, Emphasis 3 16/22 700, Body 1 14/20, Body 2 13/18, Caption 12/16 (굵게는 700) */
 :root{color-scheme:light;--fair:#00b4d8;--k:#000;--k2:#4d4d4d;--k3:#666;--g:#f7f7f7;--field:#f5f5f5;--line:rgba(0,0,0,.1);--hair:rgba(0,0,0,.05);--red:#ff003d;--blue:#308cf7}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#dedede;color:var(--k);font:14px/20px NSN,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -53,28 +54,28 @@ footer .lg{width:80px;color:#fff;margin-bottom:23px}footer li{line-height:20px;o
 
 /* 버튼 */
 .btn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:48px;border-radius:4px;padding:13px 14px;font-weight:700;text-align:center}
-.pri{background:#000;color:#fff;font-size:16px}.pri:hover{background:#333}
+.pri{background:#000;color:#fff}.pri:hover{background:#333}
 .pri:disabled{background:var(--hair);color:rgba(0,0,0,.55);cursor:default}
 .sec{background:#fff;border:1px solid var(--line)}.sec:hover{background:#f2f2f2}.sec:disabled{background:var(--hair);border-color:transparent;color:rgba(0,0,0,.55);cursor:default}
 .und{text-decoration:underline;text-underline-offset:3px}.und:hover{background:var(--hair)}
-.link{font-weight:700;text-decoration:underline;text-underline-offset:3px;position:relative}.link::after{content:"";position:absolute;inset:-12px -8px}
+.link{font-weight:400;text-decoration:underline;text-underline-offset:3px;position:relative}.link::after{content:"";position:absolute;inset:-12px -8px}
 
 /* 신청 */
 .hero{background:var(--fair);padding:30px 20px}
 .hero .in{display:grid;gap:24px}
-.hero h1{font-size:26px;line-height:34px;font-weight:800;margin:6px 0 10px}
+.hero h1{font-size:22px;line-height:30px;font-weight:800;margin:6px 0 10px}
 .hero .s{font-weight:700;font-size:13px;line-height:18px}
 .hero .art{display:none}
 .form{display:grid;gap:30px;padding:30px 20px 60px}
 h2{font-size:18px;line-height:24px;font-weight:800}
 .fl{display:block;font-size:14px;line-height:20px;font-weight:700;margin-bottom:12px;padding:0}
-.req{color:var(--red);margin-left:2px}
-.f input{display:block;width:100%;height:48px;background:var(--field);border:1px solid transparent;border-radius:4px;padding:0 14px;font-size:16px}
-.f input::placeholder{color:#757575}.f input:focus{border-color:#000;outline:0}.f input[aria-invalid=true]{border-color:var(--red)}
+.req{color:var(--red);margin-left:2px;font-size:16px}
+.f input{display:block;width:100%;height:48px;background:var(--field);border:1px solid transparent;border-radius:4px;padding:0 14px;font-size:14px;line-height:20px}
+.f input::placeholder{color:var(--k3)}.f input:focus{border-color:#000;outline:0}.f input[aria-invalid=true]{border-color:var(--red)}
 .err{color:var(--red);font-size:12px;line-height:16px;margin-top:8px}
 .me{display:grid;gap:30px}
 /* 선택 칸: 입력칸과 같은 회색, 고르면 가이드의 선택 색 */
-.card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px;border:1px solid transparent;border-radius:4px;background:var(--field);cursor:pointer;transition:background .15s,border-color .15s}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px;font-size:13px;line-height:18px;border:1px solid transparent;border-radius:4px;background:var(--field);cursor:pointer;transition:background .15s,border-color .15s}
 .card:hover{background:#ececec}
 .card input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .card:has(input:checked){border-color:var(--blue);background:rgba(48,140,247,.07);color:var(--blue);font-weight:700}
@@ -85,51 +86,51 @@ h2{font-size:18px;line-height:24px;font-weight:800}
 .rows.multi .card::before,.ck label::before{border-radius:3px}
 .rows .card:has(input:checked)::before{border:6px solid var(--blue)}
 .rows.multi .card:has(input:checked)::before,.ck label:has(input:checked)::before{border-color:var(--blue);background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3.500 3.500L14 6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/18px no-repeat}
-.fh{font-size:12px;line-height:16px;color:var(--k2);margin:-6px 0 12px}
+.fh{font-size:13px;line-height:18px;color:var(--k2);margin:-6px 0 12px}
 .part{border-top:1px solid var(--line);padding-top:30px;display:grid;gap:30px}
 .agree{border:1px solid var(--line);border-radius:4px}
 /* 3단계 진행 표시 */
-.stp{display:grid;gap:10px}.stp p{display:flex;align-items:baseline;gap:8px;font-size:13px;line-height:18px;color:var(--k2)}.stp p b{color:#000}
+.stp{display:grid;gap:10px}.stp p{display:flex;align-items:baseline;gap:8px;color:var(--k2)}.stp p b{color:#000}
 .stp i{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.stp i::before,.stp i::after,.stp i u{content:"";height:4px;border-radius:2px;background:var(--line)}
 .stp i::before,.s2 i u,.s3 i u,.s3 i::after{background:#000}
-.stp h2{font-size:22px;line-height:30px;margin-top:8px}.stp .lead{display:block;margin:0}
+.stp h2{margin-top:8px}.stp .lead{display:block;margin:0}
 /* 사람 고르기: 한 번에 한 사람의 답만 보인다 */
 .who{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:4px 20px;scrollbar-width:none}.who::-webkit-scrollbar{display:none}
 .who button{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:#fff}.who button:hover{background:var(--hair)}
 .who [aria-current]{border-color:#000;background:#000;color:#fff;font-weight:700}.who [aria-current]:hover{background:#333}
 .who svg{width:16px;height:16px}.who i{width:6px;height:6px;border-radius:50%;background:var(--red)}
-.pers{display:grid;gap:30px}.sum{display:grid;gap:12px}.sum>div{border:1px solid var(--line);border-radius:4px;padding:14px 16px}.sum .mh{margin-bottom:4px}.sum .mh h3{font-size:14px}.sum dt{flex-basis:84px!important}.sum dd{flex:1;overflow-wrap:anywhere}
+.pers{display:grid;gap:30px}.sum{display:grid;gap:12px}.sum>div{border:1px solid var(--line);border-radius:4px;padding:14px 16px}.sum .mh{margin-bottom:4px}.sum .mh h3{font-size:14px;line-height:20px}.sum dt{flex-basis:84px!important}.sum dd{flex:1;overflow-wrap:anywhere}
 #memo{background:#fff6dd;color:#4a3800;font-size:12px;line-height:18px;padding:8px 16px;border-bottom:1px solid #eadfb8}
 /* 함께 오는 사람 */
-.part .lead{font-size:13px;line-height:18px;color:var(--k2);margin-top:8px}
-.mh{display:flex;align-items:center;justify-content:space-between}.mh h3{font-size:18px;line-height:24px;font-weight:800;outline:0}.mh .link{font-size:13px;font-weight:400}
-.same{display:flex;align-items:center;gap:12px;background:var(--field);border-radius:4px;padding:12px 14px}.same p{flex:1;font-size:13px;line-height:18px;color:var(--k2)}.same b{display:block;color:#000}.same .link{flex:none;font-size:13px}
+.part .lead{color:var(--k2);margin-top:8px}
+.mh{display:flex;align-items:center;justify-content:space-between}.mh h3{font-size:16px;line-height:22px;font-weight:700;outline:0}
+.same{display:flex;align-items:center;gap:12px;background:var(--field);border-radius:4px;padding:12px 14px}.same p{flex:1;font-size:13px;line-height:18px;color:var(--k2)}.same b{display:block;color:#000}.same .link{flex:none}
 .gd{display:grid;gap:26px}.gd:empty{display:none}.gd .ck{border:1px solid var(--line);border-radius:4px}
 .add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;border:1px dashed rgba(0,0,0,.35);border-radius:4px;font-weight:700}.add:hover{background:var(--hair)}.add svg{width:20px;height:20px}
 .six{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .rd{width:44px;height:44px;border-radius:4px;background:#fff;border:1px solid var(--line);flex:none;display:grid;place-items:center}.rd:hover{background:#f2f2f2}.rd:disabled{color:rgba(0,0,0,.25);background:transparent;cursor:default}.rd svg{width:24px;height:24px}
 .pg{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;color:#000}.pg b{min-width:84px;font-size:14px;line-height:20px}.qr .pg b>i{display:block;font-style:normal;background:none;padding:0;margin:0;width:auto}.qr p{margin-bottom:4px}
-.ck{display:flex;align-items:center;gap:12px;padding:0 14px}.ck+.ck{border-top:1px solid var(--hair)}.ck.all{background:var(--field);font-weight:700}
+.ck{display:flex;align-items:center;gap:12px;padding:0 14px;font-size:13px;line-height:18px}.ck+.ck{border-top:1px solid var(--hair)}.ck.all{background:var(--field);font-weight:700}
 .ck label{position:relative;flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 0;cursor:pointer}
 .ck input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.ck label:has(input:focus-visible){outline:2px solid #000;outline-offset:2px}
-.ck .link{font-size:12px;font-weight:400;flex:none}
+.ck .link{font-size:12px;line-height:16px;flex:none}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
-.end .hint{font-size:12px;line-height:18px;color:var(--k2);margin:-2px 0 12px}.end .hint.last{margin:12px 0 0}
+.end .hint{font-size:12px;line-height:16px;color:var(--k2);margin:-2px 0 12px}.end .hint.last{margin:12px 0 0}
 .go.two{grid-template-columns:1fr 2fr}.go .pri{order:2}
 .due{background:var(--field);border-radius:4px;padding:12px 14px;font-size:13px;line-height:18px;color:var(--k2)}
 .two{display:grid;gap:8px}
 
 /* 발급 완료, 초대권 */
 .done{padding:40px 20px 60px}
-.done h1{font-size:26px;line-height:34px;font-weight:800}.done h1+p{margin:8px 0 24px;color:var(--k2);font-size:13px}
+.done h1{font-size:22px;line-height:30px;font-weight:800}.done h1+p{margin:8px 0 24px;color:var(--k2)}
 .tk{border-radius:8px;overflow:hidden;background:var(--field)}
-.tk h3{background:var(--fair);font-size:16px;line-height:22px;font-weight:800;padding:16px 20px}
+.tk h3{background:var(--fair);font-size:16px;line-height:22px;font-weight:700;padding:16px 20px}
 .tk .b{padding:24px 20px;display:grid;gap:20px}
-.qr{justify-self:center;text-align:center;font-size:12px;color:var(--k2)}
+.qr{justify-self:center;text-align:center;font-size:12px;line-height:16px;color:var(--k2)}
 .qr i{display:block;background:#fff;border-radius:4px;padding:16px;width:188px;margin:0 auto 10px;color:#000}
-.tk dl{border-top:1px dashed #bbb;padding-top:18px}
+.tk dl{border-top:1px dashed #bbb;padding-top:18px;font-size:13px;line-height:18px}
 .tk dl div{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:5px 0}.tk dt{color:var(--k2)}.tk dd{font-weight:700}
-.note{font-size:13px;color:var(--k2);margin:20px 0 28px}
+.note{font-size:13px;line-height:18px;color:var(--k2);margin:20px 0 28px}
 
 /* 마이페이지 */
 .pt{display:none}
@@ -137,8 +138,8 @@ h2{font-size:18px;line-height:24px;font-weight:800}
 .tabs button{height:50px;color:rgba(0,0,0,.7)}.tabs [aria-current]{font-weight:700;color:#000;box-shadow:inset 0 -2px #000}
 .list{padding:0 20px 80px}.list h2{font-size:22px;line-height:30px;padding:30px 0 12px;border-bottom:1px solid #000}
 .row{display:block;width:100%;text-align:left;padding:20px 0;border-bottom:1px solid var(--hair)}.row:hover .t{text-decoration:underline}
-.row .t{display:block;font-weight:700;font-size:16px;line-height:22px}.row .d{display:block;font-size:13px;color:rgba(0,0,0,.7);margin:4px 0 10px}
-.row .f{display:flex;justify-content:space-between;align-items:center}.row .m{display:flex;align-items:center;gap:0;font-size:12px}.row .m i{width:12px}
+.row .t{display:block;font-weight:700;font-size:16px;line-height:22px}.row .d{display:block;font-size:13px;line-height:18px;color:rgba(0,0,0,.7);margin:4px 0 10px}
+.row .f{display:flex;justify-content:space-between;align-items:center}.row .m{display:flex;align-items:center;gap:0;font-size:12px;line-height:16px}.row .m i{width:12px}
 .lab{display:inline-block;font-size:10px;line-height:11px;font-weight:700;padding:4px 8px;border:1px solid rgba(0,0,0,.15);border-radius:2px;background:#fff}
 .lab.on{background:#000;color:#fff;border-color:#000}
 .sec1{padding:30px 20px}.sec1+.sec1{border-top:8px solid var(--g)}
@@ -150,7 +151,7 @@ h2{font-size:18px;line-height:24px;font-weight:800}
 /* 태블릿 640~1279 */
 @container app (min-width:640px){
  .in,.form,.done,.list,.sec1,.tabs{width:100%;max-width:640px;margin-inline:auto}
- .hero{padding:48px 20px}.hero .in{max-width:600px}.hero h1{font-size:32px;line-height:42px}
+ .hero{padding:48px 20px}.hero .in{max-width:600px}
  .hero .art{display:block;max-width:420px;order:-1}
  .form{padding-block:40px 60px}.me{grid-template-columns:1fr 1fr;gap:30px 10px}.me .f:nth-child(3){grid-column:1/-1}.five{grid-template-columns:repeat(5,1fr)}.go.two{grid-template-columns:1fr 1fr}
  .tk .b{grid-template-columns:auto 1fr;gap:32px;padding:32px;align-items:center}
@@ -166,7 +167,7 @@ h2{font-size:18px;line-height:24px;font-weight:800}
  .pc .pf{width:36px;height:36px;border-radius:50%;overflow:hidden}.pc .gl{width:24px}
  .menu{right:calc(50% - 564px)}
  .hero{padding:64px 0}.hero .in{max-width:1128px;grid-template-columns:1fr 1fr;align-items:end;gap:40px}
- .hero h1{font-size:40px;line-height:52px;margin:10px 0 14px}.hero .s{font-size:16px;line-height:22px}
+ .hero .s{font-size:16px;line-height:22px}
  .hero .art{max-width:none;order:0}
  .box{width:800px;margin:0 auto 80px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
  .box.top{margin-top:40px}
@@ -178,9 +179,9 @@ h2{font-size:18px;line-height:24px;font-weight:800}
 }
 
 dialog{width:min(320px,calc(100vw - 40px));border:0;border-radius:4px;padding:20px;color:#000}dialog::backdrop{background:rgba(0,0,0,.5)}
-dialog h2{padding-right:30px;margin-bottom:10px}dialog p{font-size:13px;line-height:20px}dialog .x{position:absolute;right:20px;top:20px}
+dialog h2{padding-right:30px;margin-bottom:10px}dialog p{font-size:13px;line-height:18px}dialog .x{position:absolute;right:20px;top:20px}
 dialog .r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:24px}
-#toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);width:min(320px,calc(100vw - 40px));background:rgba(0,0,0,.9);color:#fff;border:1px solid rgba(255,255,255,.24);border-radius:4px;padding:14px;font-size:13px;z-index:30}
+#toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);width:min(320px,calc(100vw - 40px));background:rgba(0,0,0,.9);color:#fff;border:1px solid rgba(255,255,255,.24);border-radius:4px;padding:14px;font-size:13px;line-height:18px;z-index:30}
 [hidden]{display:none!important}
 #btnEdit,#save,#cancel,#reset,#down{display:none!important}</style>
 </head>
@@ -217,8 +218,8 @@ dialog .r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;marg
 "via5":"AMA 프로젝트","via6":"기타 웹사이트","cnt_title":"일러스트레이션페어 방문 횟수","cnt_hint":"서일페, 부일페에 오신 횟수를 포함해 주세요.","cnt0":"첫 방문","cnt1":"2회~4회",
 "cnt2":"5회 이상","ag_title":"개인정보 동의","ag_all":"모두 동의 (선택 항목 포함)","see":"보기","ag_use":"[필수] 개인정보 수집·이용에 동의합니다.","ag_out":"[필수] 개인정보 처리 위탁에 동의합니다.",
 "ag_mail":"[선택] 광고성 정보 이메일 수신에 동의합니다.","ag_sms":"[선택] 광고성 정보 문자 수신에 동의합니다.","ag_note":"선택 항목에 동의하지 않아도 초대권을 받을 수 있습니다.",
-"s1_title":"신청자 정보","s1_lead":"회원 정보로 채웠어요. 다르면 고쳐 주세요.","s2_title":"설문","s2_lead":"함께 오는 사람은 아래에서 추가할 수 있어요.","s3_title":"동의와 확인","s3_lead":"동의하고 내용을 확인한 뒤 초대권을 받아 주세요.",
-"cta_next":"다음","cta_next_p":"다음: 동반 {번호}","cta_check":"확인 화면으로","btn_prev":"이전","sum_title":"신청 내용 확인","fix":"고치기","none":"비워 둠","via_s":"알게 된 경로","cnt_s":"방문 횟수","same_ans":"신청자와 같음",
+"s1_title":"신청자 정보","s1_lead":"회원 정보로 채웠어요. 다르면 수정해 주세요.","s2_title":"설문","s2_lead":"함께 오는 사람은 아래에서 추가할 수 있어요.","s3_title":"동의와 확인","s3_lead":"동의하고 내용을 확인한 뒤 초대권을 받아 주세요.",
+"cta_next":"다음","cta_next_p":"다음: 동반 {번호}","cta_check":"확인 화면으로","btn_prev":"이전","sum_title":"신청 내용 확인","fix":"수정하기","none":"비워 둠","via_s":"알게 된 경로","cnt_s":"방문 횟수","same_ans":"신청자와 같음",
 "menu_inv":"초대권 신청",
 "cta_survey":"설문에 답해 주세요","cta_mate":"남은 답을 채워 주세요","cta_agree":"필수 동의를 확인해 주세요","cta_ready":"초대권 받기","cta_ready_n":"초대권 {장}장 받기",
 "age_hint":"만 14세 미만은 보호자가 신청해 주세요.","mt_title":"함께 오는 사람","mt_lead":"한 사람마다 QR이 하나씩 발급됩니다. 가족이나 친구 몫도 신청할 수 있어요.","mt_add":"사람 추가하기","mate":"동반","mt_del":"지우기","self":"신청자",
@@ -257,7 +258,7 @@ const BASE=JSON.parse($('#copy').textContent), KEY='ocreo-invite:'+location.path
 let copy={...BASE};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.base===JSON.stringify(BASE))copy={...BASE,...s.copy}}catch(e){}
 /* 화면에 바로 안 보이는 문구 */
-const HID={cta_next:'다음 버튼',cta_next_p:'다음 버튼: 다음 사람이 있을 때 ({번호} 자리에 숫자가 들어가요)',cta_check:'다음 버튼: 확인 화면에서 고치러 왔을 때',cta_survey:'다음 버튼: 설문이 남았을 때',cta_mate:'다음 버튼: 함께 오는 사람의 답이 남았을 때',none:'확인 화면: 비워 둔 답',same_ans:'확인 화면: 신청자와 같은 답',cta_agree:'신청 버튼: 필수 동의가 남았을 때',cta_ready:'신청 버튼: 다 골랐을 때 (1장)',cta_ready_n:'신청 버튼: 다 골랐을 때 (여러 장)',kid_title:'동반 10대: 나이 확인 질문',kid1:'동반 10대: 네',kid0:'동반 10대: 아니요',same_off:'동반 설문: 따로 답할 때 안내',same_back:'동반 설문: 되돌리기 버튼',err_dup:'휴대폰 칸: 같은 번호일 때',md_title:'동반 지우기 팝업: 제목',md_body:'동반 지우기 팝업: 내용',md_no:'동반 지우기 팝업: 취소',md_yes:'동반 지우기 팝업: 지우기',done_title:'발급 완료 제목 (1장)',done_note:'발급 완료 안내 (1장)',pg_title:'보호자 동의 팝업: 제목',pg_body:'보호자 동의 팝업: 내용',to_saved:'알림: 변경 완료',to_qr:'알림: QR 저장',ph_name:'이름 칸: 비었을 때 안내',err_name:'이름 칸: 오류',ph_phone:'휴대폰 칸: 비었을 때 안내',err_phone:'휴대폰 칸: 오류',ph_email:'이메일 칸: 비었을 때 안내',err_email:'이메일 칸: 오류',pv_title:'수집·이용 팝업: 제목',pv_body:'수집·이용 팝업: 내용 (줄바꿈은 \\n)',po_title:'처리 위탁 팝업: 제목',po_body:'처리 위탁 팝업: 내용',pm_title:'이메일 수신 팝업: 제목',pm_body:'이메일 수신 팝업: 내용',ps_title:'문자 수신 팝업: 제목',ps_body:'문자 수신 팝업: 내용',ok:'동의 팝업: 버튼',due_end:'변경 기한: 마감 뒤 안내',btn_closed:'변경 기한: 마감 뒤 버튼',lv_title:'변경 취소 팝업: 제목',lv_body:'변경 취소 팝업: 내용',lv_stay:'변경 취소 팝업: 남기 버튼',lv_go:'변경 취소 팝업: 나가기 버튼'};
+const HID={cta_next:'다음 버튼',cta_next_p:'다음 버튼: 다음 사람이 있을 때 ({번호} 자리에 숫자가 들어가요)',cta_check:'다음 버튼: 확인 화면에서 수정하러 왔을 때',cta_survey:'다음 버튼: 설문이 남았을 때',cta_mate:'다음 버튼: 함께 오는 사람의 답이 남았을 때',none:'확인 화면: 비워 둔 답',same_ans:'확인 화면: 신청자와 같은 답',cta_agree:'신청 버튼: 필수 동의가 남았을 때',cta_ready:'신청 버튼: 다 골랐을 때 (1장)',cta_ready_n:'신청 버튼: 다 골랐을 때 (여러 장)',kid_title:'동반 10대: 나이 확인 질문',kid1:'동반 10대: 네',kid0:'동반 10대: 아니요',same_off:'동반 설문: 따로 답할 때 안내',same_back:'동반 설문: 되돌리기 버튼',err_dup:'휴대폰 칸: 같은 번호일 때',md_title:'동반 지우기 팝업: 제목',md_body:'동반 지우기 팝업: 내용',md_no:'동반 지우기 팝업: 취소',md_yes:'동반 지우기 팝업: 지우기',done_title:'발급 완료 제목 (1장)',done_note:'발급 완료 안내 (1장)',pg_title:'보호자 동의 팝업: 제목',pg_body:'보호자 동의 팝업: 내용',to_saved:'알림: 변경 완료',to_qr:'알림: QR 저장',ph_name:'이름 칸: 비었을 때 안내',err_name:'이름 칸: 오류',ph_phone:'휴대폰 칸: 비었을 때 안내',err_phone:'휴대폰 칸: 오류',ph_email:'이메일 칸: 비었을 때 안내',err_email:'이메일 칸: 오류',pv_title:'수집·이용 팝업: 제목',pv_body:'수집·이용 팝업: 내용 (줄바꿈은 \\n)',po_title:'처리 위탁 팝업: 제목',po_body:'처리 위탁 팝업: 내용',pm_title:'이메일 수신 팝업: 제목',pm_body:'이메일 수신 팝업: 내용',ps_title:'문자 수신 팝업: 제목',ps_body:'문자 수신 팝업: 내용',ok:'동의 팝업: 버튼',due_end:'변경 기한: 마감 뒤 안내',btn_closed:'변경 기한: 마감 뒤 버튼',lv_title:'변경 취소 팝업: 제목',lv_body:'변경 취소 팝업: 내용',lv_stay:'변경 취소 팝업: 남기 버튼',lv_go:'변경 취소 팝업: 나가기 버튼'};
 const PAGES={apply:'1-1. 신청: 신청자 정보',apply2:'1-2. 신청: 설문',apply3:'1-3. 신청: 동의와 확인',done:'2. 발급 완료',list:'3. 신청 내역',detail:'4. 신청 내역 상세',edit:'5. 등록 정보 변경'};
 /* 등록 정보 변경 마감: 행사 첫날 0시(한국 시간)부터 변경 불가 */
 const CLOSE_AT=Date.parse('2027-03-12T00:00:00+09:00');let asClosed=false;
@@ -444,7 +445,7 @@ stage.addEventListener('keydown',e=>{if(!editing||!e.target.closest('[data-k]')|
 stage.addEventListener('keyup',e=>{if(editing&&e.key===' ')e.preventDefault()});
 $('#hid').addEventListener('input',e=>put(e.target.id.slice(2),e.target.value.replace(/\\n/g,'\n'),e.target));
 function mode(on){editing=on;document.body.classList.toggle('editing',on);['save','cancel','reset'].forEach(i=>$('#'+i).hidden=!on);$('#btnEdit').hidden=$('#down').hidden=on;$('#hid').hidden=!on;
- if(on)$('#hid').innerHTML='<p>아래 화면에서 파란 점선 글자를 눌러 바로 고치세요. {휴대폰} 자리에는 실제 번호가 들어가요. </p><details><summary>화면에 바로 안 보이는 문구 고치기 (버튼 상태, 알림, 팝업)</summary><div>'+Object.entries(HID).map(([k,l])=>`<label>${l}<input id="h_${k}" value="${esc(copy[k].replace(/\n/g,'\\n'))}"></label>`).join('')+'</div></details>';
+ if(on)$('#hid').innerHTML='<p>아래 화면에서 파란 점선 글자를 눌러 바로 수정하세요. {휴대폰} 자리에는 실제 번호가 들어가요. </p><details><summary>화면에 바로 안 보이는 문구 수정하기 (버튼 상태, 알림, 팝업)</summary><div>'+Object.entries(HID).map(([k,l])=>`<label>${l}<input id="h_${k}" value="${esc(copy[k].replace(/\n/g,'\\n'))}"></label>`).join('')+'</div></details>';
  render()}
 $('#btnEdit').onclick=()=>{keep={...copy};menu=false;mode(true)};
 $('#cancel').onclick=()=>{copy=keep;mode(false)};
@@ -457,7 +458,7 @@ $('#save').onclick=async()=>{
  if(self.claude?.use&&!dbDone)return toast('저장 준비 중이에요. 잠시 뒤 다시 눌러 주세요.');
  let ok=true;try{localStorage.setItem(KEY,JSON.stringify({base:JSON.stringify(BASE),copy}))}catch(e){ok=false}
  mode(false);toast(ok?'이 브라우저에만 저장했어요. 다른 사람에게 줄 때는 HTML 내려받기를 눌러 주세요.':'이 브라우저에는 저장이 안 돼요. HTML 내려받기로 보관해 주세요.')};
-$('#down').onclick=async()=>{const j=JSON.stringify(copy,null,1).replace(/</g,'\\u003c');const ok=await dl(new Blob([SRC.replace(/(<script type="application\/json" id="copy">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+'\n'+j+'\n'+b)],{type:'text/html'}),'고일페_초대권_수정본.html');toast(ok?'고친 문구가 담긴 HTML을 내려받았어요.':'내려받지 못했어요. 잠시 뒤 다시 눌러 주세요.')};
+$('#down').onclick=async()=>{const j=JSON.stringify(copy,null,1).replace(/</g,'\\u003c');const ok=await dl(new Blob([SRC.replace(/(<script type="application\/json" id="copy">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+'\n'+j+'\n'+b)],{type:'text/html'}),'고일페_초대권_수정본.html');toast(ok?'수정한 문구가 담긴 HTML을 내려받았어요.':'내려받지 못했어요. 잠시 뒤 다시 눌러 주세요.')};
 
 $('#late').onclick=()=>{asClosed=!asClosed;$('#late').setAttribute('aria-pressed',asClosed);if(asClosed&&page==='edit'&&!editing){draft=null;go('detail')}else render()};
 
