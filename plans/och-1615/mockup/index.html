@@ -200,7 +200,7 @@ dialog .r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;marg
 "why0":"일반 관람","why1":"작품 및 굿즈 구매","why2":"기업 상품 할인 구매","why3":"시장조사 및 정보수집","why4":"차기년도 참가 검토","via_title":"고일페를 알게 된 경로",
 "via_hint":"여러 개를 고를 수 있어요.","via0":"고일페 공식 소셜미디어 (인스타그램, 페이스북, 트위터, 블로그, 유튜브, 뉴스레터 등)","via1":"참가자(작가, 기업 등) SNS 이벤트","via2":"인터넷 검색","via3":"참가자·지인 추천","via4":"모바일 광고 (인스타그램, 페이스북, 카카오톡 비즈보드 광고 등)",
 "via5":"AMA 프로젝트","via6":"기타 웹사이트","cnt_title":"일러스트레이션페어 방문 횟수","cnt_hint":"서일페, 부일페에 오신 횟수를 포함해 주세요.","cnt0":"첫 방문","cnt1":"2회~4회",
-"cnt2":"5회 이상","ag_title":"개인정보 동의","ag_all":"모두 동의 (선택 항목 포함)","see":"보기","ag_use":"[필수] 개인정보 수집·이용에 동의합니다.",
+"cnt2":"5회 이상","ag_title":"개인정보 동의","ag_all":"모두 동의 (선택 항목 포함)","see":"보기","ag_use":"[필수] 개인정보 수집·이용에 동의합니다.","ag_out":"[필수] 개인정보 처리 위탁에 동의합니다.",
 "ag_mail":"[선택] 광고성 정보 이메일 수신에 동의합니다.","ag_sms":"[선택] 광고성 정보 문자 수신에 동의합니다.","ag_note":"선택 항목에 동의하지 않아도 초대권을 받을 수 있습니다.",
 "cta_both":"관람일과 자격을 선택해 주세요","cta_day":"관람일을 선택해 주세요","cta_type":"자격을 선택해 주세요","cta_survey":"설문에 답해 주세요","cta_agree":"필수 동의를 확인해 주세요","cta_ready":"초대권 받기",
 "done_title":"초대권이\n발급되었습니다","done_sub":"관람등록까지 끝났습니다. 입장할 때 QR을 보여주세요.",
@@ -214,6 +214,8 @@ dialog .r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;marg
 "to_saved":"등록 정보를 변경했어요.","to_qr":"QR 이미지를 저장했어요.","err_name":"이름을 입력해 주세요.","err_phone":"휴대폰 번호를 다시 확인해 주세요.",
 "pv_title":"개인정보 수집·이용 동의",
 "pv_body":"수집 항목: 이름, 휴대폰, 이메일, 관람일, 자격, 성별, 연령대, 방문 목적, 알게 된 경로, 방문 횟수, QR 입장 정보\n이용 목적: 초대권(QR) 발급, 신청 확인 및 본인 확인, 입장 확인, 전시 운영, 관람객 통계, 다음 회차 안내\n보관 기간: 다음 회차까지\n\n이메일과 성별은 입력한 경우에만 수집합니다.\n동의하지 않을 수 있으며, 이 경우 초대권을 받을 수 없습니다.",
+"po_title":"개인정보 처리 위탁 동의",
+"po_body":"수탁자: (주)시스포유\n위탁 업무: 사전등록 시스템 운영, QR 발급 및 관리, 등록 관리, 고객 응대 등\n보관 기간: 다음 회차까지\n\n동의하지 않을 수 있으며, 이 경우 초대권을 받을 수 없습니다.",
 "pm_title":"광고성 정보 이메일 수신 동의",
 "pm_body":"다음 회차 소식, 초대권, 뉴스레터 등 광고성 정보를 이메일로 보내드립니다.\n보관 기간: 다음 회차까지\n\n동의하지 않아도 초대권을 받을 수 있습니다.",
 "ps_title":"광고성 정보 문자 수신 동의",
@@ -230,7 +232,7 @@ const BASE=JSON.parse($('#copy').textContent), KEY='ocreo-invite:'+location.path
 let copy={...BASE};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.base===JSON.stringify(BASE))copy={...BASE,...s.copy}}catch(e){}
 /* 화면에 바로 안 보이는 문구 */
-const HID={cta_both:'신청 버튼: 관람일과 자격을 고르기 전',cta_day:'신청 버튼: 관람일만 남았을 때',cta_type:'신청 버튼: 자격만 남았을 때',cta_survey:'신청 버튼: 설문이 남았을 때',cta_agree:'신청 버튼: 필수 동의가 남았을 때',cta_ready:'신청 버튼: 다 골랐을 때',to_saved:'알림: 변경 완료',to_qr:'알림: QR 저장',ph_name:'이름 칸: 비었을 때 안내',err_name:'이름 칸: 오류',ph_phone:'휴대폰 칸: 비었을 때 안내',err_phone:'휴대폰 칸: 오류',ph_email:'이메일 칸: 비었을 때 안내',err_email:'이메일 칸: 오류',pv_title:'수집·이용 팝업: 제목',pv_body:'수집·이용 팝업: 내용 (줄바꿈은 \\n)',pm_title:'이메일 수신 팝업: 제목',pm_body:'이메일 수신 팝업: 내용',ps_title:'문자 수신 팝업: 제목',ps_body:'문자 수신 팝업: 내용',ok:'동의 팝업: 버튼',due_end:'변경 기한: 마감 뒤 안내',btn_closed:'변경 기한: 마감 뒤 버튼',lv_title:'변경 취소 팝업: 제목',lv_body:'변경 취소 팝업: 내용',lv_stay:'변경 취소 팝업: 남기 버튼',lv_go:'변경 취소 팝업: 나가기 버튼'};
+const HID={cta_both:'신청 버튼: 관람일과 자격을 고르기 전',cta_day:'신청 버튼: 관람일만 남았을 때',cta_type:'신청 버튼: 자격만 남았을 때',cta_survey:'신청 버튼: 설문이 남았을 때',cta_agree:'신청 버튼: 필수 동의가 남았을 때',cta_ready:'신청 버튼: 다 골랐을 때',to_saved:'알림: 변경 완료',to_qr:'알림: QR 저장',ph_name:'이름 칸: 비었을 때 안내',err_name:'이름 칸: 오류',ph_phone:'휴대폰 칸: 비었을 때 안내',err_phone:'휴대폰 칸: 오류',ph_email:'이메일 칸: 비었을 때 안내',err_email:'이메일 칸: 오류',pv_title:'수집·이용 팝업: 제목',pv_body:'수집·이용 팝업: 내용 (줄바꿈은 \\n)',po_title:'처리 위탁 팝업: 제목',po_body:'처리 위탁 팝업: 내용',pm_title:'이메일 수신 팝업: 제목',pm_body:'이메일 수신 팝업: 내용',ps_title:'문자 수신 팝업: 제목',ps_body:'문자 수신 팝업: 내용',ok:'동의 팝업: 버튼',due_end:'변경 기한: 마감 뒤 안내',btn_closed:'변경 기한: 마감 뒤 버튼',lv_title:'변경 취소 팝업: 제목',lv_body:'변경 취소 팝업: 내용',lv_stay:'변경 취소 팝업: 남기 버튼',lv_go:'변경 취소 팝업: 나가기 버튼'};
 const PAGES={apply:'1. 초대권 신청',done:'2. 발급 완료',list:'3. 신청 내역',detail:'4. 신청 내역 상세',edit:'5. 등록 정보 변경'};
 /* 등록 정보 변경 마감: 행사 첫날 0시(한국 시간)부터 변경 불가 */
 const CLOSE_AT=Date.parse('2027-03-12T00:00:00+09:00');let asClosed=false;
@@ -239,7 +241,7 @@ const HEAD={apply:'apply_head',done:'done_head',list:'my',detail:'detail_head',e
 const user={name:'김오크',phone:'010-1234-5678',email:'ocreo@example.com'};
 /* 설문과 동의. 동의 항목은 [이름, 필수 여부, 팝업] */
 const blank=()=>({sex:null,age:null,why:null,via:[],cnt:null,agree:[]});
-const AG=[['use',1,'pv'],['mail',0,'pm'],['sms',0,'ps']];
+const AG=[['use',1,'pv'],['out',1,'po'],['mail',0,'pm'],['sms',0,'ps']];
 const ags=()=>AG;
 /* 예시 데이터. 신청하면 이 값이 바뀐다 */
 let ticket={...user,...blank(),day:1,type:0,date:'26.12.29'};
